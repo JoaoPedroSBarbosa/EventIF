@@ -20,6 +20,8 @@ O desenvolvimento usa PostgreSQL 17.x com driver JDBC 42.7.11. Os testes usam H2
 | `EVENTIF_DB_USER` | Usuário do PostgreSQL. |
 | `EVENTIF_DB_PASSWORD` | Senha do usuário do PostgreSQL. |
 
+A aplicação interrompe a inicialização se EVENTIF_DB_USER ou EVENTIF_DB_PASSWORD estiver ausente ou em branco e informa o nome de cada variável que precisa ser configurada.
+
 No PowerShell, use o exemplo abaixo para informar as credenciais. Remova a variável de senha da sessão ao terminar.
 
 ```powershell
