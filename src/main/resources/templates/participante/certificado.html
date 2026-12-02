@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Certificado')}"></head>
+<body>
+    <header th:replace="~{fragments/layout :: header}"></header>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    
+    <main class="content-wrapper container mt-4">
+        <div class="text-end mb-3 d-print-none">
+            <button class="btn btn-primary" onclick="window.print()">Imprimir Certificado</button>
+        </div>
+        
+        <div class="card shadow p-5 text-center border-success" style="border-width: 5px;">
+            <h1 class="display-4 text-success mb-4">Certificado</h1>
+            <p class="fs-4">Certificamos que</p>
+            <h2 class="fw-bold my-3">Nome do Participante</h2>
+            <p class="fs-5">concluiu as atividades do evento com carga horária total de <strong>XX horas</strong>.</p>
+        </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

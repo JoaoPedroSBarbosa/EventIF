@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Página Inicial')}"></head>
+<body>
+    <header th:replace="~{fragments/layout :: header}"></header>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    
+    <main class="content-wrapper container mt-4">
+        <div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center">
+            <h1 class="display-5 fw-bold text-success">Bem-vindo ao eventIF</h1>
+            <p class="fs-4">O portal de eventos acadêmicos.</p>
+            <hr class="my-4">
+            <p>Em breve, os eventos publicados aparecerão aqui.</p>
+        </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

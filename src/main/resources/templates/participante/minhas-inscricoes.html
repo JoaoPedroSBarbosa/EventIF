@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Minhas Inscrições')}"></head>
+<body>
+    <header th:replace="~{fragments/layout :: header}"></header>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    
+    <main class="content-wrapper container mt-4">
+        <h2>Minhas Inscrições</h2>
+        <table class="table table-hover mt-3">
+            <thead class="table-light">
+                <tr>
+                    <th>Evento</th>
+                    <th>Atividade</th>
+                    <th>Status de Presença</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Semana de Tecnologia</td>
+                    <td>Oficina de Spring Boot</td>
+                    <td><span class="badge bg-success">Presente</span></td>
+                    <td><button class="btn btn-sm btn-outline-danger">Cancelar</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
