@@ -1,33 +1,41 @@
 package br.edu.eventif.config;
 
+import br.edu.eventif.entity.Perfil;
+import br.edu.eventif.security.UsuarioDetailsService;
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.config.Customizer;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-/**
- * Configuração provisória de segurança.
- *
- * <p>Este esqueleto apenas conecta o Spring Security 6 com autenticação por
- * formulário (login padrão em {@code /login}), conforme restrição tecnológica.
- * A política real de autorização por perfil depende do detalhamento de RF01,
- * RF02 e RF04, e deverá ser implementada junto com a camada de usuários. Por
- * isso, todas as requisições estão liberadas neste momento.</p>
- *
- * <p><strong>PENDENTE:</strong> substituir a liberação total por regras de
- * autorização efetivas quando os requisitos de acesso forem detalhados.</p>
- */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-            .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
-            .formLogin(Customizer.withDefaults());
-        return http.build();
+    SecurityFilterChain securityFilterChain(HttpSecurity http, UsuarioDetailsService usuarios,
+            PasswordEncoder passwordEncoder) throws Exception {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(passwordEncoder);
+        provider.setUserDetailsService(usuarios);
+
+        return http
+                .authenticationProvider(provider)
+                .authorizeHttpRequests(auth -> auth
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers("/admin/**").hasAuthority(Perfil.ADMIN)
+                        .requestMatchers("/organizador/**").hasAuthority(Perfil.ORGANIZADOR)
+                        .requestMatchers("/", "/eventos/**", "/cadastro", "/login").permitAll()
+                        .anyRequest().authenticated())
+                .formLogin(login -> login
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
+                        .usernameParameter("email")
+                        .defaultSuccessUrl("/", true)
+                        .failureUrl("/login?error"))
+                .logout(logout -> logout.logoutSuccessUrl("/login?logout"))
+                .build();
     }
 }

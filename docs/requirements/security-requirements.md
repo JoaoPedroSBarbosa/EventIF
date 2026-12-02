@@ -16,8 +16,8 @@ A proteção é feita no **servidor**. Esconder um botão na tela não conta com
 
 ## Observações derivadas
 
-- RS01 substitui a configuração provisória `permitAll` do esqueleto. Será implementada junto com RF01/RF02.
-- A configuração da PR2 desativa o usuário automático do Spring Boot para evitar a geração e a exibição de uma senha no log. A PR3 conectará o UserDetailsService ao banco e reutilizará o PasswordEncoder já registrado.
+- A PR3 cobre RF02 e RS01–RS04 com login por formulário, sessão, logout por POST, CSRF e autorização por URL.
+- A PR3 carrega usuários do banco pelo e-mail normalizado e reutiliza o PasswordEncoder da PR2. Conta inativa, senha incorreta e e-mail desconhecido recebem a mesma mensagem de falha.
 - RS03 fixa **BCrypt** como algoritmo obrigatório. A política de senha (tamanho e complexidade) é definida em **RN-L07** (`docs/requirements/business-rules.md`): mínimo 8 caracteres, sem exigência de complexidade adicional.
 - RS05 exige teste de segurança específico: autenticar como organizador A, tentar acessar `/organizador/eventos/{id_de_B}` → esperar 403.
 - O UsuarioSeedRunner atende à criação do administrador inicial de RS07. A configuração externa usa ADMIN_EMAIL, ADMIN_NAME e ADMIN_PASSWORD. A conta de administrador existente é preservada. A exibição de menus conforme o perfil continua vinculada à entrega de interface.
