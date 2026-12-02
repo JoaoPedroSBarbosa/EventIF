@@ -11,8 +11,12 @@
                 <div class="card shadow">
                     <div class="card-body p-4">
                         <h3 class="text-center mb-4">Acessar Conta</h3>
-                        <div th:if="${param.error}" class="alert alert-danger" role="alert">Credenciais inválidas</div>
-                        <div th:if="${param.logout}" class="alert alert-success" role="status">Sessão encerrada.</div>
+                        <div th:if="${param.error}" class="alert alert-danger text-center" role="alert">
+                            Credenciais inválidas
+                        </div>
+                        <div th:if="${param.logout}" class="alert alert-success text-center" role="status">
+                            Sessão encerrada.
+                        </div>
                         <form th:action="@{/login}" method="post">
                             <div class="mb-3">
                                 <label for="email" class="form-label">E-mail</label>
