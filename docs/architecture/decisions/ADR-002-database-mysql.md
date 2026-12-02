@@ -23,8 +23,9 @@ Adotar **MySQL** como banco relacional do projeto. **PostgreSQL** é descartado.
 - Testes de integração precisam garantir paridade com MySQL real; H2 pode apresentar diferenças de dialeto e comportamento.
 - Divergências podem exigir uso de Testcontainers ou banco real em testes de integração (ainda não decidido).
 
-## Observações pendentes
-- Versão do MySQL.
-- Charset/collation e timezone.
-- Estratégia de migração de banco (Flyway, Liquibase ou outra).
-- Uso ou não de Testcontainers para testes de integração com MySQL real.
+## Observações
+
+- Versão do MySQL: **8.4 (LTS)** em dev/produção via Docker (ADR-008). Testes usam H2 em memória.
+- `application-dev.properties` usa `spring.jpa.hibernate.ddl-auto=update` **temporariamente**. Estratégia de migração definitiva (Flyway, Liquibase ou outra) permanece **PENDENTE**.
+- Charset/collation: banco criado com `utf8mb4` / `utf8mb4_unicode_ci`. Timezone: UTC (`serverTimezone=UTC` no JDBC URL).
+- Uso de Testcontainers para testes de integração com MySQL real permanece **PENDENTE** — H2 é suficiente na Fase 1.

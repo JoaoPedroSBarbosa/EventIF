@@ -28,5 +28,9 @@ Adotar o modelo registrado em `docs/architecture/domain-model.md`, com:
 - Sem status de inscrição, fluxos como “pendente de aprovação” ficam inviáveis sem migração — mas não estão no escopo.
 
 ## Observações
-- Campos com tipo PENDENTE: `Atividade.vagas`, `Atividade.cargaHoraria`, `Atividade.tipo`. Ver `domain-model.md`.
-- Transições de `Evento.status` ainda PENDENTES (D10).
+- Tipos de `Atividade` já resolvidos e registrados em `domain-model.md`:
+  - `vagas`: `Integer` obrigatório, `> 0`.
+  - `cargaHoraria`: `BigDecimal` em horas, escala 2.
+  - `tipo`: `String` livre.
+- Transições de `Evento.status` ainda **PENDENTES** (D10).
+- Estratégia de concorrência para vagas sob carga **PENDENTE** (Fase 3).
