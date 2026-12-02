@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Meus Eventos')}"></head>
+<body>
+    <header th:replace="~{fragments/layout :: header}"></header>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    
+    <main class="content-wrapper container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Meus Eventos</h2>
+            <a th:href="@{/organizador/eventos/novo}" class="btn btn-success">Novo Evento</a>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <p class="text-muted mb-0">A lista de eventos do organizador aparecerá aqui.</p>
+            </div>
+        </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

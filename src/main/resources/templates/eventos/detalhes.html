@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detalhes do Evento')}"></head>
+<body>
+    <header th:replace="~{fragments/layout :: header}"></header>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    
+    <main class="content-wrapper container mt-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 class="card-title text-success">Título do Evento (Placeholder)</h2>
+                <p class="text-muted">Local e Data • Categoria</p>
+                <p class="card-text">Descrição detalhada do evento aparecerá aqui.</p>
+            </div>
+        </div>
+
+        <h3>Atividades</h3>
+        <div class="list-group mb-4">
+            <div class="list-group-item">
+                <h5 class="mb-1">Atividade Exemplo</h5>
+                <p class="mb-1">Ministrante: Fulano • Horário: 19:00 - 21:00</p>
+                <small class="text-muted">Vagas restantes: 10</small>
+            </div>
+        </div>
+        
+        <button class="btn btn-success" disabled>Inscrever-se (Requer Login)</button>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

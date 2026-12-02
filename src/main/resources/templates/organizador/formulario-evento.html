@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Formulário de Evento')}"></head>
+<body>
+    <header th:replace="~{fragments/layout :: header}"></header>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    
+    <main class="content-wrapper container mt-4">
+        <h2 class="mb-4">Cadastrar / Editar Evento</h2>
+        <form th:action="@{/organizador/eventos/salvar}" method="post" class="card shadow-sm p-4">
+            <div class="mb-3">
+                <label class="form-label">Título do Evento</label>
+                <input type="text" class="form-control" name="titulo" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Descrição</label>
+                <textarea class="form-control" name="descricao" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Salvar Evento</button>
+        </form>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

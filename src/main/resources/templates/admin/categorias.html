@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Gerenciar Categorias')}"></head>
+<body>
+    <header th:replace="~{fragments/layout :: header}"></header>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+    
+    <main class="content-wrapper container mt-4">
+        <h2>Gerenciar Categorias</h2>
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <ul class="list-group">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Tecnologia
+                        <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Educação
+                        <button class="btn btn-sm btn-outline-danger">Excluir</button>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <form class="card p-3">
+                    <h5>Nova Categoria</h5>
+                    <input type="text" class="form-control mb-2" placeholder="Nome da categoria">
+                    <button class="btn btn-success">Adicionar</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
