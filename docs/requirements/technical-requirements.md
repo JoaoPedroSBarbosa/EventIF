@@ -17,13 +17,11 @@
 ## RT04 — detalhamento do seed
 
 **Usuários (Fase 1 — PR2):**
-- 3 perfis: `ROLE_PARTICIPANTE`, `ROLE_ORGANIZADOR`, `ROLE_ADMIN`.
-- 3 usuários seed (idempotente, criados só se não existirem):
-  - `participante@eventif.local` / `changeme` (nome: `Participante de Teste`)
-  - `organizador@eventif.local` / `changeme` (nome: `Organizador de Teste`)
-  - `admin@eventif.local` / `changeme` (nome: `Administrador`) — mesma conta do RS07; pode ser sobrescrita por variáveis de ambiente em produção.
-- **Aviso em log** quando os defaults forem usados (não configurado via env var).
-- **Nunca habilitar este seed em produção** com as senhas `changeme`.
+- Três perfis idempotentes: `ROLE_PARTICIPANTE`, `ROLE_ORGANIZADOR` e `ROLE_ADMIN`.
+- Administrador inicial obrigatório com `ADMIN_EMAIL`, `ADMIN_NAME` e `ADMIN_PASSWORD` externos. É a mesma conta inicial prevista em RS07.
+- Contas de demonstração em `dev`: `participante@eventif.local` e `organizador@eventif.local`. Os e-mails podem ser sobrescritos com `DEMO_PARTICIPANTE_EMAIL` e `DEMO_ORGANIZADOR_EMAIL`. A senha é fornecida por `DEMO_USERS_PASSWORD`.
+- E-mails distintos após a normalização, senhas armazenadas com BCrypt e registros existentes preservados nas próximas subidas.
+- RT04 permanece parcialmente atendido até a integração das duas categorias e dos dois eventos com atividades.
 
 **Categorias, eventos e atividades (Fase 2 — junto com RF05/RF07):**
 - 2 categorias: ex. `Tecnologia`, `Educação`.

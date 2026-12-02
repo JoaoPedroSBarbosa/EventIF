@@ -17,8 +17,8 @@ A proteção é feita no **servidor**. Esconder um botão na tela não conta com
 ## Observações derivadas
 
 - RS01 substitui a configuração provisória `permitAll` do esqueleto. Será implementada junto com RF01/RF02.
-- RS02 elimina o aviso “Using generated security password” observado nos logs do esqueleto.
+- A configuração da PR2 desativa o usuário automático do Spring Boot para evitar a geração e a exibição de uma senha no log. A PR3 conectará o UserDetailsService ao banco e reutilizará o PasswordEncoder já registrado.
 - RS03 fixa **BCrypt** como algoritmo obrigatório. A política de senha (tamanho e complexidade) é definida em **RN-L07** (`docs/requirements/business-rules.md`): mínimo 8 caracteres, sem exigência de complexidade adicional.
 - RS05 exige teste de segurança específico: autenticar como organizador A, tentar acessar `/organizador/eventos/{id_de_B}` → esperar 403.
-- RS07 implica um `ApplicationRunner` (ou equivalente) que cria o admin inicial se não existir; como as credenciais do admin inicial são obtidas permanece **PENDENTE** (por exemplo, variáveis de ambiente). Ver `docs/planning/phase-1.md`.
+- O UsuarioSeedRunner atende à criação do administrador inicial de RS07. A configuração externa usa ADMIN_EMAIL, ADMIN_NAME e ADMIN_PASSWORD. A conta de administrador existente é preservada. A exibição de menus conforme o perfil continua vinculada à entrega de interface.
 - A matriz de acesso e a interpretação de união de perfis estão em `access-matrix.md`.
