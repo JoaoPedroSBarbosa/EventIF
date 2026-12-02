@@ -34,7 +34,10 @@ services:
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-eventif}
       SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-eventif}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@eventif.local}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-changeme}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Defina ADMIN_PASSWORD no ambiente ou no .env}
+      DEMO_USERS_PASSWORD: ${DEMO_USERS_PASSWORD:?Defina DEMO_USERS_PASSWORD no ambiente ou no .env}
+      DEMO_PARTICIPANTE_EMAIL: ${DEMO_PARTICIPANTE_EMAIL:-participante@eventif.local}
+      DEMO_ORGANIZADOR_EMAIL: ${DEMO_ORGANIZADOR_EMAIL:-organizador@eventif.local}
       ADMIN_NAME: ${ADMIN_NAME:-Administrador}
     ports:
       - "${APP_PORT:-8080}:8080"

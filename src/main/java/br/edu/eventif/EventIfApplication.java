@@ -2,6 +2,7 @@ package br.edu.eventif;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
 
 /**
  * Ponto de entrada da aplicação eventIF.
@@ -10,7 +11,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * Thymeleaf, JPA, Security, MySQL). Os requisitos funcionais RF01–RF14 ainda
  * não estão implementados.</p>
  */
-@SpringBootApplication
+@SpringBootApplication(exclude = UserDetailsServiceAutoConfiguration.class)
 public class EventIfApplication {
 
     public static void main(String[] args) {

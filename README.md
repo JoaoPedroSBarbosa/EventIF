@@ -54,3 +54,28 @@ Status dos requisitos:
    ```bash
    git clone <URL-do-repositório>
    cd eventIF
+   ```
+2. Copie `.env.example` para `.env` e preencha `ADMIN_PASSWORD` e `DEMO_USERS_PASSWORD` com valores locais. Ajuste as demais variáveis conforme necessário.
+3. Execute `docker compose up --build` e acesse `http://localhost:8080`.
+
+### Modo B — MySQL local
+
+Crie o banco `eventif` e conceda ao usuário do aplicativo acesso ao esquema. Configure `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD` e `DEMO_USERS_PASSWORD` na sessão que executará o Maven. A execução manual lê as variáveis do ambiente do processo. Use `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD` para ajustar a conexão local.
+
+```shell
+mvn spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+### Usuários iniciais e testes
+
+O administrador inicial é criado em todos os perfis. `ADMIN_EMAIL` identifica a conta e é obrigatório na inicialização. `ADMIN_NAME` e `ADMIN_PASSWORD` são necessários para criar a conta. Se o e-mail já pertence a uma conta com `ROLE_ADMIN`, a conta é preservada. Se pertence a uma conta sem esse perfil, a inicialização falha.
+
+Em `dev`, o aplicativo também cria `participante@eventif.local` e `organizador@eventif.local` com a senha de `DEMO_USERS_PASSWORD`. Os e-mails podem ser definidos com `DEMO_PARTICIPANTE_EMAIL` e `DEMO_ORGANIZADOR_EMAIL`. Os três e-mails devem ser distintos após a normalização. O seed preserva registros existentes e armazena apenas hashes BCrypt. Use credenciais locais fictícias para demonstração e mantenha o `.env` fora do Git.
+
+O Hibernate atualiza o esquema automaticamente somente no perfil `dev`. Em outros ambientes com MySQL, provisione o esquema antes de iniciar a aplicação. Os testes usam H2 em memória e credenciais fictícias próprias.
+
+```shell
+mvn clean compile verify
+```
+
+A PR2 cobre a inicialização dos perfis e usuários do RT04. O requisito completo depende da integração das duas categorias e dos dois eventos com atividades.
