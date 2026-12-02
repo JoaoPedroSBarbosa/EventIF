@@ -26,3 +26,9 @@ Thumbs.db
 
 # Configurações locais que não devem ser versionadas
 application-local.properties
+.env
+.env.local
+.env.*.local
+
+# Exceção: o template DEVE ser versionado
+!.env.example

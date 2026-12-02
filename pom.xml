@@ -11,7 +11,7 @@
         <relativePath/>
     </parent>
 
-    <groupId>br.edu.if</groupId>
+    <groupId>br.edu.eventif</groupId>
     <artifactId>eventif</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>eventIF</name>
