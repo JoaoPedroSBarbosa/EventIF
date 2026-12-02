@@ -64,7 +64,8 @@
 - 🔴 Playwright para E2E.
 - 🔴 CI com GitHub Actions (proposta aceita implicitamente; confirmar no PR1).
 - 🔴 Ferramenta de migração de banco (Flyway, Liquibase ou `ddl-auto`).
-- 🔴 Efeito de `Usuario.ativo` na autenticação e sessões.
+- ✅ `Usuario.ativo=false` impede novos logins. A mensagem é a mesma das credenciais inválidas.
+- 🔴 Revogação de sessões já abertas quando uma conta é desativada.
 - 🔴 Estratégia de concorrência para reserva de vagas (Fase 3).
 - 🔴 Integrantes do projeto e link do vídeo no `README` — a preencher pelo grupo (RT05).
 
