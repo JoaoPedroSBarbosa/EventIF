@@ -1,12 +1,36 @@
-# EventIF
+# eventIF
 
-Sistema web acadêmico para a disciplina de Tópicos em Java para a Web. A etapa inicial oferece uma página renderizada no servidor em `GET /`.
+Sistema web para divulgação e gerenciamento de eventos acadêmicos, como semanas de curso, congressos e jornadas. A etapa inicial, desenvolvida na disciplina de Tópicos em Java para a Web, oferece uma página renderizada no servidor em `GET /`.
+
+A plataforma tem como objetivo permitir a divulgação de eventos, inscrição em atividades, controle de presença e emissão de certificados.
+
+## Públicos
+- **Participantes:** alunos, servidores e comunidade externa.
+- **Organizadores:** responsáveis pela gestão de eventos e atividades.
+- **Administradores:** responsáveis pela administração da plataforma.
 
 ## Tecnologias
 
 Java 21, Maven 3.9.16 pelo Wrapper 3.3.4, Spring Boot 3.5.16, Spring MVC 6.2.19, Thymeleaf 3.1.5.RELEASE, Spring Data JPA 3.5.13, Hibernate ORM 6.6.53.Final, Spring Security 6.5.11 e Jakarta Validation 3.0.2 com Hibernate Validator 8.0.3.Final.
 
 O desenvolvimento usa PostgreSQL 17.x com driver JDBC 42.7.11. Os testes usam H2 2.3.232, JUnit Jupiter 5.12.2, Mockito 5.17.0, Spring Boot Test 3.5.16 e Spring Security Test 6.5.11. O parent do Spring Boot gerencia as versões das bibliotecas.
+
+A renderização é no servidor, com Spring MVC e Thymeleaf, sem SPA nem React. A escolha entre PostgreSQL e MySQL, e entre Maven e Gradle como decisão de produto, permanece registrada em `docs/architecture/decisions/`. A estrutura atual do repositório usa Maven e PostgreSQL.
+
+## Estado atual
+**Fase:** levantamento e especificação de requisitos, com a estrutura inicial da aplicação já criada.
+
+A página inicial responde em `GET /`. As funcionalidades de negócio estão registradas em `docs/requirements/functional-requirements.md`. Regras não definidas estão listadas em `docs/requirements/open-questions.md`.
+
+## Documentação
+- `AGENTS.md`: instruções para agentes de desenvolvimento.
+- `SKILLS.md`: práticas e conhecimento recorrentes do projeto.
+- `docs/requirements/`: requisitos e regras de negócio.
+- `docs/architecture/decisions/`: decisões arquiteturais.
+- `docs/testing/`: estratégia de testes.
+
+## Status dos requisitos
+Os requisitos funcionais RF01–RF14 foram recebidos como escopo inicial. Ainda precisam de detalhamento e critérios de aceitação antes de serem considerados especificados e aprovados para implementação.
 
 ## Configuração local
 
