@@ -7,8 +7,8 @@
 - Spring MVC com Thymeleaf e renderização no servidor; não utilizar SPA/React.
 - Spring Data JPA com Hibernate.
 - Spring Security 6, autenticação por formulário e autorização por perfil.
-- Banco relacional PostgreSQL ou MySQL; H2 somente nos testes.
-- Maven ou Gradle, a definir.
+- Banco relacional MySQL; H2 somente nos testes.
+- Maven.
 - Repositório Git.
 
 ## Qualidades a especificar

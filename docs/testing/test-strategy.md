@@ -17,9 +17,9 @@ Manter um test harness contínuo para que cada evolução seja validada e não i
 - JUnit 5 e Spring Boot Test.
 - Mockito para isolamento de unidades quando apropriado.
 - H2 exclusivamente para testes rápidos, conforme restrição tecnológica.
-- Testcontainers pode ser avaliado para testes de integração com PostgreSQL ou MySQL real.
+- Testcontainers pode ser avaliado para testes de integração com MySQL real.
 - Playwright pode ser avaliado para automação E2E em navegador.
-- Maven ou Gradle e GitHub Actions para build e CI; ferramenta de build ainda não escolhida.
+- Maven para build (decidido em `docs/architecture/decisions/ADR-001-build-maven.md`). GitHub Actions permanece candidata para CI; estratégia ainda pendente.
 
 ## Pipeline esperado
 Em cada Pull Request:
