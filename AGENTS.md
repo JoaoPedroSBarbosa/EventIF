@@ -5,6 +5,8 @@ eventIF é um sistema web para divulgação e gerenciamento de eventos acadêmic
 
 O sistema deverá permitir divulgação de eventos, inscrições em atividades, controle de presença e emissão de certificados.
 
+Consulte o documento de requisitos antes de implementar funcionalidades.
+
 ## 2. Tecnologias obrigatórias
 - Java 21
 - Spring Boot 3.x
@@ -14,10 +16,16 @@ O sistema deverá permitir divulgação de eventos, inscrições em atividades, 
 - Spring Security 6, autenticação por formulário e autorização por perfil
 - Banco relacional MySQL
 - H2 somente em testes
+<<<<<<< HEAD
 - Maven
+=======
+- Maven ou Gradle (a definir como decisão de produto)
+>>>>>>> 37f8a91748265f8c86382e286df3f679defc4313
 - Git
 
 Não substitua essas tecnologias sem autorização explícita.
+
+A estrutura já versionada usa o Maven Wrapper e o parent do Spring Boot para gerenciar versões. O desenvolvimento local atual usa PostgreSQL; os testes usam H2. Essas escolhas da estrutura inicial não encerram as decisões ainda abertas em `docs/architecture/decisions/`.
 
 ## 3. Fonte de verdade e decisões
 - Consulte `README.md`, `SKILLS.md` e `docs/` antes de implementar.
@@ -31,13 +39,18 @@ Não substitua essas tecnologias sem autorização explícita.
 ## 4. Diretrizes de desenvolvimento
 - Priorize código simples, coeso, legível e testável.
 - Separe responsabilidades por camadas e mantenha regras de negócio fora dos controllers e templates.
+- Use `config` para configuração geral, `security` para segurança e `controller` para entradas HTTP e seleção de views.
+- Use `dto` para dados de entrada e saída, `entity` para persistência, `enums` para tipos enumerados e `exception` para exceções e seu tratamento.
+- Coloque regras de negócio e limites transacionais em `service`. Preserve o acesso a dados em `repository`.
 - Use validação no servidor para entradas recebidas.
 - Proteja operações e recursos de acordo com as permissões efetivamente definidas.
 - Não confie apenas na interface para aplicar autorização ou regras de negócio.
 - Evite duplicidade de inscrições e condições de corrida na reserva de vagas; defina e teste a estratégia quando a regra de negócio for aprovada.
+- Configure credenciais por variáveis de ambiente. Evite colocá-las em código, logs ou arquivos versionados.
 - Não exponha senhas, tokens ou dados sensíveis em logs.
 - Não adicione dependências sem justificar sua necessidade.
 - Não introduza funcionalidades que não estejam nos requisitos aprovados ou em uma tarefa explicitamente autorizada.
+- Revise a configuração provisória de segurança quando implementar a autenticação e as regras de acesso previstas nos requisitos.
 
 ## 5. Testes e qualidade contínua
 Toda evolução deve preservar e ampliar a suíte de testes. Antes de considerar uma tarefa concluída:
@@ -48,7 +61,7 @@ Toda evolução deve preservar e ampliar a suíte de testes. Antes de considerar
 5. Execute testes E2E dos fluxos afetados, quando a infraestrutura E2E estiver disponível.
 6. Verifique regressões e atualize a documentação.
 
-A estratégia detalhada está em `docs/testing/test-strategy.md`.
+Execute a compilação e os testes com o Maven Wrapper após mudanças de código. A estratégia detalhada está em `docs/testing/test-strategy.md`.
 
 Não declare testes como aprovados sem executá-los. Informe claramente testes não executados e limitações do ambiente.
 
