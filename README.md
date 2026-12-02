@@ -31,7 +31,8 @@ Sistema web para divulgação e gerenciamento de eventos acadêmicos — semanas
 **Fase 1 em execução** — autenticação, cadastro público, administração de perfis, Docker e CI.
 
 Status dos requisitos:
-- RF01, RF02, RF04 — em implementação (Fase 1).
+- RF02 — implementado na PR3.
+- RF01 e RF04 — em implementação (Fase 1).
 - RF03, RF05–RF14 — planejados para Fases 2–4.
 - RT01–RT05 — cobertura conforme `docs/requirements/technical-requirements.md`.
 
@@ -65,6 +66,12 @@ Crie o banco `eventif` e conceda ao usuário do aplicativo acesso ao esquema. Co
 ```shell
 mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
+
+### Autenticação (PR3)
+
+Abra `http://localhost:8080/login` e entre com o e-mail e a senha de uma conta criada na inicialização. A autenticação usa sessão e redireciona para `/`. A página inicial será entregue na PR4. Conta inativa, e-mail desconhecido e senha incorreta recebem a mensagem “Credenciais inválidas”.
+
+As rotas em `/admin/**` exigem o perfil de administrador e as rotas em `/organizador/**` exigem o perfil de organizador. O logout usa um formulário `POST /logout` com token CSRF. Na PR3, esse formulário está disponível na página de acesso negado para usuários autenticados.
 
 ### Usuários iniciais e testes
 

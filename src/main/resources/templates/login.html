@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrar | EventIF</title>
+</head>
+<body>
+    <main>
+        <h1>Entrar no EventIF</h1>
+        <p th:if="${param.error}" role="alert">Credenciais inválidas</p>
+        <p th:if="${param.logout}" role="status">Sessão encerrada.</p>
+        <form method="post" th:action="@{/login}">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="username" required>
+            <label for="password">Senha</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+            <button type="submit">Entrar</button>
+        </form>
+    </main>
+</body>
+</html>
