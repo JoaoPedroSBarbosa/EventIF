@@ -11,18 +11,23 @@
                 <div class="card shadow">
                     <div class="card-body p-4">
                         <h3 class="text-center mb-4">Criar Conta</h3>
-                        <form th:action="@{/cadastro}" method="post">
+                        <form th:action="@{/cadastro}" th:object="${cadastroForm}" method="post">
                             <div class="mb-3">
                                 <label for="nome" class="form-label">Nome Completo</label>
-                                <input type="text" class="form-control" id="nome" name="nome" required>
+                                <input type="text" class="form-control" th:field="*{nome}" th:errorclass="is-invalid" required>
+                                <div class="invalid-feedback" th:errors="*{nome}"></div>
                             </div>
                             <div class="mb-3">
                                 <label for="email" class="form-label">E-mail</label>
-                                <input type="email" class="form-control" id="email" name="email" required>
+                                <input type="email" class="form-control" th:field="*{email}" th:errorclass="is-invalid" required>
+                                <div class="invalid-feedback" th:errors="*{email}"></div>
                             </div>
                             <div class="mb-3">
                                 <label for="senha" class="form-label">Senha</label>
-                                <input type="password" class="form-control" id="senha" name="senha" required minlength="8">
+                                <input type="password" class="form-control" id="senha" name="senha"
+                                       th:classappend="${#fields.hasErrors('senha')} ? 'is-invalid'"
+                                       autocomplete="new-password" required minlength="8">
+                                <div class="invalid-feedback" th:errors="*{senha}"></div>
                                 <div class="form-text">Mínimo de 8 caracteres.</div>
                             </div>
                             <button type="submit" class="btn btn-success w-100">Cadastrar</button>

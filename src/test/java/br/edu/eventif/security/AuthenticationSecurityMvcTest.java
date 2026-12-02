@@ -227,7 +227,7 @@ class AuthenticationSecurityMvcTest {
     @RestController
     static class TestRoutes {
 
-        @GetMapping({"/", "/eventos/exemplo", "/cadastro", "/area-autenticada", "/admin/exemplo", "/organizador/exemplo"})
+        @GetMapping({"/eventos/exemplo", "/area-autenticada", "/admin/exemplo", "/organizador/exemplo"})
         String respond() {
             return "Rota de teste";
         }

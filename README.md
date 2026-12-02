@@ -34,7 +34,8 @@ Sistema web para divulgação e gerenciamento de eventos acadêmicos — semanas
 
 Status dos requisitos:
 - RF02 — implementado na PR3.
-- RF01 e RF04 — em implementação (Fase 1).
+- RF01 — implementado na PR5.
+- RF04 — em implementação (Fase 1).
 - RF03, RF05–RF14 — planejados para Fases 2–4.
 - RT01–RT05 — cobertura conforme `docs/requirements/technical-requirements.md`.
 
@@ -71,9 +72,13 @@ mvn spring-boot:run -Dspring-boot.run.profiles=dev
 
 ### Autenticação (PR3)
 
-Abra `http://localhost:8080/login` e entre com o e-mail e a senha de uma conta criada na inicialização. A autenticação usa sessão e redireciona para `/`. A página inicial será entregue na PR4. Conta inativa, e-mail desconhecido e senha incorreta recebem a mensagem “Credenciais inválidas”.
+Abra `http://localhost:8080/login` e entre com o e-mail e a senha de uma conta criada na inicialização. A autenticação usa sessão e redireciona para `/`. A rota inicial renderiza o template da PR4. Conta inativa, e-mail desconhecido e senha incorreta recebem a mensagem “Credenciais inválidas”.
 
 As rotas em `/admin/**` exigem o perfil de administrador e as rotas em `/organizador/**` exigem o perfil de organizador. O logout usa um formulário `POST /logout` com token CSRF. Na PR3, esse formulário está disponível na página de acesso negado para usuários autenticados.
+
+### Cadastro público (PR5)
+
+Em `/cadastro`, informe nome, um e-mail válido e uma senha com pelo menos oito caracteres. O cadastro cria uma conta ativa de participante e redireciona para `/login` com uma confirmação. Em caso de erro, o formulário mantém o nome e o e-mail preenchidos.
 
 ### Usuários iniciais e testes
 
