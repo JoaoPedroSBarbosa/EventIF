@@ -1,4 +1,4 @@
-package br.edu.if.eventif;
+package br.edu.eventif;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

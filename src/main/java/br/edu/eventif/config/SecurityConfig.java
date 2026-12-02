@@ -1,4 +1,4 @@
-package br.edu.if.eventif.config;
+package br.edu.eventif.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

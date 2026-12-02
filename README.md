@@ -20,8 +20,8 @@ A plataforma tem como objetivo permitir a divulgação de eventos, inscrição e
 - Maven
 - Git
 
-## Estado atual
-**Fase:** levantamento e especificação de requisitos.
+## Estrutura atual
+Esqueleto com Spring Boot 3.x, MVC + Thymeleaf, Spring Data JPA, Spring Security 6, MySQL e H2 exclusivamente em testes. Pacote-base: `br.edu.eventif` (ADR-003). A organização interna dos pacotes permanece PENDENTE. Nenhum requisito funcional RF01–RF14 foi implementado ainda.
 
 O repositório ainda não possui implementação. As funcionalidades iniciais estão registradas em `docs/requirements/functional-requirements.md`. Regras não definidas estão listadas em `docs/requirements/open-questions.md`.
 
