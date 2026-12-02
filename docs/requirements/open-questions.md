@@ -57,13 +57,13 @@
 ## Infraestrutura
 - ✅ Política de senha — mínimo 8, sem complexidade (RN-L07).
 - ✅ Docker preferencial para subir o projeto (RT05).
-- 🔴 **Imagem base do `Dockerfile`.** Proposta: `eclipse-temurin:21-jre-alpine`.
-- 🔴 **Versão do MySQL no `docker-compose.yml`.** Proposta: `mysql:8.4` (LTS).
+- ✅ Imagem base do `Dockerfile` — build com `maven:3.9-eclipse-temurin-21-alpine`, runtime com `eclipse-temurin:21-jre-alpine` (ADR-008).
+- ✅ Versão do MySQL no `docker-compose.yml` — `mysql:8.4` (LTS, ADR-008).
 - 🔴 Uso de Maven Wrapper (`mvnw`).
 - 🔴 Testcontainers para testes de integração com MySQL real.
 - 🔴 Playwright para E2E.
-- 🔴 CI com GitHub Actions (proposta aceita implicitamente; confirmar no PR1).
-- 🔴 Ferramenta de migração de banco (Flyway, Liquibase ou `ddl-auto`).
+- ✅ CI com GitHub Actions — workflow `.github/workflows/ci.yml` com `mvn -B verify` (ADR-007).
+- 🔴 Ferramenta de migração de banco (Flyway, Liquibase ou `ddl-auto`). `dev` usa `update` temporariamente (ADR-002).
 - 🔴 Efeito de `Usuario.ativo` na autenticação e sessões.
 - 🔴 Estratégia de concorrência para reserva de vagas (Fase 3).
 - 🔴 Integrantes do projeto e link do vídeo no `README` — a preencher pelo grupo (RT05).

@@ -55,7 +55,7 @@ Status dos requisitos:
    git clone <URL-do-repositório>
    cd eventIF
    ```
-2. Copie `.env.example` para `.env` e preencha `ADMIN_PASSWORD` e `DEMO_USERS_PASSWORD` com valores locais. Ajuste as demais variáveis conforme necessário.
+2. Copie `.env.example` para `.env` e **preencha obrigatoriamente** `ADMIN_PASSWORD` e `DEMO_USERS_PASSWORD` com valores locais (mínimo 8 caracteres, RN-L07). O `docker compose` falha com mensagem clara se essas variáveis estiverem vazias ou ausentes. Ajuste `MYSQL_*`, `APP_PORT` e `MYSQL_PORT` se necessário.
 3. Execute `docker compose up --build` e acesse `http://localhost:8080`.
 
 ### Modo B — MySQL local

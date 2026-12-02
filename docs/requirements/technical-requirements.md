@@ -43,13 +43,14 @@ O `README.md` deve permitir que **qualquer pessoa** suba o projeto apenas seguin
 7. Visão geral da estrutura do projeto (pacotes principais).
 8. Extras implementados e o que ficou faltando, se for o caso.
 
-## Docker — planejamento
+## Docker — implementação
 
-- **`Dockerfile`** multi-stage: build com Maven + JDK 21, runtime com JRE 21 enxuto. Imagem base sugerida: `eclipse-temurin:21-jre-alpine` (a confirmar — ver `open-questions.md`).
-- **`docker-compose.yml`** com dois serviços: `app` e `mysql`. Volume persistente para o MySQL. `healthcheck` no MySQL para evitar corrida no `depends_on`. `app` aguarda `mysql` saudável antes de subir.
-- **`.env.example`** na raiz com `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`, `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`. Usuário copia para `.env` e ajusta.
+- **`Dockerfile`** multi-stage: build com `maven:3.9-eclipse-temurin-21-alpine`, runtime com `eclipse-temurin:21-jre-alpine` (ADR-008).
+- **`docker-compose.yml`** com dois serviços (`app`, `mysql:8.4`), volume persistente, healthcheck no MySQL e `depends_on: condition: service_healthy`.
+- **`.env.example`** versionado. `.env` ignorado pelo Git.
+- Variáveis obrigatórias usam `${VAR:?msg}` no compose para falhar cedo com mensagem clara.
 - **URL de acesso:** `http://localhost:8080`.
-- **Modo manual (sem Docker):** MySQL 8.x local + `mvn spring-boot:run`.
+- **Modo manual (sem Docker):** MySQL 8.x local + `mvn spring-boot:run -Dspring-boot.run.profiles=dev`.
 
 ## Notas de compatibilidade com documentos existentes
 
