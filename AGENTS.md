@@ -55,7 +55,7 @@ Não declare testes como aprovados sem executá-los. Informe claramente testes n
 ## 6. Documentação
 - Mantenha este arquivo focado em instruções para agentes.
 - Mantenha `SKILLS.md` como guia de conhecimento e procedimentos recorrentes do projeto.
-- Mantenha requisitos, regras de negócio, arquitetura, decisões e estratégia de testes nos documentos próprios em `docs/`.
+- Mantenha requisitos, regras de negócio, arquitetura, decisões, estratégia de testes e planejamento nos documentos próprios em `docs/`. Planejamento de fases e divisão de trabalho em `docs/planning/`.
 - Atualize a documentação na mesma alteração que modificar comportamento, requisitos ou decisões relevantes.
 
 ## 7. Idioma e comunicação

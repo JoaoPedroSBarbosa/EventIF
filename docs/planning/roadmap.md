@@ -1,6 +1,6 @@
 # Roadmap — eventIF
 
-**Status:** planejamento inicial em 2026-12-02, alinhado ao estado atual do repositório.
+**Status:** planejamento inicial, alinhado ao estado atual do repositório.
 
 ## Fases
 

@@ -1,6 +1,6 @@
 # Plano de execução — Fase 1: Autenticação e base de segurança
 
-**Status:** plano aprovado para execução em 2026-12-02.
+**Status:** plano aprovado para execução
 
 ## Escopo
 

@@ -1,0 +1,29 @@
+# Git
+.git
+.gitignore
+
+# Build
+target/
+*.jar
+
+# IDE
+.idea/
+.vscode/
+.settings/
+*.iml
+
+# Docker (não precisa ir para o contexto)
+Dockerfile
+docker-compose.yml
+.env
+.env.example
+
+# Docs e planning (não são necessários na imagem)
+docs/
+README.md
+AGENTS.md
+SKILLS.md
+
+# Testes E2E
+node_modules/
+tests/e2e/
