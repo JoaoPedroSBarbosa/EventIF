@@ -15,9 +15,9 @@ A plataforma tem como objetivo permitir a divulgação de eventos, inscrição e
 - Spring MVC + Thymeleaf (renderização no servidor; sem SPA/React)
 - Spring Data JPA + Hibernate
 - Spring Security 6 (autenticação por formulário e autorização por perfil)
-- PostgreSQL ou MySQL
+- MySQL
 - H2 exclusivamente para testes
-- Maven ou Gradle (a definir)
+- Maven
 - Git
 
 ## Estado atual
@@ -36,4 +36,17 @@ O repositório ainda não possui implementação. As funcionalidades iniciais es
 Os requisitos funcionais RF01–RF14 foram recebidos como escopo inicial. Ainda precisam de detalhamento e critérios de aceitação antes de serem considerados especificados e aprovados para implementação.
 
 ## Desenvolvimento
-As instruções de instalação, execução e testes serão adicionadas quando a estrutura Spring Boot for criada.
+
+### Pré-requisitos
+- Java 21
+- Maven
+- MySQL (para o perfil `dev`)
+
+### Banco de dados local (MySQL)
+Criar o banco e o usuário usados pelo perfil `dev`:
+
+```sql
+CREATE DATABASE eventif CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'eventif'@'localhost' IDENTIFIED BY 'eventif';
+GRANT ALL PRIVILEGES ON eventif.* TO 'eventif'@'localhost';
+FLUSH PRIVILEGES;

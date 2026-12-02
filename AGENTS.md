@@ -12,9 +12,9 @@ O sistema deverá permitir divulgação de eventos, inscrições em atividades, 
 - Não utilizar SPA nem React
 - Spring Data JPA com Hibernate
 - Spring Security 6, autenticação por formulário e autorização por perfil
-- Banco relacional PostgreSQL ou MySQL
+- Banco relacional MySQL
 - H2 somente em testes
-- Maven ou Gradle (a definir)
+- Maven
 - Git
 
 Não substitua essas tecnologias sem autorização explícita.
