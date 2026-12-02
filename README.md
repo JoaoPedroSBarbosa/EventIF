@@ -1,5 +1,7 @@
 # eventIF
 
+![CI](https://github.com/JoaoPedroSBarbosa/EventIF/actions/workflows/ci.yml/badge.svg)
+
 Sistema web para divulgação e gerenciamento de eventos acadêmicos — semanas de curso, congressos e jornadas — com inscrição em atividades, controle de presença e emissão de certificados.
 
 ## Integrantes
