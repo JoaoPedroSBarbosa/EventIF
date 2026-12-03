@@ -9,10 +9,14 @@ A proteção é feita no **servidor**. Esconder um botão na tela não conta com
 | **RS01** | Configuração com `SecurityFilterChain` e página de login própria. |
 | **RS02** | `UserDetailsService` que carrega o usuário do banco pelo e-mail. |
 | **RS03** | Senhas com `BCryptPasswordEncoder`. |
-| **RS04** | Regras por URL: rotas públicas (`/`, `/eventos/**`, `/cadastro`, `/login`); `/organizador/**` só para `ORGANIZADOR`; `/admin/**` só para `ADMIN`; o restante exige login. |
+| **RS04** | Regras por URL: rotas públicas (`/`, `/eventos/**`, `/cadastro`, `/login`); `/organizador/**` só para `ORGANIZADOR`; `/admin/**` só para `ADMIN`; `/participante/**` só para `PARTICIPANTE`; o restante exige login. |
 | **RS05** | Organizador só altera os próprios eventos: trocar o id na URL deve resultar em **403**. |
 | **RS06** | Participante só vê e cancela as próprias inscrições (o usuário vem da sessão, não do formulário). |
 | **RS07** | Menus exibidos conforme o perfil com `sec:authorize`, e um usuário `ADMIN` criado na subida da aplicação. |
+
+## Certificado (RF14)
+
+O acesso ao certificado exige o perfil `PARTICIPANTE` (RS04). A identidade é obtida da sessão via `Principal` (RS06). O serviço valida o próprio participante, o estado atual do evento e a presença válida mesmo no acesso direto. Evento inexistente ou participante inelegível recebe `404` genérico e sem dados de certificado. O tratamento de autenticação e o contrato completo estão em [`phase-4.md`](../planning/phase-4.md).
 
 ## Observações derivadas
 

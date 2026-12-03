@@ -1,6 +1,6 @@
 # Plano de execução — Fase 4: certificados e fechamento
 
-**Status:** proposta de execução do RF14, registrada em 2026-12-03. O requisito e as regras base já estão aprovados; a política de reimpressão permanece **PENDENTE** em `docs/requirements/open-questions.md`.
+**Status:** contrato F4-0 formalizado para revisão. O RF14 e as regras base permanecem aprovados. F4-1, F4-2 e F4-3 aguardam execução.
 **Dependências:** Fase 3 integrada e validada; modelo `Inscricao` e presença disponíveis.
 **Divisão:** `phase-4-division.md`.
 
@@ -11,7 +11,7 @@
 - Disponibilizar o acesso a partir de “Minhas inscrições”, somente para evento encerrado e quando o participante for elegível.
 - Validar no serviço o estado do evento, a identidade da sessão e a elegibilidade, mesmo se a URL for acessada diretamente.
 - Cobrir regras com testes unitários/integração, MVC/segurança e E2E; atualizar rastreabilidade e instruções.
-- Fechar a política de reimpressão antes de considerar o RF14 pronto.
+- Permitir reimpressão sob demanda enquanto o evento permanecer encerrado e o participante continuar elegível.
 
 ## Critérios de aceitação já aprovados
 
@@ -21,29 +21,37 @@
 - Identidade do participante vem da sessão; não se aceita `usuarioId` enviado pelo navegador (RS06).
 - Tentativa de consultar certificado de outra pessoa, evento ainda aberto ou participante inelegível não pode revelar dados de certificado.
 
-## Decisão pendente e limites
+## Decisão de reimpressão e limites
 
-- **Política de reimpressão:** permanece **PENDENTE**. Recomenda-se permitir que a pessoa elegível abra e imprima novamente a página enquanto o evento permanecer encerrado e os critérios de elegibilidade forem atendidos. Como o RF14 pede uma página imprimível e não exige emissão única ou histórico, não se recomenda criar entidade persistida de certificado. Confirmar a recomendação em F4-0 antes de implementar.
+- **Política de reimpressão:** a pessoa elegível pode abrir e imprimir novamente a página enquanto o evento permanecer em `EVENTO_ENCERRADO` e os critérios de elegibilidade forem atendidos. O serviço valida os critérios e gera os dados sob demanda a cada acesso, sem entidade de certificado, PDFs armazenados ou histórico de emissões (Q28).
 - **Código/validação pública:** não faz parte do RF14 aprovado. Não adicionar código único, QR code ou endpoint público de validação nesta fase; a questão permanece aberta para trabalho futuro, caso o produto aprove esse requisito.
-- **Formato:** o requisito pede uma página imprimível; a proposta é HTML/Thymeleaf com CSS `@media print` e chamada de impressão do navegador. Não gerar PDF no servidor nem adicionar dependência sem requisito aprovado.
+- **Formato:** o requisito pede uma página imprimível; o contrato usa HTML/Thymeleaf com CSS `@media print` e chamada de impressão do navegador. Não gerar PDF no servidor nem adicionar dependência sem requisito aprovado.
 
-## Contrato proposto para F4-0
+## Contrato F4-0
 
-- `GET /participante/eventos/{eventoId}/certificado` — usa `Principal` para identificar a pessoa; retorna a view imprimível somente após validar estado, vínculo de presença ativa e propriedade dos dados.
-- `CertificadoView` (nome provisório): `participanteNome`, `eventoTitulo`, `cargaHorariaTotal` e, se necessário para a apresentação, `eventoLocal`/`eventoDataInicio`.
-- `CertificadoService` concentra a elegibilidade e a consolidação; controller apenas obtém principal, chama o serviço e retorna a view.
-- Exibir o link em “Minhas inscrições” como ação por evento, sem duplicá-lo por atividade. A consulta/serviço deve permitir que a tela determine a elegibilidade sem confiar em parâmetro do cliente.
+- `GET /participante/eventos/{eventoId}/certificado` exige `ROLE_PARTICIPANTE`. O único identificador de recurso recebido é `eventoId`. O controller usa `Principal.getName()` para identificar a pessoa pela sessão. Parâmetros de identidade enviados pelo cliente não participam da consulta.
+- `CertificadoView` fornece `participanteNome` (`String`), `eventoTitulo` (`String`) e `cargaHorariaTotal` (`BigDecimal`). A tela e a impressão apresentam esses três dados. A view Thymeleaf é `participante/certificado`, com o DTO no atributo de modelo `certificado`.
+- `CertificadoService` resolve o próprio participante, valida o estado atual do evento e exige ao menos uma inscrição `ATIVA` com `presente=true` do participante em atividade daquele evento. A soma usa apenas essas inscrições, preserva as frações e não tem mínimo adicional. O controller delega a regra ao serviço e traduz o resultado para a resposta HTTP.
+- Exibir em “Minhas inscrições” uma única ação de certificado por `eventoId` elegível, mesmo com várias inscrições ou títulos iguais entre eventos. A consulta da lista usa a mesma regra de elegibilidade do serviço, aplicada à identidade da sessão. A ação aponta para a rota do certificado, que valida os critérios novamente no acesso direto.
 - Reutilizar fragmentos visuais existentes; CSS de impressão oculta navegação, rodapé e controles, preservando o conteúdo do certificado.
-- Resposta para ausência/ineligibilidade: seguir o padrão de recurso não encontrado já utilizado no projeto, sem confirmar a existência de evento privado ou certificado de terceiro.
+- Para participante autenticado, evento inexistente, evento fora de `EVENTO_ENCERRADO` e ausência de presença válida retornam `404` com a mesma resposta genérica, sem dados de certificado ou indicação da causa. Visitante é redirecionado ao login. Usuário autenticado sem `ROLE_PARTICIPANTE` recebe `403`.
+
+## Verificação do contrato
+
+| Critério | Verificação em F4-1 e F4-2 |
+|---|---|
+| CA14.1 | Encerrado com presença válida permite acesso. Evento inexistente, aberto ou reaberto, inscrição cancelada, inscrição ativa sem presença e presença exclusiva de outro participante não dão acesso. Verificar login, perfil e que parâmetros de identidade do cliente não mudam o resultado. |
+| CA14.2 | Exibir nome, título do evento e soma decimal apenas das inscrições válidas do próprio participante naquele evento. |
+| CA14.3 | Exibir uma ação por evento elegível em “Minhas inscrições”. Em tela e na impressão, verificar os três dados do certificado e, na impressão, a ausência de navegação, rodapé e controles. Repetir o acesso enquanto elegível e verificar o bloqueio após reabertura. |
 
 ## Entregas
 
 | Entrega | Escopo | Responsável | Dependência |
 |---|---|---|---|
-| **F4-0 — Contratos e decisão** | Confirmar reimpressão recomendada, critérios, rota, view e fronteira serviço/controller. Manter código de validação fora do escopo. | A + B | Nenhuma |
-| **F4-1 — Regra e consulta do certificado** | Consulta consolidada, validação do evento encerrado/elegibilidade/identidade e endpoint protegido; testes unitários, integração, MVC e segurança. | A | F4-0 |
-| **F4-2 — Página imprimível e acesso** | Template do certificado, estilo de impressão e ação por evento em “Minhas inscrições”; teste E2E do fluxo elegível e casos sem acesso. | B | Contrato F4-0; integração após F4-1 |
-| **F4-3 — Integração e fechamento** | Regressão Maven, E2E, revisão cruzada, rastreabilidade, documentação da Fase 4 e preparação da revisão final do README/PR9. | A + B | F4-1 e F4-2 |
+| **F4-0 — Contratos e decisão** | Registrar reimpressão, critérios, rota, view e fronteira serviço/controller. | Responsável pela Fase 4 | Nenhuma |
+| **F4-1 — Regra e consulta do certificado** | Consulta consolidada, validação do evento encerrado/elegibilidade/identidade e endpoint protegido; testes unitários, integração, MVC e segurança. | Responsável pela Fase 4 | F4-0 |
+| **F4-2 — Página imprimível e acesso** | Template do certificado, estilo de impressão e ação por evento em “Minhas inscrições”; teste E2E do fluxo elegível e casos sem acesso. | Responsável pela Fase 4 | Contrato F4-0; integração após F4-1 |
+| **F4-3 — Integração e fechamento** | Regressão Maven, E2E, revisão cruzada, rastreabilidade, documentação da Fase 4 e preparação da revisão final do README/PR9. | Responsável pela Fase 4 | F4-1 e F4-2 |
 
 ## Definition of Done da Fase 4
 

@@ -50,7 +50,7 @@ Requisitos funcionais:
 - **RF08 e RF11–RF13** — implementados na Fase 3 e cobertos por testes Maven e Playwright.
 - **RF14** — planejado para a Fase 4.
 
-Os planos e divisões das Fases 3 e 4 estão em [`docs/planning/`](docs/planning/). A Fase 3 foi validada; o plano da Fase 4 detalha o RF14 e mantém a política de reimpressão como pendente até confirmação.
+Os planos e divisões das Fases 3 e 4 estão em [`docs/planning/`](docs/planning/). A Fase 3 foi validada. O contrato F4-0 do RF14 registra a política de reimpressão sob demanda e aguarda revisão antes de F4-1.
 
 Os requisitos técnicos RT01–RT05 têm cobertura parcial ou faseada; consulte [`docs/requirements/technical-requirements.md`](docs/requirements/technical-requirements.md). RT02 está integrado às consultas da home e RT04 foi confirmado no MySQL do Docker.
 

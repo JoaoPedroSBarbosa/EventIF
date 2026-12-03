@@ -48,9 +48,13 @@ O ciclo principal de `Evento.status` é `RASCUNHO` → `PUBLICADO` → `EVENTO_I
 - **RN-L06 (nova, resolve D21):** a carga horária total exibida no certificado é a **soma aritmética das `cargaHoraria`** das atividades em que o participante tem presença registrada (`presente = true`) e inscrição `ATIVA`. Atividades sem presença ou com inscrição cancelada não somam.
 - **RN-L07 (nova, resolve D4):** a senha do usuário deve ter no mínimo **8 caracteres**, sem exigência de complexidade adicional (maiúsculas, símbolos, etc.). Aplicável no cadastro e na troca de senha.
 
+## Reimpressão de certificado — decisão F4-0
+
+- O participante pode abrir e imprimir novamente o certificado enquanto o evento permanecer em `EVENTO_ENCERRADO` e a elegibilidade do RN07 continuar atendida. Os dados são calculados sob demanda a cada acesso. Não há entidade de certificado, armazenamento de PDFs ou histórico de emissões (Q28).
+
 ## Regras ainda não definidas
 
 - Vagas obrigatórias: ✅ resolvida por A1 (`Integer` positivo obrigatório).
-- Cálculo de código de certificado; política de reimpressão; efeito de `Usuario.ativo` permanecem em `open-questions.md`.
+- Cálculo de código de certificado e efeito de `Usuario.ativo` permanecem em `open-questions.md`.
 
 Não inferir regras adicionais a partir de recomendações ou exemplos. Registrar novas regras aqui somente após confirmação.

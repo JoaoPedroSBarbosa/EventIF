@@ -42,11 +42,11 @@
 23. ✅ Auditoria de quem marcou — **não**.
 
 ## Certificados
-24. 🟡 Consolidação do certificado — RN07 exige presença ≥ 1; layout/consolidação abertos.
+24. ✅ Consolidação do certificado — Uma página por participante e evento elegível, com nome, título do evento e carga horária total conforme RN07 e RN-L06. A composição visual será desenvolvida em F4-2.
 25. ✅ Carga horária = soma das `cargaHoraria` com presença (RN-L06).
 26. ✅ Sem carga horária mínima.
 27. 🔴 Código único / página pública de validação?
-28. 🟡 Reimpressão — RN07 restringe a `EVENTO_ENCERRADO`; política de reimpressão aberta.
+28. ✅ Reimpressão — Permitida enquanto o evento permanecer em `EVENTO_ENCERRADO` e o participante continuar elegível conforme RN07. Dados gerados sob demanda, sem entidade de certificado, PDFs armazenados ou histórico de emissões. Decisão registrada em F4-0 (ver `business-rules.md` e `../planning/phase-4.md`).
 
 ## Produto e operação
 29. 🔴 Perfil/detalhes públicos de organizador?
