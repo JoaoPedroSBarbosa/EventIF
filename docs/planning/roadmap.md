@@ -1,6 +1,6 @@
 # Roadmap — eventIF
 
-**Status:** atualizado em 2026-12-03; Fases 2 e 3 detalhadas em seus documentos de planejamento.
+**Status:** atualizado em 2026-12-03; Fases 2 e 3 concluídas, Fase 4 planejada para o RF14 e fechamento do projeto.
 
 ## Fases
 
@@ -12,7 +12,7 @@
 | **3** | Inscrições e presença: RF08, RF11, RF12, RF13; vagas restantes reais em RF10 | Fase 2 | A: modelo e ciclo de inscrição · B: presença, Minhas inscrições e consulta de vagas |
 | **4** | Certificados e fechamento: RF14, E2E completo, regressão, README final | Fase 3 | Ambos |
 
-Os detalhamentos e divisões estão em `phase-2.md`, `phase-2-division.md`, `phase-3.md` e `phase-3-division.md`. A Fase 3 depende da Fase 2 integrada. Antes de implementar cada requisito, devem ser concluídos seus critérios de aceitação ainda ausentes e as decisões pendentes que o bloqueiam.
+Os detalhamentos e divisões estão em `phase-2.md`, `phase-2-division.md`, `phase-3.md`, `phase-3-division.md`, `phase-4.md` e `phase-4-division.md`. Fases 2 e 3 estão integradas. Na Fase 4, confirmar a política de reimpressão listada em `open-questions.md` antes de implementar RF14. PR9 permanece reservado ao fechamento final, com dados dos integrantes e vídeo.
 
 ## Cobertura dos requisitos técnicos (RT01–RT05)
 
