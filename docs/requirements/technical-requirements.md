@@ -10,8 +10,8 @@
 |---|---|---|
 | **RT01** | Camadas separadas: controller → service → repository, sem regra de negócio no controller. | Aplicado em todo PR. Reforçado por `SKILLS.md §3`. |
 | **RT02** | Spring Data JPA com **pelo menos uma consulta derivada** (ex.: `findByStatus`) e **uma consulta paginada**. | Métodos derivados e paginados de `EventoRepository` integrados à home; cobertura de integração/MVC aprovada em H2 por `mvn -B verify` em 2026-12-03. |
-| **RT03** | Validação com Bean Validation (`@NotBlank`, `@Email`, `@Positive`). | `@NotBlank` e `@Email` no cadastro (PR5, Fase 1). `@Positive` em `Atividade.vagas` (Fase 2). |
-| **RT04** | Dados de exemplo carregados na subida: **2 categorias**, **2 eventos com atividades**, **um usuário de cada perfil**. | **Parcialmente verificado em 2026-12-03:** seed de categorias, eventos e atividades confirmado manualmente no MySQL do Docker. Conferência dos usuários de cada perfil no mesmo banco ainda pendente. |
+| **RT03** | Validação com Bean Validation (`@NotBlank`, `@Email`, `@Positive`). | `@NotBlank` e `@Email` no cadastro (Fase 1). `@NotBlank`/`@NotNull` em evento e `@NotNull`, `@Positive` e `@Digits` em campos de atividade implementados na F2-3. |
+| **RT04** | Dados de exemplo carregados na subida: **2 categorias**, **2 eventos com atividades**, **um usuário de cada perfil**. | **Verificado em 2026-12-03 no MySQL do Docker:** 2 categorias, 2 eventos publicados com 4 atividades e ao menos 1 usuário em cada perfil (`ROLE_ADMIN`: 1; `ROLE_ORGANIZADOR`: 1; `ROLE_PARTICIPANTE`: 7). |
 | **RT05** | `README.md` na raiz com todas as instruções para subir o projeto (ver “Seção 10” — conteúdo abaixo). | Elaborado progressivamente em cada PR. Polimento final em PR9 (Fase 1). |
 
 ## RT04 — detalhamento do seed
@@ -21,13 +21,13 @@
 - Administrador inicial obrigatório com `ADMIN_EMAIL`, `ADMIN_NAME` e `ADMIN_PASSWORD` externos. É a mesma conta inicial prevista em RS07.
 - Contas de demonstração em `dev`: `participante@eventif.local` e `organizador@eventif.local`. Os e-mails podem ser sobrescritos com `DEMO_PARTICIPANTE_EMAIL` e `DEMO_ORGANIZADOR_EMAIL`. A senha é fornecida por `DEMO_USERS_PASSWORD`.
 - E-mails distintos após a normalização, senhas armazenadas com BCrypt e registros existentes preservados nas próximas subidas.
-- RT04 permanece parcialmente atendido até a integração das duas categorias e dos dois eventos com atividades.
+- Em 2026-12-03, consulta no MySQL do Docker confirmou ao menos uma conta de cada perfil; há sete participantes no banco devido aos cenários E2E.
 
 **Categorias, eventos e atividades (Fase 2 — junto com RF05/RF07):**
 - 2 categorias: ex. `Tecnologia`, `Educação`.
 - 2 eventos, ambos `PUBLICADO`, cada um com no mínimo 1 atividade; seed proposto com **2 atividades por evento** para exercitar filtragem/listagem.
 - Organizador dos 2 eventos: `organizador@eventif.local`.
-- Seed de desenvolvimento implementado em `EventoSeedRunner`, idempotente por nome de categoria e título/organizador de evento. Em 2026-12-03, consulta manual ao MySQL do Docker confirmou 2 categorias, 2 eventos `PUBLICADO` e 4 atividades. A conferência dos usuários de cada perfil no banco Docker ainda está pendente; portanto, RT04 segue parcial.
+- Seed de desenvolvimento implementado em `EventoSeedRunner`, idempotente por nome de categoria e título/organizador de evento. Em 2026-12-03, consultas manuais ao MySQL do Docker confirmaram 2 categorias, 2 eventos `PUBLICADO`, 4 atividades e pelo menos um usuário em cada perfil; o banco tinha 1 `ROLE_ADMIN`, 1 `ROLE_ORGANIZADOR` e 7 `ROLE_PARTICIPANTE`.
 
 ## RT05 — conteúdo mínimo do `README.md` (Seção 10)
 

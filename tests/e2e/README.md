@@ -27,7 +27,9 @@ npm ci
 Para usar Google Chrome ou Microsoft Edge já instalado no Windows, escolha o canal e rode em modo visível:
 
 ```powershell
-$env:PLAYWRIGHT_CHANNEL = "chrome" # ou "msedge"+npm run test:headed
+$env:PLAYWRIGHT_CHANNEL = "chrome" # ou "msedge"
+$env:E2E_DEMO_PASSWORD = "senha configurada em DEMO_USERS_PASSWORD no .env"
+npm run test:headed
 ```
 
 Sem definir `PLAYWRIGHT_CHANNEL`, o Playwright usa o Chromium gerenciado por ele. Nesse caso, instale o navegador e execute os testes:
@@ -45,5 +47,6 @@ Os cenários criam e-mails aleatórios para poderem rodar em paralelo e novament
 
 - Cadastro de participante, login com a conta criada e navegação para a página inicial autenticada.
 - Tentativa de cadastrar novamente o mesmo e-mail e exibição da mensagem de duplicidade.
+- Login como organizador de demonstração, criação/publicação de evento, cadastro de atividade e exclusão do evento.
 
 Para encerrar o ambiente local, execute `docker compose down` na raiz. Use `docker compose down -v` somente se também quiser apagar o volume local do MySQL.

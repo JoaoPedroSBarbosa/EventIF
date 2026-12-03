@@ -4,7 +4,7 @@
 **Dependências:** base da Fase 1 integrada; decisões de produto da Fase 2 registradas em `phase-1-division.md` e `open-questions.md`.
 **Divisão de trabalho:** `phase-2-division.md`.
 
-**Progresso em 2026-12-03:** F2-1 (modelo e seed), F2-2 (administração de categorias) e F2-4 (home e detalhes públicos) implementados; `mvn -B verify` passou com 85 testes após F2-2. O seed de categorias, eventos e atividades foi confirmado no MySQL do Docker. Para visualizar as mudanças mais recentes, reconstruir o serviço `app` no Docker. F2-3 (gerenciamento de eventos e atividades pelo organizador) e F2-5 (integração e encerramento) continuam pendentes. RF10 exibe capacidade total; vagas restantes reais dependem das inscrições da Fase 3.
+**Progresso em 2026-12-03:** F2-1 (modelo e seed), F2-2 (administração de categorias), F2-3 (gerenciamento de eventos e atividades) e F2-4 (home e detalhes públicos) implementados. `mvn -B verify` passou com 91 testes, e o responsável confirmou que todos os cenários E2E passaram no Docker após reconstruir o serviço `app`. RT02 e RT04 foram verificados; consultas no MySQL confirmaram 2 categorias, 2 eventos publicados com 4 atividades e usuários nos três perfis. F2-5: verificações e documentação concluídas; revisão final antes do merge permanece pendente. RF10 exibe capacidade total; vagas restantes reais dependem das inscrições da Fase 3.
 
 ## Escopo
 
@@ -43,11 +43,11 @@ Decisões de produto já confirmadas e aplicáveis incluem: eventos podem não t
 | **F2-0 — Requisitos e contratos** | A + B | RFs organizados conforme a definição do responsável, critérios rastreáveis e contratos de integração entre serviços e telas; pendências técnicas registradas. | Nenhuma; bloqueia código do RF correspondente |
 | **F2-1 — Modelo e persistência** | A | Entidades `Categoria`, `Evento` e `Atividade`, repositórios, associações/constraints aprovadas e seed idempotente para RT04. | F2-0 para decisões necessárias ao modelo |
 | **F2-2 — Administração de categorias** | B | Casos de uso, rotas, formulários e telas para administração de categoria; exclusão deixa eventos associados sem categoria. | F2-1 |
-| **F2-3 — Eventos e atividades do organizador** | A | Casos de uso, rotas e formulários de gerenciamento, validações e transições aprovadas; organizador só administra os próprios eventos. | F2-1 e critérios detalhados |
+| **F2-3 — Eventos e atividades do organizador** | A (planejado); B (execução atual) | Casos de uso, rotas e formulários de gerenciamento, validações e transições aprovadas; organizador só administra os próprios eventos. | F2-1 e critérios detalhados |
 | **F2-4 — Home e detalhes públicos** | B | Templates Thymeleaf e controller de home com paginação/filtro por categoria; detalhes com atividades e capacidade total (RF09/RF10). | F2-1; contagem real de inscrições integra na Fase 3 |
-| **F2-5 — Integração e encerramento** | A + B | Revisão cruzada, suíte de regressão/E2E afetada, documentação e atualização de RT02/RT04. | F2-2, F2-3 e F2-4 |
+| **F2-5 — Integração e encerramento** | A + B (planejado); B (execução atual) | Revisão, suíte de regressão/E2E afetada, documentação e atualização de RT02/RT04. | F2-2, F2-3 e F2-4 |
 
-F2-2 e F2-3 podem avançar em paralelo depois de F2-1. F2-4 usa o serviço de consulta pública e os métodos paginados de repositório já integrados; o contrato entregue está registrado acima. Vagas restantes devem ser calculadas como capacidade menos inscrições ativas; a contagem real só se completa quando RF11 for implementado na Fase 3.
+No planejamento original, F2-2 e F2-3 avançam em paralelo depois de F2-1. A alocação operacional atual é sequencial pela Pessoa B, conforme `phase-2-division.md`. F2-4 usa o serviço de consulta pública e os métodos paginados de repositório já integrados; o contrato entregue está registrado acima. Vagas restantes devem ser calculadas como capacidade menos inscrições ativas; a contagem real só se completa quando RF11 for implementado na Fase 3.
 
 ## Definition of Done da fase
 

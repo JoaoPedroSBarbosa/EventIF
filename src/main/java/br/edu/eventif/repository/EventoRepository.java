@@ -6,6 +6,7 @@ import br.edu.eventif.entity.Evento;
 import br.edu.eventif.enums.StatusEvento;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -18,6 +19,8 @@ public interface EventoRepository extends JpaRepository<Evento, Long> {
     Page<Evento> findByStatusAndCategoriaId(StatusEvento status, Long categoriaId, Pageable pageable);
 
     Page<Evento> findByOrganizadorId(Long organizadorId, Pageable pageable);
+
+    java.util.List<Evento> findByOrganizadorId(Long organizadorId, Sort sort);
 
     Optional<Evento> findByIdAndOrganizadorId(Long id, Long organizadorId);
 

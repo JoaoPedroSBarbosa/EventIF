@@ -7,14 +7,67 @@
     
     <main class="content-wrapper container mt-4">
         <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2>Meus Eventos</h2>
+            <h1 class="h2">Meus Eventos</h1>
             <a th:href="@{/organizador/eventos/novo}" class="btn btn-success">Novo Evento</a>
         </div>
-        <div class="card shadow-sm">
-            <div class="card-body">
-                <p class="text-muted mb-0">A lista de eventos do organizador aparecerá aqui.</p>
-            </div>
-        </div>
+        <section th:if="${eventos == null or #lists.isEmpty(eventos)}" class="card shadow-sm">
+            <div class="card-body text-secondary">Você ainda não cadastrou eventos.</div>
+        </section>
+        <section th:if="${eventos != null and !#lists.isEmpty(eventos)}" class="vstack gap-3">
+            <article class="card shadow-sm" th:each="evento : ${eventos}">
+                <div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                        <div>
+                            <h2 class="h5 mb-1" th:text="${evento.titulo}">Título do evento</h2>
+                            <p class="text-secondary mb-2">
+                                <span th:text="${evento.local}">Local</span> ·
+                                <span th:text="${evento.dataInicioFormatada}">Início</span> até
+                                <span th:text="${evento.dataFimFormatada}">Fim</span>
+                            </p>
+                            <span class="badge text-bg-secondary" th:text="${evento.status}">RASCUNHO</span>
+                            <span class="small ms-2" th:text="${evento.quantidadeAtividades + ' atividade(s)'}">0 atividades</span>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a class="btn btn-sm btn-outline-success"
+                               th:href="@{/organizador/eventos/{id}/editar(id=${evento.id})}">Editar</a>
+                            <a class="btn btn-sm btn-outline-primary"
+                               th:href="@{/organizador/eventos/{id}/atividades(id=${evento.id})}">Atividades</a>
+                            <form th:action="@{/organizador/eventos/{id}/excluir(id=${evento.id})}" method="post"
+                                  onsubmit="return confirm('Excluir este evento e todas as atividades associadas?');">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <form th:if="${evento.status.name() == 'RASCUNHO'}"
+                              th:action="@{/organizador/eventos/{id}/acao(id=${evento.id})}" method="post">
+                            <input type="hidden" name="acao" value="PUBLICAR">
+                            <button class="btn btn-sm btn-success" type="submit">Publicar</button>
+                        </form>
+                        <form th:if="${evento.status.name() == 'PUBLICADO'}"
+                              th:action="@{/organizador/eventos/{id}/acao(id=${evento.id})}" method="post">
+                            <input type="hidden" name="acao" value="INICIAR">
+                            <button class="btn btn-sm btn-primary" type="submit">Iniciar evento</button>
+                        </form>
+                        <form th:if="${evento.status.name() == 'EVENTO_INICIADO'}"
+                              th:action="@{/organizador/eventos/{id}/acao(id=${evento.id})}" method="post">
+                            <input type="hidden" name="acao" value="ENCERRAR">
+                            <button class="btn btn-sm btn-dark" type="submit">Encerrar evento</button>
+                        </form>
+                        <form th:if="${evento.status.name() == 'EVENTO_ENCERRADO'}"
+                              th:action="@{/organizador/eventos/{id}/acao(id=${evento.id})}" method="post">
+                            <input type="hidden" name="acao" value="REABRIR">
+                            <button class="btn btn-sm btn-success" type="submit">Reabrir evento</button>
+                        </form>
+                        <form th:if="${evento.status.name() != 'RASCUNHO'}"
+                              th:action="@{/organizador/eventos/{id}/acao(id=${evento.id})}" method="post">
+                            <input type="hidden" name="acao" value="DESPUBLICAR">
+                            <button class="btn btn-sm btn-outline-secondary" type="submit">Mover para rascunho</button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        </section>
     </main>
     <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>

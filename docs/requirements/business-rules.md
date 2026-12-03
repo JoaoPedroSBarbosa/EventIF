@@ -3,12 +3,12 @@
 **Status:** atualizado em 2026-12-03 após respostas do responsável pelo produto para D8, D10, Q8, Q16, Q17, Q18, Q19, Q20, Q22 e Q33.
 
 **Convenções:**
-- Regras canônicas usam prefixo `RN` (RN01–RN17).
+- Regras canônicas usam prefixo `RN` (RN01–RN18).
 - Regras legadas preservam seus identificadores como `RN-Lxx`. Não foram renumeradas.
 - As regras ficam na **camada de serviço** e cada violação mostra uma **mensagem clara ao usuário**.
 - Identificadores originais (RF, RNF, RS) permanecem estáveis.
 
-## Regras canônicas (RN01–RN17)
+## Regras canônicas (RN01–RN18)
 
 - **RN01:** o e-mail do usuário é único.
 - **RN02:** `Evento`: `dataFim ≥ dataInicio`. `Atividade`: `fim > início`, e `inicio`/`fim` dentro do período do evento.
@@ -27,6 +27,7 @@
 - **RN15:** o organizador responsável pode despublicar um evento em qualquer estado; após a ação, o estado passa a `RASCUNHO`.
 - **RN16:** um evento só pode ser reaberto se estiver em `EVENTO_ENCERRADO`; após a ação, o estado passa a `PUBLICADO`.
 - **RN17:** inscrição cancelada não aparece na lista de presença da atividade. Se havia presença registrada, ela deixa de contar para certificado; a reinscrição reativa a inscrição sem presença.
+- **RN18:** excluir um evento também exclui todas as atividades associadas. O efeito sobre inscrições, quando a entidade `Inscricao` for implementada, permanece **PENDENTE**.
 
 ## Ciclo de vida do evento — decisão aprovada em 2026-12-03
 

@@ -58,6 +58,7 @@ jobs:
         working-directory: tests/e2e
         env:
           CI: true
+          DEMO_USERS_PASSWORD: ci-demo-password-123
         run: npm test
 
       - name: Stop application and MySQL

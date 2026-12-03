@@ -18,6 +18,7 @@ Decisões arquiteturais serão documentadas individualmente neste diretório, pr
 - [ADR-008 — Containerização com Docker](ADR-008-docker.md) — aceita.
 - [ADR-009 — Eventos permanecem sem categoria após exclusão](ADR-009-eventos-sem-categoria.md) — aceita.
 - [ADR-010 — Ciclo de vida do evento](ADR-010-ciclo-vida-evento.md) — aceita.
+- [ADR-011 — Exclusão de evento e atividades associadas](ADR-011-exclusao-evento-atividades.md) — aceita.
 
 ## Decisões de processo registradas em outros documentos
 - **Automação E2E:** Playwright Test em pacote npm isolado (`tests/e2e/`); Chromium no CI e canais Chrome/Edge opcionais localmente. Detalhes em [`docs/testing/test-strategy.md`](../../testing/test-strategy.md).

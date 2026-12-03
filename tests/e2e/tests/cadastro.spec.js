@@ -26,7 +26,7 @@ test('visitante cria conta, entra e chega à página inicial', async ({ page }) 
   await page.getByRole('button', { name: 'Entrar' }).click();
 
   await expect(page).toHaveURL('/');
-  await expect(page.getByRole('heading', { name: 'Bem-vindo ao eventIF' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Eventos acadêmicos' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Minhas Inscrições' })).toBeVisible();
 });
 

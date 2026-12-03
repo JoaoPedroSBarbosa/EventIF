@@ -81,6 +81,7 @@ O organizador pode criar, consultar, atualizar e excluir seus próprios eventos.
 - **CA05.1** — O organizador gerencia somente os próprios eventos.
 - **CA05.2** — Evento criado inicia em `RASCUNHO`.
 - **CA05.3** — Um evento pode ser criado sem categoria ou associado a uma categoria (zero ou uma).
+- **CA05.4** — Ao excluir um evento, todas as atividades associadas também são excluídas (RN18). O efeito sobre inscrições futuras permanece **PENDENTE** para a Fase 3.
 
 ### RF06 — Publicar e encerrar evento
 O organizador publica e encerra seu evento. Aplicam-se o ciclo e as ações adicionais confirmadas em D10.

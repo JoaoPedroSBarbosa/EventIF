@@ -45,10 +45,11 @@ Requisitos funcionais:
 - **RF02** — autenticação por formulário e logout implementados.
 - **RF04** — administração do perfil de organizador implementada.
 - **RF03** — CRUD administrativo de categorias implementado na Fase 2.
+- **RF05–RF07** — CRUD de eventos próprios e atividades, com ciclo de estados, implementado na Fase 2.
 - **RF09–RF10** — página pública paginada/filtrada e detalhes dos eventos implementados parcialmente na Fase 2; vagas restantes reais dependem das inscrições da Fase 3.
-- **RF05–RF08 e RF11–RF14** — planejados para as Fases 2–4.
+- **RF08 e RF11–RF14** — planejados para as Fases 2–4.
 
-Os requisitos técnicos RT01–RT05 têm cobertura parcial ou faseada; consulte [`docs/requirements/technical-requirements.md`](docs/requirements/technical-requirements.md). RT02 foi integrado às consultas da home. RT04 segue parcial até a confirmação do seed de usuários por perfil no MySQL do Docker.
+Os requisitos técnicos RT01–RT05 têm cobertura parcial ou faseada; consulte [`docs/requirements/technical-requirements.md`](docs/requirements/technical-requirements.md). RT02 está integrado às consultas da home e RT04 foi confirmado no MySQL do Docker.
 
 ## Pré-requisitos
 
@@ -115,6 +116,10 @@ Administradores autenticados podem abrir `/admin/usuarios` para listar usuários
 
 Administradores podem abrir `/admin/categorias` para listar, cadastrar, editar e excluir categorias. Ao excluir uma categoria, os eventos associados são preservados e ficam sem categoria (RN08). As regras de validação do nome continuam **PENDENTES**, conforme `docs/requirements/open-questions.md`.
 
+### Eventos e atividades do organizador
+
+Organizadores podem abrir `/organizador/eventos` para criar, listar, editar e excluir seus próprios eventos. Eventos novos começam como rascunhos; o organizador pode publicar, iniciar, encerrar, despublicar ou reabrir conforme o estado atual (D10). Excluir um evento exclui suas atividades (RN18). Pela tela **Atividades**, o organizador administra as atividades e define datas, período de inscrição, carga horária e vagas. O acesso a cada evento é restrito ao seu organizador.
+
 ### Dados iniciais
 
 O administrador inicial é criado durante a subida da aplicação. `ADMIN_EMAIL` identifica a conta; `ADMIN_NAME` e `ADMIN_PASSWORD` são necessários para criá-la. Se o e-mail já pertence a uma conta com `ROLE_ADMIN`, ela é preservada; se pertence a uma conta sem esse perfil, a inicialização falha.
@@ -125,7 +130,7 @@ O Hibernate atualiza o esquema automaticamente somente no perfil `dev`. Em outro
 
 ### Testes E2E
 
-Os testes Playwright cobrem o fluxo cadastro → login → página inicial autenticada e a rejeição de cadastro com e-mail duplicado. Primeiro suba a aplicação e o MySQL conforme o Modo A ou B; por padrão, os testes acessam `http://127.0.0.1:8080`.
+Os testes Playwright cobrem cadastro, login, e-mail duplicado e gerenciamento de evento/atividade pelo organizador. Primeiro suba a aplicação e o MySQL conforme o Modo A ou B; por padrão, os testes acessam `http://127.0.0.1:8080`.
 
 No PowerShell, para usar Chrome ou Edge já instalados:
 
@@ -133,6 +138,7 @@ No PowerShell, para usar Chrome ou Edge já instalados:
 cd tests/e2e
 npm ci
 $env:PLAYWRIGHT_CHANNEL = "chrome" # ou "msedge"
+$env:E2E_DEMO_PASSWORD = "senha configurada em DEMO_USERS_PASSWORD no .env"
 npm run test:headed
 ```
 
@@ -152,7 +158,7 @@ Para apontar os testes a outra URL, defina `E2E_BASE_URL`. O CI instala Playwrig
 - `src/main/java/br/edu/eventif/config` — configuração de segurança, codificação de senha e seed.
 - `controller` — controllers MVC.
 - `dto` — objetos de formulário e projeções.
-- `entity` — entidades JPA `Usuario` e `Perfil` implementadas na Fase 1.
+- `entity` — entidades JPA de usuário, perfil, categoria, evento e atividade.
 - `enums`, `exception`, `repository`, `security`, `service` e `util` — enumerações, exceções, acesso a dados, integração com Spring Security, regras de aplicação e utilitários.
 - `src/main/resources/templates` — views Thymeleaf agrupadas por área.
 - `src/test/java` — testes unitários, de integração, MVC e segurança.
@@ -171,6 +177,6 @@ Os E2E são executados separadamente conforme a seção anterior. O workflow do 
 
 ## Entregue e planejado
 
-Já existem autenticação e autorização por perfil, cadastro público, administração de usuários e categorias, home e detalhes públicos, seed idempotente, Docker Compose, CI e cobertura E2E dos fluxos de cadastro e login.
+Já existem autenticação e autorização por perfil, cadastro público, administração de usuários e categorias, gerenciamento de eventos/atividades, home e detalhes públicos, seed idempotente, Docker Compose, CI e cobertura E2E dos fluxos de cadastro e login.
 
-CRUD de eventos e atividades, inscrições, controle de presença e emissão de certificados continuam planejados para as Fases 2–4. Regras de domínio ainda pendentes estão identificadas em [`docs/requirements/open-questions.md`](docs/requirements/open-questions.md).
+Inscrições, controle de presença e emissão de certificados continuam planejados para as Fases 3–4. Regras de domínio ainda pendentes estão identificadas em [`docs/requirements/open-questions.md`](docs/requirements/open-questions.md).

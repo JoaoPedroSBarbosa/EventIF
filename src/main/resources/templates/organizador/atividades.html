@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Atividades do evento')}"></head>
+<body>
+    <header th:replace="~{fragments/layout :: header}"></header>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <main class="content-wrapper container py-4 py-lg-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <div>
+                <a th:href="@{/organizador/eventos}" class="link-success text-decoration-none">&larr; Meus eventos</a>
+                <h1 class="h2 mt-2 mb-0">Atividades do evento</h1>
+            </div>
+            <a class="btn btn-success" th:href="@{/organizador/eventos/{id}/atividades/nova(id=${eventoId})}">Nova atividade</a>
+        </div>
+        <section th:if="${atividades == null or #lists.isEmpty(atividades)}" class="card shadow-sm">
+            <div class="card-body text-secondary">Este evento ainda não possui atividades.</div>
+        </section>
+        <section th:if="${atividades != null and !#lists.isEmpty(atividades)}" class="table-responsive card shadow-sm">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Atividade</th><th>Período</th><th>Carga horária</th><th>Vagas</th><th>Ações</th></tr></thead>
+                <tbody>
+                    <tr th:each="atividade : ${atividades}">
+                        <td>
+                            <strong th:text="${atividade.titulo != null and !atividade.titulo.isBlank() ? atividade.titulo : 'Atividade sem título'}">Título</strong><br>
+                            <span class="small text-secondary" th:text="${atividade.tipo}">Tipo</span>
+                        </td>
+                        <td><span th:text="${atividade.inicioFormatado}">Início</span><br><span th:text="${atividade.fimFormatado}">Fim</span></td>
+                        <td><span th:text="${atividade.cargaHoraria}">0</span> h</td>
+                        <td th:text="${atividade.vagas}">0</td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a class="btn btn-sm btn-outline-success"
+                                   th:href="@{/organizador/eventos/{eventoId}/atividades/{atividadeId}/editar(eventoId=${eventoId},atividadeId=${atividade.id})}">Editar</a>
+                                <form method="post" th:action="@{/organizador/eventos/{eventoId}/atividades/{atividadeId}/excluir(eventoId=${eventoId},atividadeId=${atividade.id})}">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">Excluir</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

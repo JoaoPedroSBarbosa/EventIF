@@ -18,6 +18,7 @@
 - 🔴 RF03 — Quais validações se aplicam ao nome da categoria (obrigatoriedade, espaços, duplicidade e comparação sem diferenciar maiúsculas/minúsculas)?
 33. ✅ Q33 — Um evento novo pode ser criado sem categoria? — **Sim**; um evento pode ter zero ou uma categoria (RN14). D8 também determina que eventos permanecem sem categoria após a exclusão da sua categoria.
 34. ✅ Q34 — Eventos em `EVENTO_INICIADO` ou `EVENTO_ENCERRADO` aparecem na página inicial pública? — **Não**; a página inicial lista somente eventos `PUBLICADO` (RN-L03).
+- ✅ RF05 — Exclusão de evento — **Excluir o evento e todas as atividades associadas** (RN18; decisão do responsável em 2026-12-03). O efeito sobre inscrições futuras continua pendente para a Fase 3.
 
 ## Atividades e inscrições
 10. ✅ Vagas — obrigatórias e finitas (A1).
@@ -56,6 +57,7 @@
 - ✅ **RT04 — status dos eventos de seed:** ambos `PUBLICADO`.
 - ✅ **RT04 — senha dos usuários de teste:** `changeme` (mínimo 8, atende RN-L07). Só dev.
 - ✅ **RT04 — admin do RS07 = admin do RT04:** sim.
+- ✅ **RT04 — seed confirmado no MySQL do Docker (2026-12-03):** 2 categorias, 2 eventos publicados, 4 atividades e usuários nos três perfis (`ROLE_ADMIN`: 1; `ROLE_ORGANIZADOR`: 1; `ROLE_PARTICIPANTE`: 7).
 - ✅ **RT02 — `findByStatus` + paginação:** consultas derivadas/paginadas de `EventoRepository` integradas à home e cobertas por testes de integração/MVC em H2 (`mvn -B verify`, 2026-12-03).
 
 ## Infraestrutura

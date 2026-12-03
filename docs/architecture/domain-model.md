@@ -27,6 +27,7 @@
 - `Inscricao` não tem estado “pendente” nem auditoria de quem marcou presença — `presente` é boolean simples. Correção é update trivial. O estado de inscrição é `ATIVA` ou `CANCELADA`.
 - Há uma única linha por `(usuario_id, atividade_id)`. Ao cancelar, o estado passa a `CANCELADA`; ao reinscrever, após as validações da inscrição original, a mesma linha é reativada, `dataHora` é atualizada e `presente` volta a `false` (RN04/RN10). Ciclos anteriores de cancelamento/reinscrição não são mantidos.
 - A exclusão de categoria mantém os eventos associados e os deixa sem categoria (RN08). Eventos também podem ser criados sem categoria (RN14); a associação `Evento.categoria` é opcional e tem cardinalidade zero ou um.
+- A exclusão de um evento exclui suas atividades associadas (RN18/ADR-011). O efeito sobre inscrições futuras continua pendente para a Fase 3.
 - Cada atividade tem período de inscrição próprio, com datas definidas pelo organizador responsável pelo evento (RN09). O período aceita inscrições nos instantes inicial e final, inclusive.
 - Cancelamento de inscrição é permitido até antes de o evento atingir `EVENTO_ENCERRADO` (RN06). Reinscrição segue as regras da inscrição original (RN10).
 - Inscrições canceladas não aparecem na lista de presença e eventual presença anterior não conta para certificado. Após reinscrição, a presença começa como `false` (RN17).
