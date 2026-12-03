@@ -104,6 +104,36 @@ class ParticipanteCertificadoMvcTest {
     }
 
     @Test
+    void incluiCssDeImpressaoEPreservaEstruturaDoCertificado() throws Exception {
+        inscrever(participante, atividade, true);
+
+        mvc.perform(get(ROTA, evento.getId()).with(user(participante.getEmail()).roles("PARTICIPANTE"))
+                        .flashAttr("mensagemSucesso", "Alerta fora do certificado"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("media=\"print\" href=\"/css/certificado.css\"")))
+                .andExpect(content().string(containsString("<body class=\"certificado-pagina\">")))
+                .andExpect(content().string(containsString("<header>")))
+                .andExpect(content().string(containsString("Alerta fora do certificado")))
+                .andExpect(content().string(containsString("<footer")))
+                .andExpect(content().string(containsString("onclick=\"window.print()\"")))
+                .andExpect(content().string(containsString("certificado-principal")))
+                .andExpect(content().string(containsString("certificado-conteudo")))
+                .andExpect(content().string(containsString(">" + participante.getNome() + "</h2>")))
+                .andExpect(content().string(containsString("<strong>" + evento.getTitulo() + "</strong>")))
+                .andExpect(content().string(containsString("<strong>1,50</strong> horas")));
+
+        mvc.perform(get("/css/certificado.css").with(user(participante.getEmail()).roles("PARTICIPANTE")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("@media print")))
+                .andExpect(resposta -> assertThat(resposta.getResponse().getContentAsString().replace("\r\n", "\n")).contains("""
+                        .certificado-pagina > :not(.certificado-principal),
+                            .certificado-principal > :not(.certificado-conteudo) {
+                                display: none !important;
+                        """.stripTrailing()))
+                .andExpect(content().string(containsString("break-inside: avoid;")));
+    }
+
+    @Test
     void visitanteERedirecionadoParaLogin() throws Exception {
         mvc.perform(get(ROTA, evento.getId()))
                 .andExpect(status().is3xxRedirection())
