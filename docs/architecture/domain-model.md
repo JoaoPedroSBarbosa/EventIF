@@ -27,7 +27,9 @@
 - `Inscricao` não tem estado “pendente” nem auditoria de quem marcou presença — `presente` é boolean simples. Correção é update trivial. O estado de inscrição é `ATIVA` ou `CANCELADA`.
 - Há uma única linha por `(usuario_id, atividade_id)`. Ao cancelar, o estado passa a `CANCELADA`; ao reinscrever, após as validações da inscrição original, a mesma linha é reativada, `dataHora` é atualizada e `presente` volta a `false` (RN04/RN10). Ciclos anteriores de cancelamento/reinscrição não são mantidos.
 - A exclusão de categoria mantém os eventos associados e os deixa sem categoria (RN08). Eventos também podem ser criados sem categoria (RN14); a associação `Evento.categoria` é opcional e tem cardinalidade zero ou um.
-- A exclusão de um evento exclui suas atividades associadas (RN18/ADR-011). O efeito sobre inscrições futuras continua pendente para a Fase 3.
+- A exclusão de um evento exclui suas atividades e inscrições associadas, ativas ou canceladas; excluir uma atividade também exclui suas inscrições (RN18/ADR-011). Esses dados não são mantidos como histórico.
+- A capacidade de uma atividade não pode ser reduzida abaixo do número de inscrições ativas (RN19).
+- Inscrição e reinscrição bloqueiam a linha da atividade, contam inscrições ativas e persistem dentro da mesma transação; a constraint única por usuário/atividade também protege contra duplicidade (RN20/ADR-012).
 - Cada atividade tem período de inscrição próprio, com datas definidas pelo organizador responsável pelo evento (RN09). O período aceita inscrições nos instantes inicial e final, inclusive.
 - Cancelamento de inscrição é permitido até antes de o evento atingir `EVENTO_ENCERRADO` (RN06). Reinscrição segue as regras da inscrição original (RN10).
 - Inscrições canceladas não aparecem na lista de presença e eventual presença anterior não conta para certificado. Após reinscrição, a presença começa como `false` (RN17).
@@ -45,4 +47,4 @@
 - **Q16 — período de inscrição:** resolvida; datas definidas pelo organizador responsável por atividade e limites inclusivos (RN09). A representação adotada é `inicioInscricao`/`fimInscricao` como `LocalDateTime`.
 - Q18 e Q22 estão resolvidas: ver RN10/RN17 e a decisão registrada acima.
 - A restrição única estava truncada na especificação (“Restrição única (usuario_id,”); foi definida como `(usuario_id, atividade_id)`, compatível com a linha única reativável por participante/atividade.
-- **Estratégia de concorrência para reserva de vagas:** RN05 exige bloqueio quando esgotado, mas a restrição única `(usuario_id, atividade_id)` **não** previne duas inscrições concorrentes na última vaga. Estratégia (lock pessimista/otimista, constraint) **PENDENTE** — será implementada na Fase 3.
+- **Estratégia de concorrência para reserva de vagas:** definida em RN20/ADR-012; a implementação e os testes concorrentes com MySQL permanecem para a Fase 3.

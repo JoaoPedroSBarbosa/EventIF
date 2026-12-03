@@ -1,6 +1,6 @@
 # Roadmap — eventIF
 
-**Status:** atualizado em 2026-12-03; Fase 2 planejada em `phase-2.md` e `phase-2-division.md`.
+**Status:** atualizado em 2026-12-03; Fases 2 e 3 detalhadas em seus documentos de planejamento.
 
 ## Fases
 
@@ -9,10 +9,10 @@
 | **0** | Alinhamento de decisões pendentes (D3, D4, A1–A3, D21, transições etc.) | — | Ambos |
 | **1** | Autenticação e base de segurança: RF01, RF02, RF04, RS01–RS07, Docker, CI, teste mínimo, README (estrutura). **RT parcial:** RT01, RT03, RT05. | Fase 0 parcialmente concluída | A: backend/auth · B: infra/Docker/testes/front |
 | **2** | Categorias e eventos: RF03, RF05, RF06, RF07, RF09, RF10. **RT completo:** RT02, RT04. | Fase 1 | A: backend de Evento/Atividade · B: backend de Categoria + Home/Detalhes |
-| **3** | Inscrições e presença: RF08, RF11, RF12, RF13 | Fase 2 | A: Inscrição · B: Presença + Minhas inscrições |
+| **3** | Inscrições e presença: RF08, RF11, RF12, RF13; vagas restantes reais em RF10 | Fase 2 | A: modelo e ciclo de inscrição · B: presença, Minhas inscrições e consulta de vagas |
 | **4** | Certificados e fechamento: RF14, E2E completo, regressão, README final | Fase 3 | Ambos |
 
-O detalhamento e a divisão da Fase 2 estão em `phase-2.md` e `phase-2-division.md`. As decisões de produto listadas para a Fase 2 foram resolvidas; antes de implementar cada requisito, devem ser concluídos seus critérios de aceitação ainda ausentes em `functional-requirements.md`.
+Os detalhamentos e divisões estão em `phase-2.md`, `phase-2-division.md`, `phase-3.md` e `phase-3-division.md`. A Fase 3 depende da Fase 2 integrada. Antes de implementar cada requisito, devem ser concluídos seus critérios de aceitação ainda ausentes e as decisões pendentes que o bloqueiam.
 
 ## Cobertura dos requisitos técnicos (RT01–RT05)
 

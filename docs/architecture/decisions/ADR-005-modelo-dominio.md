@@ -26,7 +26,7 @@ Adotar o modelo registrado em `docs/architecture/domain-model.md`, com:
 
 ## Consequências negativas
 - Os ciclos anteriores de cancelamento/reinscrição não ficam disponíveis para auditoria; essa limitação foi aceita no modelo.
-- A estratégia de concorrência para impedir esgotamento de vagas sob carga permanece **PENDENTE** (RN05/Fase 3).
+- A estratégia de concorrência para impedir esgotamento de vagas foi definida em RN20/ADR-012; a implementação e validação permanecem na Fase 3.
 - Fluxos como “pendente de aprovação” exigirão evolução do modelo, mas não estão no escopo atual.
 
 ## Observações
@@ -35,4 +35,4 @@ Adotar o modelo registrado em `docs/architecture/domain-model.md`, com:
   - `cargaHoraria`: `BigDecimal` em horas, escala 2.
   - `tipo`: `String` livre.
 - D10: ciclo principal de estado e transições pelo organizador estão registrados em ADR-010.
-- Estratégia de concorrência para vagas sob carga **PENDENTE** (Fase 3).
+- Estratégia de concorrência para vagas sob carga definida em ADR-012 (implementação na Fase 3).

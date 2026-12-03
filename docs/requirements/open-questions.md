@@ -18,7 +18,7 @@
 - 🔴 RF03 — Quais validações se aplicam ao nome da categoria (obrigatoriedade, espaços, duplicidade e comparação sem diferenciar maiúsculas/minúsculas)?
 33. ✅ Q33 — Um evento novo pode ser criado sem categoria? — **Sim**; um evento pode ter zero ou uma categoria (RN14). D8 também determina que eventos permanecem sem categoria após a exclusão da sua categoria.
 34. ✅ Q34 — Eventos em `EVENTO_INICIADO` ou `EVENTO_ENCERRADO` aparecem na página inicial pública? — **Não**; a página inicial lista somente eventos `PUBLICADO` (RN-L03).
-- ✅ RF05 — Exclusão de evento — **Excluir o evento e todas as atividades associadas** (RN18; decisão do responsável em 2026-12-03). O efeito sobre inscrições futuras continua pendente para a Fase 3.
+- ✅ RF05 — Exclusão de evento — excluir o evento, suas atividades e todas as inscrições associadas (RN18; decisão do responsável em 2026-12-03).
 
 ## Atividades e inscrições
 10. ✅ Vagas — obrigatórias e finitas (A1).
@@ -26,12 +26,14 @@
 12. ✅ Múltiplas atividades do mesmo evento? — **Sim**.
 13. ✅ Inscrição imediata? — **Sim**.
 14. ✅ Bloquear inscrição sem vagas? — **Sim** (RN05).
-15. 🔴 Como evitar condição de corrida na última vaga? (Fase 3)
+15. ✅ Como evitar condição de corrida na última vaga? — bloquear a linha da atividade, contar inscrições ativas e gravar na mesma transação; manter constraint única por participante/atividade (RN20/ADR-012). Testes com MySQL fazem parte da Fase 3.
 16. ✅ Q16 — Quem define as datas do período de inscrição e quais são os limites? — **O organizador responsável pelo evento, para cada atividade** (RN09). O período é inclusivo: aceita inscrição no instante inicial e no final (`agora >= inicioInscricao` e `agora <= fimInscricao`).
 17. ✅ Cancelamento da inscrição — **Permitido a qualquer momento antes de o evento atingir `EVENTO_ENCERRADO`** (RN06).
 18. ✅ Q18 — Inscrição cancelada pode ser refeita? — **Sim, seguindo as mesmas regras e validações da inscrição original** (RN10). Mantém-se uma única linha por participante/atividade; cancelar altera o estado para `CANCELADA`, e reinscrever reativa a linha, atualiza `dataHora` e redefine `presente` como `false`. Ciclos anteriores não são mantidos.
 19. ✅ Q19 — Impedir inscrição com conflito de horário? — **Não**; o sistema permite inscrições conflitantes (RN11).
-- 🔴 RF13 — A página “Minhas inscrições” inclui inscrições canceladas ou mostra somente as ativas?
+- ✅ RF13 — “Minhas inscrições” mostra inscrições ativas e canceladas, com o estado atual identificado; não há histórico de ciclos de reinscrição.
+- ✅ Exclusão de evento/atividade — suas inscrições associadas, ativas ou canceladas, também são excluídas (RN18/ADR-011).
+- ✅ Redução de vagas — não pode ficar abaixo do número de inscrições ativas (RN19).
 
 ## Presença
 20. ✅ Q20 — Em que momento marcar presença? — **Em qualquer momento enquanto o evento estiver em `EVENTO_INICIADO`** (RN12).
@@ -72,7 +74,7 @@
 - 🔴 Ferramenta de migração de banco (Flyway, Liquibase ou `ddl-auto`). `dev` usa `update` temporariamente (ADR-002).
 - ✅ `Usuario.ativo=false` impede novos logins. A mensagem é a mesma das credenciais inválidas.
 - 🔴 Revogação de sessões já abertas quando uma conta é desativada.
-- 🔴 Estratégia de concorrência para reserva de vagas (Fase 3).
+- ✅ Estratégia de concorrência para reserva de vagas: lock pessimista da atividade + contagem e escrita transacionais (RN20/ADR-012); teste concorrente com MySQL previsto na Fase 3.
 - 🔴 Integrantes do projeto e link do vídeo no `README` — a preencher pelo grupo (RT05).
 
 ## Como encerrar uma questão

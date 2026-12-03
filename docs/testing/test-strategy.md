@@ -1,6 +1,6 @@
 # Estratégia de testes — eventIF
 
-**Status:** estratégia implementada e atualizada em 2026-12-03. A suíte Maven cobre testes unitários, de integração, MVC e segurança (`mvn -B verify`: 91 aprovados); Playwright Test cobre cadastro/autenticação e gerenciamento básico do organizador, com execução E2E local no Docker confirmada pelo responsável em 2026-12-03.
+**Status:** estratégia implementada e atualizada em 2026-12-03. A suíte Maven cobre testes unitários, de integração, MVC e segurança (`mvn -B verify`: 93 aprovados na revisão final da Fase 2); Playwright Test cobre cadastro/autenticação e gerenciamento básico do organizador, com execução E2E local no Docker confirmada pelo responsável em 2026-12-03.
 
 ## Objetivo
 Manter um test harness contínuo para que cada evolução seja validada e não introduza regressões nos fluxos existentes.
@@ -37,7 +37,7 @@ Para execução local, siga `tests/e2e/README.md`. É possível usar Chrome/Edge
 - Não depender de serviços externos reais sem necessidade.
 - Preparar e limpar dados de teste de forma explícita.
 - Testar cenários positivos, negativos, limites e permissões.
-- Para inscrições com limite de vagas, testar concorrência e garantir que a capacidade não seja excedida.
+- Para inscrições com limite de vagas, testar concorrência contra MySQL/InnoDB e garantir que a capacidade não seja excedida; H2 sozinho não valida a semântica de lock usada em produção (RN20/ADR-012).
 - Não considerar uma funcionalidade concluída sem testes associados aos critérios de aceitação.
 - Registrar quais comandos foram executados e não declarar sucesso para testes não executados.
 

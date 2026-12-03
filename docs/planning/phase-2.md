@@ -64,4 +64,4 @@ No planejamento original, F2-2 e F2-3 avançam em paralelo depois de F2-1. A alo
 - Critérios complementares de validação e apresentação que não constem na descrição confirmada dos RFs permanecem **PENDENTES**; não completar lacunas por inferência.
 - Estratégia de migração/evolução do esquema relacional continua em aberto.
 - Períodos de inscrição estão definidos por atividade, mas não implementar fluxo de inscrição nesta fase.
-- A estratégia de concorrência para última vaga pertence à Fase 3 e permanece pendente.
+- A estratégia de concorrência para última vaga foi aprovada em RN20/ADR-012; implementação e validação com MySQL pertencem à Fase 3.

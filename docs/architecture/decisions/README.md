@@ -19,6 +19,7 @@ Decisões arquiteturais serão documentadas individualmente neste diretório, pr
 - [ADR-009 — Eventos permanecem sem categoria após exclusão](ADR-009-eventos-sem-categoria.md) — aceita.
 - [ADR-010 — Ciclo de vida do evento](ADR-010-ciclo-vida-evento.md) — aceita.
 - [ADR-011 — Exclusão de evento e atividades associadas](ADR-011-exclusao-evento-atividades.md) — aceita.
+- [ADR-012 — Concorrência na reserva de vagas](ADR-012-concorrencia-vagas.md) — aceita.
 
 ## Decisões de processo registradas em outros documentos
 - **Automação E2E:** Playwright Test em pacote npm isolado (`tests/e2e/`); Chromium no CI e canais Chrome/Edge opcionais localmente. Detalhes em [`docs/testing/test-strategy.md`](../../testing/test-strategy.md).
@@ -33,6 +34,5 @@ Decisões arquiteturais serão documentadas individualmente neste diretório, pr
 - Uso de Testcontainers para testes de integração com MySQL real.
 - Substituição da auto-configuração de segurança do Spring Boot (`InMemoryUserDetailsManager` com senha gerada) por autenticação real baseada em RS01–RS03, RS07. Prevista para a Fase 1.
 - Configuração do `maven-surefire-plugin` para `-javaagent` do Mockito/byte-buddy, antes de começar a usar Mockito em testes unitários.
-- Estratégia de concorrência para reserva de vagas (lock pessimista, otimista ou constraint), a ser decidida quando RN05 for implementada.
 - Comportamento das transições de `Evento.status`.
 - Efeito de `Usuario.ativo` na autenticação e sessões.

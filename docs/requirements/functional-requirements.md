@@ -81,7 +81,7 @@ O organizador pode criar, consultar, atualizar e excluir seus próprios eventos.
 - **CA05.1** — O organizador gerencia somente os próprios eventos.
 - **CA05.2** — Evento criado inicia em `RASCUNHO`.
 - **CA05.3** — Um evento pode ser criado sem categoria ou associado a uma categoria (zero ou uma).
-- **CA05.4** — Ao excluir um evento, todas as atividades associadas também são excluídas (RN18). O efeito sobre inscrições futuras permanece **PENDENTE** para a Fase 3.
+- **CA05.4** — Ao excluir um evento, todas as atividades e inscrições associadas, ativas ou canceladas, também são excluídas (RN18).
 
 ### RF06 — Publicar e encerrar evento
 O organizador publica e encerra seu evento. Aplicam-se o ciclo e as ações adicionais confirmadas em D10.
@@ -101,6 +101,8 @@ O organizador pode criar, consultar, atualizar e excluir atividades dentro de se
 - **CA07.1** — A atividade pertence a exatamente um evento; o organizador só gerencia atividades dos próprios eventos.
 - **CA07.2** — São aplicadas as restrições confirmadas de datas, vagas positivas, carga horária positiva e tipo como texto livre (RN02 e `domain-model.md`).
 - **CA07.3** — Cada atividade tem período próprio de inscrição definido pelo organizador; os instantes inicial e final são inclusivos (RN09). A inscrição em atividade é RF11.
+- **CA07.4** — O organizador não pode reduzir as vagas abaixo do número de inscrições ativas da atividade (RN19).
+- **CA07.5** — Ao excluir uma atividade, suas inscrições ativas e canceladas também são excluídas (RN18).
 
 ### RF08 — Listar inscritos e marcar presença
 O organizador lista as pessoas inscritas em uma atividade e marca a presença por checkbox.
@@ -153,8 +155,7 @@ O participante pode consultar suas inscrições e a presença registrada em cada
 
 - **CA13.1** — A página apresenta as inscrições do participante autenticado e a presença correspondente em cada atividade.
 - **CA13.2** — O participante não consulta inscrições de outras contas.
-
-Se a listagem deve incluir inscrições canceladas permanece **PENDENTE**.
+- **CA13.3** — A página mostra inscrições ativas e canceladas, identificando claramente o estado atual. Como a mesma linha é reativada em uma reinscrição, ciclos anteriores não são exibidos (RN10).
 
 ## 4. Certificados
 
@@ -180,6 +181,10 @@ Para evento `EVENTO_ENCERRADO`, o participante elegível tem uma página de cert
 | Q22 | Inscrição cancelada não aparece na lista de presença e presença anterior não conta para certificado; reinscrição começa sem presença. | RF08 | — |
 | Q33 | Evento pode ser criado sem categoria; associação de zero ou uma categoria. | RF05 | — |
 | Q34 | Eventos em andamento ou encerrados não aparecem na página inicial; ela lista somente eventos `PUBLICADO`. | RF09 | — |
+| Q15 | A inscrição/reinscrição bloqueia a linha da atividade, conta inscrições ativas e grava dentro da mesma transação; mantém-se a restrição única por participante/atividade. | RF11, RN05 | Testes de concorrência com MySQL na Fase 3 |
+| F3 — exclusão com inscrições | Excluir atividade apaga suas inscrições; excluir evento apaga atividades e todas as inscrições associadas, ativas ou canceladas. | RF05, RF07, RN18 | — |
+| F3 — vagas | Não permitir reduzir a capacidade abaixo do total de inscrições ativas. | RF07, RN19 | — |
+| F3 — “Minhas inscrições” | Exibir registros ativos e cancelados, com estado visível; reinscrição atualiza o mesmo registro e não cria histórico de ciclos. | RF13, RN10 | — |
 
 ## 5. Rastreabilidade
 Rastreabilidade entre requisitos, regras, segurança e testes é construída durante o detalhamento.
