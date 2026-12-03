@@ -1,6 +1,6 @@
 # Requisitos funcionais — eventIF
 
-**Status do documento:** versão inicial, em detalhamento. RF01, RF02 e RF04 possuem critérios de aceitação (Fase 1). Demais RFs aguardam detalhamento.
+**Status do documento:** versão inicial, em detalhamento. RF01, RF02 e RF04 possuem critérios de aceitação (Fase 1). Demais RFs aguardam detalhamento. Decisões de produto recebidas em 2026-12-03 estão registradas abaixo e em `business-rules.md`.
 
 **Escopo:** requisitos funcionais RF01–RF14 recebidos para o produto.
 
@@ -72,6 +72,20 @@ O administrador deve poder listar usuários e conceder ou retirar o perfil de or
 
 ## 4. Certificados
 *(RF14 mantido como no original; detalhamento pendente — Fase 4.)*
+
+## Decisões de produto confirmadas em 2026-12-03
+
+| Questão | Decisão | Requisito relacionado | Detalhes ainda pendentes |
+|---|---|---|---|
+| D8 | Excluir categoria deixa os eventos associados sem categoria; os eventos permanecem. | RF03 | — |
+| D10 | Ciclo principal: `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`, com transições feitas pelo organizador responsável. Os estados de inscrição são separados do estado do evento. | RF06 | Reabertura, despublicação e retorno a estados anteriores. |
+| Q8 | É permitido publicar evento sem atividades. | RF06, RF09 | Critérios detalhados de publicação e exibição. |
+| Q16 | O período de inscrição será configurável. | RF11 | Granularidade, limites e inclusão dos instantes. |
+| Q18 | É permitido inscrever-se novamente após cancelar. | RF12 | Representação do cancelamento e histórico. |
+| Q19 | Não bloquear inscrição por conflito de horário. | RF11 | — |
+| Q20 | Presença pode ser marcada em qualquer momento enquanto o evento estiver em `EVENTO_INICIADO`. | RF08 | — |
+| Q33 | Evento pode ser criado sem categoria; associação de zero ou uma categoria. | RF05 | — |
+| Q34 | Eventos em andamento ou encerrados não aparecem na página inicial; ela lista somente eventos `PUBLICADO`. | RF09 | — |
 
 ## 5. Rastreabilidade
 Rastreabilidade entre requisitos, regras, segurança e testes é construída durante o detalhamento.

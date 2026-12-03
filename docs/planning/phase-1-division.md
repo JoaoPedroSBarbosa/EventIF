@@ -162,21 +162,23 @@ Se você é um agente de IA atuando em um PR da Fase 1, **antes de qualquer alte
 
 ---
 
-## 7. O que **não** dividir ainda
+## 7. Decisões de produto para a Fase 2
 
-A **Fase 2** (categorias, eventos, atividades, home pública, detalhes) **não pode** ser dividida até que as seguintes decisões em `docs/requirements/open-questions.md` estejam resolvidas:
+O responsável pelo produto respondeu às sete questões originais em 2026-12-03 e confirmou Q33 depois. As respostas estão registradas em `docs/requirements/open-questions.md`, `business-rules.md` e `functional-requirements.md`.
 
-| # | Pendência | Impacta |
+| Questão | Decisão recebida | Estado |
 |---|---|---|
-| D8 | Exclusão de categoria com eventos | RF03 |
-| D10 | Transições de estado de `Evento` | RF06 |
-| Q8 | Publicar evento sem atividades | RF06, RF09 |
-| Q16 | Período de inscrição configurável | RF11 |
-| Q18 | Reinscrição após cancelamento | RF12 |
-| Q19 | Bloqueio de conflito de horário | RF11 |
-| Q20 | Momento de marcação de presença | RF08 |
+| D8 — Exclusão de categoria com eventos | Os eventos permanecem sem categoria. | Resolvida |
+| D10 — Estados e transições de evento | `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`; transições feitas pelo organizador responsável. Estados de inscrição são separados. | Parcial: reabertura, despublicação e retorno a estados anteriores. |
+| Q8 — Publicação sem atividades | Permitida. | Resolvida |
+| Q16 — Período de inscrição | Será configurável. | Decisão recebida; granularidade e limites pendentes. |
+| Q18 — Reinscrição após cancelamento | Permitida. | Decisão recebida; representação do cancelamento/histórico pendente. |
+| Q19 — Conflito de horário | Não bloquear inscrições conflitantes. | Resolvida |
+| Q20 — Momento de marcar presença | Em qualquer momento enquanto o evento estiver iniciado. | Resolvida |
+| Q33 — Criar evento sem categoria | Permitido; evento pode ter zero ou uma categoria. | Resolvida |
+| Q34 — Listar evento iniciado/encerrado na home | Não listar; a home mostra somente eventos `PUBLICADO`. | Resolvida |
 
-Essas decisões devem ser tomadas por **A + B juntos** (com o responsável pelo produto) antes do primeiro PR da Fase 2.
+Antes de decompor D10 em implementação, **A + B** devem confirmar com o responsável pelo produto as transições de retorno/reabertura e despublicação. Q33 e Q34 estão resolvidas. Os detalhes técnicos de Q16 e Q18 devem ser definidos e documentados antes de implementar os respectivos fluxos.
 
 ---
 

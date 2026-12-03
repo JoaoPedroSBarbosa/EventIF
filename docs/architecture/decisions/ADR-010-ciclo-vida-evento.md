@@ -1,0 +1,30 @@
+# ADR-010 — Ciclo de vida do evento
+
+- **Status:** aceita.
+- **Data:** 2026-12-03.
+- **Decisão do produto:** responsável pelo produto.
+
+## Contexto
+
+As regras existentes usavam `RASCUNHO`, `PUBLICADO` e `ENCERRADO`, mas o fluxo também precisa distinguir quando o evento está em andamento para permitir marcação de presença. O período configurável de inscrição não deve se confundir com o ciclo de vida do evento.
+
+## Decisão
+
+O ciclo principal de `Evento.status` é:
+
+`RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`
+
+O organizador responsável pelo evento executa as transições do ciclo principal. “Inscrições iniciadas” e “Inscrições encerradas” pertencem ao período configurável de inscrições e são separados de `Evento.status`.
+
+## Alternativas consideradas
+
+- Manter apenas `RASCUNHO` e `PUBLICADO` — rejeitada porque não distingue evento em andamento e encerrado, necessários para presença (RN12) e certificado (RN07).
+- Usar abertura e encerramento das inscrições como estados de `Evento.status` — rejeitada porque o período de inscrição é configurável e independente do estado do evento.
+
+## Consequências
+
+- O domínio deve distinguir evento publicado, em andamento e encerrado.
+- Somente o organizador responsável realiza as transições, respeitando o isolamento definido em RS05.
+- Reabertura, despublicação e retorno a estados anteriores permanecem **PENDENTES**.
+- A página inicial lista somente eventos em `PUBLICADO`; eventos iniciados ou encerrados não são listados (Q34, decisão confirmada em 2026-12-03).
+- Os campos, limites e representação do período configurável de inscrições permanecem **PENDENTES** (Q16).

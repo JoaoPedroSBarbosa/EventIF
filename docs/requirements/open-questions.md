@@ -10,11 +10,13 @@
 4. ✅ Como criar o primeiro administrador? — **`ApplicationRunner` na subida** com env vars (`ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`) e defaults de dev. Mesmo usuário do RT04 (`admin@eventif.local` / `changeme`).
 
 ## Categorias e eventos
-5. ✅ Um evento tem uma ou várias categorias? — **Exatamente uma** (ADR-005).
+5. ✅ Um evento tem uma ou várias categorias? — **Zero ou uma**; pode ser criado sem categoria (RN14, ADR-005).
 6. ✅ Campos obrigatórios de evento — confirmados (ver `domain-model.md`).
-7. 🔴 Transições de estado permitidas — básicas inferidas; reabertura, despublicação e publicação sem atividades **abertas**.
-8. 🔴 É permitido publicar evento sem atividades?
-9. 🔴 O que acontece com eventos quando uma categoria é excluída?
+7. 🟡 D10 — Ciclo principal de `Evento.status`: `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`, com transições executadas pelo organizador responsável (ADR-010). Reabertura, despublicação e retorno a estados anteriores permanecem **PENDENTES**.
+8. ✅ Q8 — É permitido publicar evento sem atividades? — **Sim** (RN13).
+9. ✅ D8 — O que acontece com eventos quando uma categoria é excluída? — **Permanecem sem categoria**; os eventos não são excluídos (RN08).
+33. ✅ Q33 — Um evento novo pode ser criado sem categoria? — **Sim**; um evento pode ter zero ou uma categoria (RN14). D8 também determina que eventos permanecem sem categoria após a exclusão da sua categoria.
+34. ✅ Q34 — Eventos em `EVENTO_INICIADO` ou `EVENTO_ENCERRADO` aparecem na página inicial pública? — **Não**; a página inicial lista somente eventos `PUBLICADO` (RN-L03).
 
 ## Atividades e inscrições
 10. ✅ Vagas — obrigatórias e finitas (A1).
@@ -23,13 +25,13 @@
 13. ✅ Inscrição imediata? — **Sim**.
 14. ✅ Bloquear inscrição sem vagas? — **Sim** (RN05).
 15. 🔴 Como evitar condição de corrida na última vaga? (Fase 3)
-16. 🟡 Período de inscrição — RN03 restringe a `PUBLICADO`; regra sobre “antes do início” aberta.
+16. 🟡 Q16 — Período de inscrição configurável? — **Sim** (RN09). Granularidade, datas-limite e inclusão dos instantes permanecem **PENDENTES**.
 17. ✅ Cancelamento até o início da atividade (RN06).
-18. 🔴 Inscrição cancelada pode ser refeita?
-19. 🔴 Impedir inscrição com conflito de horário?
+18. 🟡 Q18 — Inscrição cancelada pode ser refeita? — **Sim** (RN10). Representação do cancelamento e unicidade entre histórico e inscrição ativa permanecem **PENDENTES**.
+19. ✅ Q19 — Impedir inscrição com conflito de horário? — **Não**; o sistema permite inscrições conflitantes (RN11).
 
 ## Presença
-20. 🔴 Em que momento marcar presença?
+20. ✅ Q20 — Em que momento marcar presença? — **Em qualquer momento enquanto o evento estiver em `EVENTO_INICIADO`** (RN12).
 21. ✅ Presença pode ser corrigida — boolean simples.
 22. 🔴 O que acontece com presença de inscrição cancelada?
 23. ✅ Auditoria de quem marcou — **não**.
@@ -39,7 +41,7 @@
 25. ✅ Carga horária = soma das `cargaHoraria` com presença (RN-L06).
 26. ✅ Sem carga horária mínima.
 27. 🔴 Código único / página pública de validação?
-28. 🟡 Reimpressão — RN07 restringe a `ENCERRADO`; política de reimpressão aberta.
+28. 🟡 Reimpressão — RN07 restringe a `EVENTO_ENCERRADO`; política de reimpressão aberta.
 
 ## Produto e operação
 29. 🔴 Perfil/detalhes públicos de organizador?

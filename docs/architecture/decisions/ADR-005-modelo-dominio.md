@@ -1,30 +1,31 @@
 # ADR-005 — Modelo de domínio mínimo
 
-**Status:** aceita  
-**Data:** 2026-12-02
+**Status:** aceita, atualizada em 2026-12-03 após D10, Q18 e Q33.
+**Data da decisão original:** 2026-12-02
 
 ## Contexto e problema
-A especificação recebida define um modelo mínimo de 6 entidades JPA com relacionamentos obrigatórios. Atributos podem ser acrescentados, mas os relacionamentos não.
+A especificação recebida define um modelo mínimo de 6 entidades JPA. Atributos e cardinalidades podem ser refinados conforme decisões de produto registradas.
 
 ## Decisão
 Adotar o modelo registrado em `docs/architecture/domain-model.md`, com:
 - `Usuario` `@ManyToMany` `Perfil`.
-- `Categoria` `@OneToMany` `Evento` (um evento pertence a exatamente uma categoria).
-- `Evento` `@ManyToOne` `Categoria`, `@ManyToOne` `Usuario` (organizador), `@OneToMany` `Atividade`.
+- `Categoria` `@OneToMany` `Evento` (um evento pode ter zero ou uma categoria, conforme Q33; eventos permanecem sem categoria após exclusão, ADR-009).
+- `Evento` `@ManyToOne` opcional `Categoria`, `@ManyToOne` `Usuario` (organizador), `@OneToMany` `Atividade`.
 - `Atividade` `@ManyToOne` `Evento`, `@OneToMany` `Inscricao`.
-- `Inscricao` `@ManyToOne` `Usuario`, `@ManyToOne` `Atividade`, restrição única `(usuario_id, atividade_id)`.
+- `Inscricao` `@ManyToOne` `Usuario`, `@ManyToOne` `Atividade`; um participante pode reinscrever-se após cancelar (Q18). A estratégia para registrar cancelamento e garantir unicidade apenas entre inscrições ativas permanece **PENDENTE**.
 
 ## Alternativas consideradas
-- Evento com múltiplas categorias (`@ManyToMany`) — descartada; o modelo especifica `@ManyToOne`.
+- Evento com múltiplas categorias (`@ManyToMany`) — descartada; o modelo especifica `@ManyToOne` opcional (zero ou uma categoria).
 - Organizador como coleção — descartada; o modelo especifica um único organizador por evento.
 - Estado de inscrição como entidade separada — descartada; o modelo só tem `presente` boolean.
 
 ## Consequências positivas
 - Modelo simples, alinhado ao escopo acadêmico.
-- Restrição única na `Inscricao` impede dupla inscrição (RN04) no nível do banco.
+- RN04 impede inscrições ativas duplicadas; RN10 permite reinscrição após cancelamento.
 
 ## Consequências negativas
-- A restrição única `(usuario_id, atividade_id)` **não** impede, por si só, esgotamento de vagas sob concorrência. Requer estratégia de lock/optimistic locking a ser definida quando RN05 for implementada.
+- A estratégia de persistência de cancelamento/reinscrição precisa suportar o histórico e a unicidade de inscrições ativas; permanece **PENDENTE**.
+- A estratégia de concorrência para impedir esgotamento de vagas sob carga permanece **PENDENTE** (RN05/Fase 3).
 - Sem status de inscrição, fluxos como “pendente de aprovação” ficam inviáveis sem migração — mas não estão no escopo.
 
 ## Observações
@@ -32,5 +33,5 @@ Adotar o modelo registrado em `docs/architecture/domain-model.md`, com:
   - `vagas`: `Integer` obrigatório, `> 0`.
   - `cargaHoraria`: `BigDecimal` em horas, escala 2.
   - `tipo`: `String` livre.
-- Transições de `Evento.status` ainda **PENDENTES** (D10).
+- D10: ciclo principal de estado e transições pelo organizador estão registrados em ADR-010.
 - Estratégia de concorrência para vagas sob carga **PENDENTE** (Fase 3).
