@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${categoriaId == null ? 'Nova categoria' : 'Editar categoria'})}"></head>
+<body>
+    <header th:replace="~{fragments/layout :: header}"></header>
+    <div th:replace="~{fragments/layout :: alerts}"></div>
+
+    <main class="content-wrapper container py-4 py-lg-5">
+        <a th:href="@{/admin/categorias}" class="link-success text-decoration-none">&larr; Voltar às categorias</a>
+        <section class="card border-0 shadow-sm mt-4" aria-labelledby="titulo-formulario">
+            <div class="card-body p-4">
+                <h1 id="titulo-formulario" class="h3"
+                    th:text="${categoriaId == null ? 'Nova categoria' : 'Editar categoria'}">Categoria</h1>
+                <form th:if="${categoriaForm != null}" th:object="${categoriaForm}" method="post"
+                      th:action="${categoriaId == null ? '/admin/categorias' : '/admin/categorias/' + categoriaId}">
+                    <div class="mb-3">
+                        <label for="nome" class="form-label">Nome</label>
+                        <input id="nome" type="text" class="form-control" th:field="*{nome}"
+                               th:errorclass="is-invalid" autocomplete="off">
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nome')}"
+                             th:errors="*{nome}">Verifique o nome da categoria.</div>
+                    </div>
+                    <button type="submit" class="btn btn-success"
+                            th:text="${categoriaId == null ? 'Adicionar categoria' : 'Salvar alterações'}">Salvar</button>
+                </form>
+                <p th:if="${categoriaForm == null}" class="text-secondary mb-0">
+                    O formulário será carregado pelo controller de categorias.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

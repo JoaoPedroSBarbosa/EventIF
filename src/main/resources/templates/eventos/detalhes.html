@@ -1,30 +1,77 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Detalhes do Evento')}"></head>
+<head th:replace="~{fragments/layout :: head('Detalhes do evento')}"></head>
 <body>
     <header th:replace="~{fragments/layout :: header}"></header>
     <div th:replace="~{fragments/layout :: alerts}"></div>
-    
-    <main class="content-wrapper container mt-4">
-        <div class="card shadow-sm mb-4">
-            <div class="card-body">
-                <h2 class="card-title text-success">Título do Evento (Placeholder)</h2>
-                <p class="text-muted">Local e Data • Categoria</p>
-                <p class="card-text">Descrição detalhada do evento aparecerá aqui.</p>
-            </div>
+
+    <main class="content-wrapper container py-4 py-lg-5">
+        <a th:href="@{/}" class="link-success text-decoration-none">&larr; Voltar aos eventos</a>
+
+        <div th:if="${evento == null}" class="alert alert-warning mt-4" role="status">
+            Evento não encontrado ou indisponível.
         </div>
 
-        <h3>Atividades</h3>
-        <div class="list-group mb-4">
-            <div class="list-group-item">
-                <h5 class="mb-1">Atividade Exemplo</h5>
-                <p class="mb-1">Ministrante: Fulano • Horário: 19:00 - 21:00</p>
-                <small class="text-muted">Vagas restantes: 10</small>
-            </div>
+        <div th:if="${evento != null}">
+            <article class="card border-0 shadow-sm mt-4 mb-5">
+                <div class="card-body p-4 p-lg-5">
+                    <p class="text-success fw-semibold mb-2"
+                       th:text="${evento.categoriaNome != null ? evento.categoriaNome : 'Sem categoria'}">Categoria</p>
+                    <h1 class="display-6 fw-bold" th:text="${evento.titulo}">Título do evento</h1>
+                    <p class="text-secondary mb-4" th:text="${evento.descricao}">Descrição do evento</p>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-3">Local</dt>
+                        <dd class="col-sm-9" th:text="${evento.local}">Local do evento</dd>
+                        <dt class="col-sm-3">Início</dt>
+                        <dd class="col-sm-9">
+                            <time th:datetime="${evento.dataInicioIso}"
+                                  th:text="${evento.dataInicioFormatada}">Data de início</time>
+                        </dd>
+                        <dt class="col-sm-3">Encerramento</dt>
+                        <dd class="col-sm-9">
+                            <time th:datetime="${evento.dataFimIso}"
+                                  th:text="${evento.dataFimFormatada}">Data de encerramento</time>
+                        </dd>
+                    </dl>
+                </div>
+            </article>
+
+            <section aria-labelledby="titulo-atividades">
+                <h2 id="titulo-atividades" class="h3 mb-3">Atividades</h2>
+                <div th:if="${evento.atividades == null or #lists.isEmpty(evento.atividades)}"
+                     class="alert alert-light border" role="status">
+                    Este evento ainda não possui atividades cadastradas.
+                </div>
+                <div th:if="${evento.atividades != null and !#lists.isEmpty(evento.atividades)}"
+                     class="row g-3">
+                    <article class="col-12 col-lg-6" th:each="atividade : ${evento.atividades}">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <p class="small text-success fw-semibold mb-1" th:text="${atividade.tipo}">Tipo</p>
+                                <h3 class="h5 card-title" th:text="${atividade.titulo}">Título da atividade</h3>
+                                <p class="text-secondary mb-3">
+                                    <span th:if="${atividade.ministrante != null}">
+                                        Ministrante: <span th:text="${atividade.ministrante}">Nome</span><br>
+                                    </span>
+                                    <span>Início: </span>
+                                    <time th:datetime="${atividade.inicioIso}"
+                                          th:text="${atividade.inicioFormatado}">Início</time><br>
+                                    <span>Fim: </span>
+                                    <time th:datetime="${atividade.fimIso}"
+                                          th:text="${atividade.fimFormatado}">Fim</time>
+                                </p>
+                                <div class="d-flex flex-wrap gap-3 small">
+                                    <span><strong>Carga horária:</strong> <span th:text="${atividade.cargaHoraria}">0</span> h</span>
+                                    <span><strong>Vagas restantes:</strong> <span th:text="${atividade.vagasRestantes}">0</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
         </div>
-        
-        <button class="btn btn-success" disabled>Inscrever-se (Requer Login)</button>
     </main>
+
     <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

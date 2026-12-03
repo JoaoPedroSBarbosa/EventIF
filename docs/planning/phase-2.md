@@ -20,11 +20,13 @@
 
 ## Contratos de integração
 
-- A trilha de Evento/Atividade oferece a B consulta paginada de eventos publicados, com filtro opcional por categoria, para RF09.
-- A trilha de Evento/Atividade oferece consulta de detalhes de evento publicado e de suas atividades para RF10, incluindo capacidade e dados necessários para obter vagas restantes.
+- O controller da home (B) recebe `Page<EventoResumoView>` no atributo `eventos`, `List<CategoriaFiltroView>` no atributo `categorias` e `Long categoriaId` com o filtro selecionado. Cada resumo fornece `id`, `titulo`, `descricao`, `local`, `categoriaNome`, `dataInicioIso` e `dataInicioFormatada`. A consulta aceita categoria opcional e `Pageable`, retornando apenas eventos `PUBLICADO`.
+- O controller de detalhes (B) recebe `EventoDetalheView` no atributo `evento`; a view agrega `id`, título, descrição, local, categoria e datas ISO/formatadas, além de `List<AtividadeResumoView>` com título, tipo, ministrante, início/fim ISO/formatados, carga horária, vagas totais e vagas restantes. Não expor entidades JPA diretamente aos templates nem adicionar dialeto Thymeleaf sem necessidade aprovada.
+- A trilha de Evento/Atividade (A) fornece consultas/DTOs que atendem esses modelos para eventos publicados; IDs inexistentes ou eventos que não podem ser exibidos seguem o tratamento HTTP aprovado em RS/requisitos, sem inventar rota privada.
 - A trilha de Categoria de B usa os repositórios disponibilizados por A; excluir categoria limpa a associação dos eventos sem excluí-los (RN08/ADR-009), em uma operação transacional.
 - Vagas restantes = `vagas` menos inscrições ativas. A contagem real depende de RF11, implementado na Fase 3; não exibir valor fictício antes dessa integração.
 - A autorização é aplicada no servidor: `ROLE_ADMIN` para categorias; `ROLE_ORGANIZADOR` e verificação de propriedade para gerenciamento de eventos; páginas públicas conforme a matriz de acesso.
+- As telas de categorias usam `List<CategoriaAdminView>` no atributo `categorias` (campos `id`, `nome`), `CategoriaForm` no atributo `categoriaForm` (campo `nome`) e `Long categoriaId` na edição. Rotas propostas para o controller de B: `GET /admin/categorias`, `GET /admin/categorias/nova`, `POST /admin/categorias`, `GET /admin/categorias/{id}/editar`, `POST /admin/categorias/{id}` e `POST /admin/categorias/{id}/excluir`.
 
 ## Portões antes de implementar cada requisito
 
@@ -41,7 +43,7 @@ Decisões de produto já confirmadas e aplicáveis incluem: eventos podem não t
 | **F2-1 — Modelo e persistência** | A | Entidades `Categoria`, `Evento` e `Atividade`, repositórios, associações/constraints aprovadas e seed idempotente para RT04. | F2-0 para decisões necessárias ao modelo |
 | **F2-2 — Administração de categorias** | B | Casos de uso, rotas, formulários e telas para administração de categoria; exclusão deixa eventos associados sem categoria. | F2-1 |
 | **F2-3 — Eventos e atividades do organizador** | A | Casos de uso, rotas e formulários de gerenciamento, validações e transições aprovadas; organizador só administra os próprios eventos. | F2-1 e critérios detalhados |
-| **F2-4 — Home e detalhes públicos** | B | Home com paginação e filtro por categoria, e detalhes com atividades e vagas restantes (RF09/RF10). | Contrato de consulta F2-0 e serviço/consultas disponíveis em F2-3; contagem real de inscrições integra na Fase 3 |
+| **F2-4 — Home e detalhes públicos** | B | Templates Thymeleaf e controller de home com paginação/filtro por categoria; detalhes com atividades e vagas restantes (RF09/RF10). | Contrato de consulta F2-0 e serviço/consultas disponíveis em F2-3; contagem real de inscrições integra na Fase 3 |
 | **F2-5 — Integração e encerramento** | A + B | Revisão cruzada, suíte de regressão/E2E afetada, documentação e atualização de RT02/RT04. | F2-2, F2-3 e F2-4 |
 
 F2-2 e F2-3 podem avançar em paralelo depois de F2-1, desde que permaneçam dentro das propriedades de arquivos da divisão. F2-4 pode começar templates e testes de view em paralelo, mas a integração do controlador depende do contrato e da consulta pública fornecida por A. Vagas restantes devem ser calculadas como capacidade menos inscrições ativas; a contagem real só se completa quando RF11 for implementado na Fase 3.

@@ -1,18 +1,93 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Página Inicial')}"></head>
+<head th:replace="~{fragments/layout :: head('Eventos acadêmicos')}"></head>
 <body>
     <header th:replace="~{fragments/layout :: header}"></header>
     <div th:replace="~{fragments/layout :: alerts}"></div>
-    
-    <main class="content-wrapper container mt-4">
-        <div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center">
-            <h1 class="display-5 fw-bold text-success">Bem-vindo ao eventIF</h1>
-            <p class="fs-4">O portal de eventos acadêmicos.</p>
-            <hr class="my-4">
-            <p>Em breve, os eventos publicados aparecerão aqui.</p>
+
+    <main class="content-wrapper container py-4 py-lg-5">
+        <section class="mb-4">
+            <p class="text-uppercase text-success fw-semibold mb-2">eventIF</p>
+            <h1 class="display-6 fw-bold">Eventos acadêmicos</h1>
+            <p class="lead text-secondary mb-0">Encontre eventos e atividades da comunidade acadêmica.</p>
+        </section>
+
+        <section th:if="${eventos != null}" aria-labelledby="filtro-eventos" class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <h2 id="filtro-eventos" class="h5">Filtrar eventos</h2>
+                <form method="get" th:action="@{/}" class="row g-3 align-items-end">
+                    <div class="col-12 col-md-8">
+                        <label for="categoriaId" class="form-label">Categoria</label>
+                        <select id="categoriaId" name="categoriaId" class="form-select">
+                            <option value="" th:selected="${categoriaId == null}">Todas as categorias</option>
+                            <option th:each="categoria : ${categorias}"
+                                    th:value="${categoria.id}"
+                                    th:text="${categoria.nome}"
+                                    th:selected="${categoriaId != null and categoriaId == categoria.id}">
+                                Categoria
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-auto">
+                        <button type="submit" class="btn btn-success">Filtrar</button>
+                        <a th:href="@{/}" class="btn btn-outline-secondary">Limpar</a>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <div th:if="${eventos == null}" class="alert alert-info" role="status">
+            A listagem de eventos será exibida aqui.
         </div>
+
+        <section th:if="${eventos != null and eventos.empty}" class="text-center bg-white rounded-3 shadow-sm p-5" aria-live="polite">
+            <h2 class="h4">Nenhum evento encontrado</h2>
+            <p class="text-secondary mb-0">Tente selecionar outra categoria ou volte mais tarde.</p>
+        </section>
+
+        <section th:if="${eventos != null and !eventos.empty}" aria-label="Eventos publicados">
+            <div class="row g-4">
+                <article class="col-12 col-md-6 col-xl-4" th:each="evento : ${eventos.content}">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge text-bg-success align-self-start mb-3"
+                                  th:text="${evento.categoriaNome != null ? evento.categoriaNome : 'Sem categoria'}">Categoria</span>
+                            <h2 class="h5 card-title" th:text="${evento.titulo}">Título do evento</h2>
+                            <p class="card-text text-secondary flex-grow-1" th:text="${evento.descricao}">Descrição do evento</p>
+                            <p class="small mb-3">
+                                <span class="fw-semibold">Local:</span>
+                                <span th:text="${evento.local}">Local</span><br>
+                                <span class="fw-semibold">Início:</span>
+                                <time th:datetime="${evento.dataInicioIso}"
+                                      th:text="${evento.dataInicioFormatada}">Data e hora</time>
+                            </p>
+                            <a class="btn btn-outline-success mt-auto"
+                               th:href="@{/eventos/{id}(id=${evento.id})}">Ver detalhes</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <nav th:if="${eventos.totalPages > 1}" class="mt-4" aria-label="Paginação de eventos">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item" th:classappend="${eventos.first} ? 'disabled'">
+                        <a class="page-link" aria-label="Página anterior"
+                           th:href="@{/(page=${eventos.number - 1},categoriaId=${categoriaId})}">Anterior</a>
+                    </li>
+                    <li class="page-item" th:each="numero : ${#numbers.sequence(0, eventos.totalPages - 1)}"
+                        th:classappend="${numero == eventos.number} ? 'active'">
+                        <a class="page-link" th:href="@{/(page=${numero},categoriaId=${categoriaId})}"
+                           th:text="${numero + 1}" th:attr="aria-current=${numero == eventos.number ? 'page' : null}">1</a>
+                    </li>
+                    <li class="page-item" th:classappend="${eventos.last} ? 'disabled'">
+                        <a class="page-link" aria-label="Próxima página"
+                           th:href="@{/(page=${eventos.number + 1},categoriaId=${categoriaId})}">Próxima</a>
+                    </li>
+                </ul>
+            </nav>
+        </section>
     </main>
+
     <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
