@@ -9,9 +9,9 @@
 | ID | Requisito | Cobertura no projeto |
 |---|---|---|
 | **RT01** | Camadas separadas: controller → service → repository, sem regra de negócio no controller. | Aplicado em todo PR. Reforçado por `SKILLS.md §3`. |
-| **RT02** | Spring Data JPA com **pelo menos uma consulta derivada** (ex.: `findByStatus`) e **uma consulta paginada**. | Satisfeito por RF09 (home pública paginada + `findByStatus`) na Fase 2. Sem implementação artificial antes. |
+| **RT02** | Spring Data JPA com **pelo menos uma consulta derivada** (ex.: `findByStatus`) e **uma consulta paginada**. | Métodos derivados e paginados de `EventoRepository` integrados à home; cobertura de integração/MVC aprovada em H2 por `mvn -B verify` em 2026-12-03. |
 | **RT03** | Validação com Bean Validation (`@NotBlank`, `@Email`, `@Positive`). | `@NotBlank` e `@Email` no cadastro (PR5, Fase 1). `@Positive` em `Atividade.vagas` (Fase 2). |
-| **RT04** | Dados de exemplo carregados na subida: **2 categorias**, **2 eventos com atividades**, **um usuário de cada perfil**. | **Parcial na Fase 1** (3 usuários: participante, organizador, admin). **Completo na Fase 2** (categorias, eventos e atividades). |
+| **RT04** | Dados de exemplo carregados na subida: **2 categorias**, **2 eventos com atividades**, **um usuário de cada perfil**. | **Parcialmente verificado em 2026-12-03:** seed de categorias, eventos e atividades confirmado manualmente no MySQL do Docker. Conferência dos usuários de cada perfil no mesmo banco ainda pendente. |
 | **RT05** | `README.md` na raiz com todas as instruções para subir o projeto (ver “Seção 10” — conteúdo abaixo). | Elaborado progressivamente em cada PR. Polimento final em PR9 (Fase 1). |
 
 ## RT04 — detalhamento do seed
@@ -27,7 +27,7 @@
 - 2 categorias: ex. `Tecnologia`, `Educação`.
 - 2 eventos, ambos `PUBLICADO`, cada um com no mínimo 1 atividade; seed proposto com **2 atividades por evento** para exercitar filtragem/listagem.
 - Organizador dos 2 eventos: `organizador@eventif.local`.
-- Idempotente: verifica existência antes de criar.
+- Seed de desenvolvimento implementado em `EventoSeedRunner`, idempotente por nome de categoria e título/organizador de evento. Em 2026-12-03, consulta manual ao MySQL do Docker confirmou 2 categorias, 2 eventos `PUBLICADO` e 4 atividades. A conferência dos usuários de cada perfil no banco Docker ainda está pendente; portanto, RT04 segue parcial.
 
 ## RT05 — conteúdo mínimo do `README.md` (Seção 10)
 

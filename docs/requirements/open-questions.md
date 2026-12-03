@@ -15,6 +15,7 @@
 7. ✅ D10 — Ciclo principal de `Evento.status`: `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`, com transições executadas pelo organizador responsável. Despublicar em qualquer estado leva a `RASCUNHO`; reabrir `EVENTO_ENCERRADO` leva a `PUBLICADO` (RN15/RN16, ADR-010).
 8. ✅ Q8 — É permitido publicar evento sem atividades? — **Sim** (RN13).
 9. ✅ D8 — O que acontece com eventos quando uma categoria é excluída? — **Permanecem sem categoria**; os eventos não são excluídos (RN08).
+- 🔴 RF03 — Quais validações se aplicam ao nome da categoria (obrigatoriedade, espaços, duplicidade e comparação sem diferenciar maiúsculas/minúsculas)?
 33. ✅ Q33 — Um evento novo pode ser criado sem categoria? — **Sim**; um evento pode ter zero ou uma categoria (RN14). D8 também determina que eventos permanecem sem categoria após a exclusão da sua categoria.
 34. ✅ Q34 — Eventos em `EVENTO_INICIADO` ou `EVENTO_ENCERRADO` aparecem na página inicial pública? — **Não**; a página inicial lista somente eventos `PUBLICADO` (RN-L03).
 
@@ -55,7 +56,7 @@
 - ✅ **RT04 — status dos eventos de seed:** ambos `PUBLICADO`.
 - ✅ **RT04 — senha dos usuários de teste:** `changeme` (mínimo 8, atende RN-L07). Só dev.
 - ✅ **RT04 — admin do RS07 = admin do RT04:** sim.
-- ✅ **RT02 — `findByStatus` + paginação:** satisfeitos por RF09 (Fase 2). Sem implementação artificial.
+- 🟡 **RT02 — `findByStatus` + paginação:** métodos derivados/paginados presentes em `EventoRepository`; integração com RF09 e verificação ainda pendentes.
 
 ## Infraestrutura
 - ✅ Política de senha — mínimo 8, sem complexidade (RN-L07).

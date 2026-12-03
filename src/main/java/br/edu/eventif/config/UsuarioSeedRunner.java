@@ -7,6 +7,7 @@ import br.edu.eventif.repository.UsuarioRepository;
 import br.edu.eventif.util.EmailNormalizer;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.core.env.Environment;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
@@ -14,6 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 @Component
+@Order(1)
 public class UsuarioSeedRunner implements ApplicationRunner {
 
     private final UsuarioRepository usuarios;

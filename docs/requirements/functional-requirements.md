@@ -54,6 +54,8 @@ O administrador pode criar, consultar, atualizar e excluir categorias.
 - **CA03.2** — Usuário sem `ROLE_ADMIN` não pode executar operações administrativas de categoria.
 - **CA03.3** — Ao excluir uma categoria, os eventos associados permanecem e ficam sem categoria (RN08, ADR-009).
 
+Validação do nome, incluindo campo vazio e nomes duplicados, permanece **PENDENTE** (ver `open-questions.md`).
+
 ### RF04 — Administração do perfil de organizador
 O administrador deve poder listar usuários e conceder ou retirar o perfil de organizador.
 

@@ -61,7 +61,7 @@ class CadastroMvcTest {
         mvc.perform(get("/"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("home"))
-                .andExpect(content().string(containsString("Bem-vindo ao eventIF")));
+                .andExpect(content().string(containsString("Eventos acadêmicos")));
     }
 
     @Test

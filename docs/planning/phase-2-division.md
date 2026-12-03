@@ -4,6 +4,8 @@
 **Papéis mantidos:** Pessoa A — domínio e casos de uso de Evento/Atividade; Pessoa B — Categoria, páginas públicas e E2E.
 **Plano irmão:** `phase-2.md`.
 
+**Exceção de execução:** em 2026-12-03, o responsável autorizou Pessoa B a assumir temporariamente a entrega F2-1 enquanto Pessoa A está indisponível. A divisão restante permanece como nesta proposta.
+
 ## 1. Propriedade por área
 
 As áreas abaixo evitam que duas pessoas editem os mesmos arquivos em paralelo. Arquivos compartilhados de documentação e configuração exigem aviso prévio e uma única PR por vez.

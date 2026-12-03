@@ -4,6 +4,8 @@
 **Dependências:** base da Fase 1 integrada; decisões de produto da Fase 2 registradas em `phase-1-division.md` e `open-questions.md`.
 **Divisão de trabalho:** `phase-2-division.md`.
 
+**Progresso em 2026-12-03:** F2-1 (modelo e seed) implementado temporariamente por Pessoa B; `mvn -B verify` passou com 82 testes. Seed de categorias, eventos e atividades confirmado no MySQL do Docker. F2-4 (home e detalhes públicos) ligado ao banco e coberto por testes MVC; para visualizar as mudanças, reconstruir o serviço `app` no Docker. F2-2 e F2-3 continuam pendentes. RF10 exibe capacidade total; vagas restantes reais dependem das inscrições da Fase 3.
+
 ## Escopo
 
 - **RF03, RF05–RF07 e RF09–RF10:** categorias, eventos/atividades próprios do organizador, listagem pública paginada com filtro por categoria e detalhes públicos do evento com atividades e vagas restantes.
@@ -20,9 +22,8 @@
 
 ## Contratos de integração
 
-- O controller da home (B) recebe `Page<EventoResumoView>` no atributo `eventos`, `List<CategoriaFiltroView>` no atributo `categorias` e `Long categoriaId` com o filtro selecionado. Cada resumo fornece `id`, `titulo`, `descricao`, `local`, `categoriaNome`, `dataInicioIso` e `dataInicioFormatada`. A consulta aceita categoria opcional e `Pageable`, retornando apenas eventos `PUBLICADO`.
-- O controller de detalhes (B) recebe `EventoDetalheView` no atributo `evento`; a view agrega `id`, título, descrição, local, categoria e datas ISO/formatadas, além de `List<AtividadeResumoView>` com título, tipo, ministrante, início/fim ISO/formatados, carga horária, vagas totais e vagas restantes. Não expor entidades JPA diretamente aos templates nem adicionar dialeto Thymeleaf sem necessidade aprovada.
-- A trilha de Evento/Atividade (A) fornece consultas/DTOs que atendem esses modelos para eventos publicados; IDs inexistentes ou eventos que não podem ser exibidos seguem o tratamento HTTP aprovado em RS/requisitos, sem inventar rota privada.
+- `EventoPublicoService` (B) transforma entidades em DTOs para as views, sem expor entidades JPA aos templates. A home recebe uma página de eventos publicados, categorias e filtro opcional; a consulta é paginada e aceita categoria.
+- A página de detalhes recebe `EventoPublico` com suas atividades ordenadas por início. IDs inexistentes e eventos não publicados retornam a página indisponível com HTTP 404. A tela apresenta vagas totais; vagas restantes reais aguardam a implementação de inscrições (Fase 3).
 - A trilha de Categoria de B usa os repositórios disponibilizados por A; excluir categoria limpa a associação dos eventos sem excluí-los (RN08/ADR-009), em uma operação transacional.
 - Vagas restantes = `vagas` menos inscrições ativas. A contagem real depende de RF11, implementado na Fase 3; não exibir valor fictício antes dessa integração.
 - A autorização é aplicada no servidor: `ROLE_ADMIN` para categorias; `ROLE_ORGANIZADOR` e verificação de propriedade para gerenciamento de eventos; páginas públicas conforme a matriz de acesso.
