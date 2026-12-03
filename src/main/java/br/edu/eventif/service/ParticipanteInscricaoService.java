@@ -3,8 +3,10 @@ package br.edu.eventif.service;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+import br.edu.eventif.dto.EventoComCertificadoView;
 import br.edu.eventif.dto.MinhaInscricaoView;
 import br.edu.eventif.enums.StatusEvento;
+import br.edu.eventif.enums.StatusInscricao;
 import br.edu.eventif.repository.InscricaoRepository;
 import br.edu.eventif.repository.UsuarioRepository;
 import br.edu.eventif.util.EmailNormalizer;
@@ -23,6 +25,11 @@ public class ParticipanteInscricaoService {
     public ParticipanteInscricaoService(UsuarioRepository usuarios, InscricaoRepository inscricoes) {
         this.usuarios = usuarios;
         this.inscricoes = inscricoes;
+    }
+
+    public List<EventoComCertificadoView> listarEventosComCertificado(String emailParticipante) {
+        return inscricoes.listarEventosComCertificado(EmailNormalizer.normalize(emailParticipante),
+                StatusEvento.EVENTO_ENCERRADO, StatusInscricao.ATIVA);
     }
 
     public List<MinhaInscricaoView> listarInscricoes(String emailParticipante) {

@@ -2,6 +2,8 @@ package br.edu.eventif.controller;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.Arrays;
+import java.util.regex.Pattern;
 
 import br.edu.eventif.dto.CertificadoView;
 import br.edu.eventif.entity.Atividade;
@@ -54,6 +56,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class ParticipanteCertificadoMvcTest {
 
     private static final String ROTA = "/participante/eventos/{eventoId}/certificado";
+    private static final String MINHAS_INSCRICOES = "/participante/minhas-inscricoes";
+    private static final Pattern LINK_CERTIFICADO = Pattern.compile("href=\"(/participante/eventos/\\d+/certificado)\"");
     private static final String SENHA = "senha-participante-ficticia";
     private static final LocalDateTime INICIO = LocalDateTime.of(2027, 1, 10, 10, 0);
 
@@ -167,6 +171,73 @@ class ParticipanteCertificadoMvcTest {
                 .andExpect(status().isOk())
                 .andExpect(model().attribute("certificado", new CertificadoView(
                         participante.getNome(), evento.getTitulo(), new BigDecimal("1.50"))));
+    }
+
+    @Test
+    void exibeUmaAcaoMesmoComDuasInscricoesElegiveisNoEvento() throws Exception {
+        inscrever(participante, atividade, true);
+        inscrever(participante, criarAtividade(evento, "2.00"), true);
+
+        verificarLinks(mvc.perform(get(MINHAS_INSCRICOES).with(user(participante.getEmail()).roles("PARTICIPANTE"))),
+                evento);
+    }
+
+    @Test
+    void exibeAcaoParaCadaEventoElegivelMesmoComTitulosIguais() throws Exception {
+        Evento outroEvento = criarEvento(evento.getTitulo());
+        inscrever(participante, atividade, true);
+        inscrever(participante, criarAtividade(outroEvento, "2.00"), true);
+
+        verificarLinks(mvc.perform(get(MINHAS_INSCRICOES).with(user(participante.getEmail()).roles("PARTICIPANTE"))),
+                evento, outroEvento);
+    }
+
+    @Test
+    void eventoAbertoNaoExibeAcaoEMantemCancelamentoDaInscricao() throws Exception {
+        evento.setStatus(StatusEvento.PUBLICADO);
+        inscrever(participante, atividade, true);
+
+        verificarLinks(mvc.perform(get(MINHAS_INSCRICOES).with(user(participante.getEmail()).roles("PARTICIPANTE")))
+                .andExpect(content().string(containsString(
+                        "/participante/atividades/" + atividade.getId() + "/inscricao/cancelar"))));
+    }
+
+    @Test
+    void inscricaoCanceladaNaoExibeAcaoMesmoComIndicadorDePresenca() throws Exception {
+        Inscricao cancelada = new Inscricao(participante, atividade, INICIO);
+        cancelada.cancelar();
+        cancelada.setPresente(true);
+        inscricoes.save(cancelada);
+
+        verificarLinks(mvc.perform(get(MINHAS_INSCRICOES).with(user(participante.getEmail()).roles("PARTICIPANTE"))));
+    }
+
+    @Test
+    void inscricaoSemPresencaNaoExibeAcao() throws Exception {
+        inscrever(participante, atividade, false);
+
+        verificarLinks(mvc.perform(get(MINHAS_INSCRICOES).with(user(participante.getEmail()).roles("PARTICIPANTE"))));
+    }
+
+    @Test
+    void listaNaoExpoeAcaoDeOutroParticipanteMesmoComParametrosDeIdentidade() throws Exception {
+        inscrever(participante, atividade, false);
+        inscrever(outroParticipante, atividade, true);
+
+        verificarLinks(mvc.perform(get(MINHAS_INSCRICOES)
+                .with(user(participante.getEmail()).roles("PARTICIPANTE"))
+                .param("usuarioId", outroParticipante.getId().toString())
+                .param("email", outroParticipante.getEmail())));
+    }
+
+    private void verificarLinks(ResultActions resposta, Evento... eventosEsperados) throws Exception {
+        String html = resposta.andExpect(status().isOk())
+                .andExpect(view().name("participante/minhas-inscricoes"))
+                .andReturn().getResponse().getContentAsString();
+        var links = LINK_CERTIFICADO.matcher(html).results().map(link -> link.group(1)).toList();
+        assertThat(links).containsExactlyInAnyOrder(Arrays.stream(eventosEsperados)
+                .map(eventoEsperado -> "/participante/eventos/" + eventoEsperado.getId() + "/certificado")
+                .toArray(String[]::new));
     }
 
     private Evento criarEvento(String titulo) {
