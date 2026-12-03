@@ -56,7 +56,7 @@
 - ✅ **RT04 — status dos eventos de seed:** ambos `PUBLICADO`.
 - ✅ **RT04 — senha dos usuários de teste:** `changeme` (mínimo 8, atende RN-L07). Só dev.
 - ✅ **RT04 — admin do RS07 = admin do RT04:** sim.
-- 🟡 **RT02 — `findByStatus` + paginação:** métodos derivados/paginados presentes em `EventoRepository`; integração com RF09 e verificação ainda pendentes.
+- ✅ **RT02 — `findByStatus` + paginação:** consultas derivadas/paginadas de `EventoRepository` integradas à home e cobertas por testes de integração/MVC em H2 (`mvn -B verify`, 2026-12-03).
 
 ## Infraestrutura
 - ✅ Política de senha — mínimo 8, sem complexidade (RN-L07).

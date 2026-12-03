@@ -44,9 +44,11 @@ Requisitos funcionais:
 - **RF01** — cadastro público de participante implementado.
 - **RF02** — autenticação por formulário e logout implementados.
 - **RF04** — administração do perfil de organizador implementada.
-- **RF03 e RF05–RF14** — planejados para as Fases 2–4.
+- **RF03** — CRUD administrativo de categorias implementado na Fase 2.
+- **RF09–RF10** — página pública paginada/filtrada e detalhes dos eventos implementados parcialmente na Fase 2; vagas restantes reais dependem das inscrições da Fase 3.
+- **RF05–RF08 e RF11–RF14** — planejados para as Fases 2–4.
 
-Os requisitos técnicos RT01–RT05 têm cobertura parcial ou faseada; consulte [`docs/requirements/technical-requirements.md`](docs/requirements/technical-requirements.md). Em particular, RT02 e RT04 dependem das entidades e funcionalidades de eventos da Fase 2.
+Os requisitos técnicos RT01–RT05 têm cobertura parcial ou faseada; consulte [`docs/requirements/technical-requirements.md`](docs/requirements/technical-requirements.md). RT02 foi integrado às consultas da home. RT04 segue parcial até a confirmação do seed de usuários por perfil no MySQL do Docker.
 
 ## Pré-requisitos
 
@@ -109,6 +111,10 @@ Em `/login`, entre com o e-mail e a senha de uma conta criada na inicialização
 
 Administradores autenticados podem abrir `/admin/usuarios` para listar usuários com paginação e conceder ou retirar o perfil de organizador. A rota `/admin/**` exige `ROLE_ADMIN`; `/organizador/**` exige `ROLE_ORGANIZADOR`.
 
+### Administração de categorias
+
+Administradores podem abrir `/admin/categorias` para listar, cadastrar, editar e excluir categorias. Ao excluir uma categoria, os eventos associados são preservados e ficam sem categoria (RN08). As regras de validação do nome continuam **PENDENTES**, conforme `docs/requirements/open-questions.md`.
+
 ### Dados iniciais
 
 O administrador inicial é criado durante a subida da aplicação. `ADMIN_EMAIL` identifica a conta; `ADMIN_NAME` e `ADMIN_PASSWORD` são necessários para criá-la. Se o e-mail já pertence a uma conta com `ROLE_ADMIN`, ela é preservada; se pertence a uma conta sem esse perfil, a inicialização falha.
@@ -165,6 +171,6 @@ Os E2E são executados separadamente conforme a seção anterior. O workflow do 
 
 ## Entregue e planejado
 
-Já existem autenticação e autorização por perfil, cadastro público, administração de usuários, seed idempotente, Docker Compose, CI e cobertura E2E dos fluxos de cadastro e login.
+Já existem autenticação e autorização por perfil, cadastro público, administração de usuários e categorias, home e detalhes públicos, seed idempotente, Docker Compose, CI e cobertura E2E dos fluxos de cadastro e login.
 
-CRUD de categorias e eventos, atividades, inscrições, controle de presença e emissão de certificados continuam planejados para as Fases 2–4. Regras de domínio ainda pendentes estão identificadas em [`docs/requirements/open-questions.md`](docs/requirements/open-questions.md).
+CRUD de eventos e atividades, inscrições, controle de presença e emissão de certificados continuam planejados para as Fases 2–4. Regras de domínio ainda pendentes estão identificadas em [`docs/requirements/open-questions.md`](docs/requirements/open-questions.md).

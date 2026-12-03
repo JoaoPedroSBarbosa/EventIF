@@ -6,6 +6,8 @@
 
 **Exceção de execução:** em 2026-12-03, o responsável autorizou Pessoa B a assumir temporariamente a entrega F2-1 enquanto Pessoa A está indisponível. A divisão restante permanece como nesta proposta.
 
+**Alocação operacional atualizada:** em 2026-12-03, o responsável informou que conduzirá todas as entregas no momento e avisará se a divisão mudar. Para o trabalho atual, Pessoa B assume F2-2, F2-3 e F2-5 além das entregas B já iniciadas; esta alocação operacional substitui o paralelismo A/B enquanto vigorar.
+
 ## 1. Propriedade por área
 
 As áreas abaixo evitam que duas pessoas editem os mesmos arquivos em paralelo. Arquivos compartilhados de documentação e configuração exigem aviso prévio e uma única PR por vez.
@@ -16,13 +18,12 @@ As áreas abaixo evitam que duas pessoas editem os mesmos arquivos em paralelo. 
 - Seed de categorias, eventos e atividades para RT04, preservando a propriedade do seed Java já existente.
 - Services de Evento/Atividade, validação de negócio, transições de estado e autorização de propriedade do evento.
 - Controllers e DTOs/formulários de gerenciamento de eventos e atividades pelo organizador.
-- Contrato de consulta paginada/derivada de eventos publicados e consulta de detalhes/atividades para as páginas públicas.
 - Testes unitários, de integração e MVC/segurança correspondentes às áreas acima.
 
 ### Pessoa B — categorias e experiência pública
 
 - Casos de uso de administração de categorias, controllers, DTOs/formulários e templates de categoria.
-- Controller da home e de detalhes públicos, integração com o contrato de consulta oferecido por A, e templates correspondentes.
+- Serviço de consulta pública, controller da home e de detalhes e templates correspondentes, consumindo os métodos de repositório definidos em F2-1.
 - CSS e ajustes responsivos das telas desta fase.
 - Testes MVC/segurança e E2E dos fluxos públicos e da administração de categorias, conforme atores/permissões dos requisitos aprovados.
 - README e documentação de execução dos fluxos, coordenando qualquer alteração compartilhada.
@@ -40,14 +41,14 @@ As áreas abaixo evitam que duas pessoas editem os mesmos arquivos em paralelo. 
 | 2 | **F2-1 — Modelo, repositórios e seed** de Categoria/Evento/Atividade | A | F2-0 |
 | 3a | **F2-2 — Administração de categorias** | B | F2-1 |
 | 3b | **F2-3 — Gerenciamento de eventos e atividades** | A | F2-1 |
-| 4 | **F2-4 — Home e detalhes públicos** | B | Contratos definidos em F2-0 e consultas disponibilizadas em F2-3 |
+| 4 | **F2-4 — Home e detalhes públicos** | B | F2-1 |
 | 5 | **F2-5 — Integração, regressão e fechamento** | A + B | F2-2, F2-3 e F2-4 |
 
-F2-2 e F2-3 são trilhas paralelas após F2-1. Para reduzir bloqueio, B pode preparar templates e testes de view da home/detalhes com dados de teste acordados; a integração real só começa após o contrato e a consulta estarem disponíveis.
+F2-2, F2-3 e F2-4 podem avançar depois de F2-1 conforme suas dependências. F2-4 consome as consultas paginadas já disponíveis no repositório e mantém a conversão para DTOs no serviço de leitura pública.
 
 ## 3. Fronteiras de integração
 
-- A define e documenta operações públicas de consulta necessárias às páginas de B antes de implementar chamadas acopladas a repositórios.
+- A define as operações de persistência de Evento/Atividade; o serviço de leitura pública de B consome as consultas de repositório definidas em F2-1 e transforma resultados em DTOs de view.
 - B não altera entidades/repositórios de A para acomodar a interface; solicita mudança de contrato por coordenação.
 - Exclusão de categoria precisa obedecer D8/RN08: eventos relacionados permanecem e ficam sem categoria. A disponibiliza a operação de persistência necessária na fronteira definida em F2-0; B implementa o caso de uso e sua autorização.
 - As telas de gerenciamento usam `ROLE_ADMIN` para categorias e `ROLE_ORGANIZADOR` com verificação do dono para eventos, conforme matriz de acesso e RS05.
