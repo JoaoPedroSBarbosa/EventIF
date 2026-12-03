@@ -10,6 +10,9 @@ jobs:
   build:
     name: Build and test
     runs-on: ubuntu-latest
+    env:
+      ADMIN_PASSWORD: ci-admin-password-123
+      DEMO_USERS_PASSWORD: ci-demo-password-123
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,9 +41,6 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Start application and MySQL for E2E
-        env:
-          ADMIN_PASSWORD: ci-admin-password-123
-          DEMO_USERS_PASSWORD: ci-demo-password-123
         run: docker compose up --build -d app
 
       - name: Wait for application
@@ -58,7 +58,6 @@ jobs:
         working-directory: tests/e2e
         env:
           CI: true
-          DEMO_USERS_PASSWORD: ci-demo-password-123
         run: npm test
 
       - name: Stop application and MySQL
