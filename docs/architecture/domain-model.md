@@ -1,6 +1,6 @@
 # Modelo de domínio — eventIF
 
-**Status:** modelo revisado em 2026-12-03 após decisões de produto D8, D10, Q16, Q18 e Q33.
+**Status:** modelo revisado em 2026-12-03 após decisões de produto D8, D10, Q16, Q17, Q18, Q22 e Q33.
 **Fonte:** seção “3 Modelo de domínio” do documento de especificação, complementada por decisões D-A1/D-A2/D-A3.
 
 ## Entidades
@@ -11,23 +11,25 @@
 | **Perfil** | `id`, `nome` (`ROLE_PARTICIPANTE`, `ROLE_ORGANIZADOR`, `ROLE_ADMIN`) | `@ManyToMany` com `Usuario` |
 | **Categoria** | `id`, `nome` | `@OneToMany` com `Evento` |
 | **Evento** | `id`, `titulo`, `descricao`, `local`, `dataInicio`, `dataFim`, `status` (`RASCUNHO`, `PUBLICADO`, `EVENTO_INICIADO`, `EVENTO_ENCERRADO`) | `@ManyToOne` opcional `Categoria`; `@ManyToOne` `Usuario` (organizador); `@OneToMany` `Atividade` |
-| **Atividade** | `id`, `titulo`, `tipo` (**String**), `ministrante`, `inicio`, `fim` (`LocalDateTime`), `cargaHoraria` (**BigDecimal**, `precision=5, scale=2`, em horas), `vagas` (**Integer**, obrigatório, `> 0`) | `@ManyToOne` `Evento`; `@OneToMany` `Inscricao` |
-| **Inscricao** | `id`, `dataHora`, `presente` (boolean) | `@ManyToOne` `Usuario`; `@ManyToOne` `Atividade`; unicidade para inscrição ativa conforme RN04/RN10 — estratégia de persistência **PENDENTE** |
+| **Atividade** | `id`, `titulo`, `tipo` (**String**), `ministrante`, `inicio`, `fim` (`LocalDateTime`), `cargaHoraria` (**BigDecimal**, `precision=5, scale=2`, em horas), `vagas` (**Integer**, obrigatório, `> 0`), período de inscrição próprio (RN09) | `@ManyToOne` `Evento`; `@OneToMany` `Inscricao` |
+| **Inscricao** | `id`, `dataHora`, `status` (`ATIVA`, `CANCELADA`), `presente` (boolean) | `@ManyToOne` `Usuario`; `@ManyToOne` `Atividade`; restrição única `(usuario_id, atividade_id)` |
 
 ## Tipos e restrições confirmados
 
 - `Usuario.email` é único (RN01).
 - O ciclo principal de `Evento.status` é `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`; o organizador responsável executa as transições (D10/ADR-010).
-- “Inscrições iniciadas” e “Inscrições encerradas” são estados do período configurável de inscrição, separados de `Evento.status`; campos e limites do período **PENDENTES** (RN09).
+- “Inscrições iniciadas” e “Inscrições encerradas” descrevem o período próprio de cada `Atividade`, com datas definidas pelo organizador responsável pelo evento e separado de `Evento.status`; representação dos campos, limites e inclusão dos instantes **PENDENTES** (RN09).
 - `Usuario.senha` é armazenada com hash **BCrypt** (RS03). Força do BCrypt: default 10 (ver ADR-006).
 - `Usuario.ativo` é boolean; efeito na autenticação **PENDENTE**.
 - `Atividade.tipo` é **String livre** (A3).
 - `Atividade.cargaHoraria` é **BigDecimal** em horas, escala 2, positivo (A2). Aceita frações como `1.50`, `2.25`.
 - `Atividade.vagas` é **Integer obrigatório e finito**, `> 0` (A1). Não há vagas ilimitadas.
-- `Inscricao` **não tem** estado “pendente” nem auditoria de quem marcou presença — `presente` é boolean simples. Correção é update trivial.
-- Uma pessoa não pode manter duas inscrições ativas na mesma atividade (RN04), mas pode inscrever-se novamente após cancelar (RN10). Como representar cancelamento e unicidade entre histórico e inscrições ativas permanece **PENDENTE**.
+- `Inscricao` não tem estado “pendente” nem auditoria de quem marcou presença — `presente` é boolean simples. Correção é update trivial. O estado de inscrição é `ATIVA` ou `CANCELADA`.
+- Há uma única linha por `(usuario_id, atividade_id)`. Ao cancelar, o estado passa a `CANCELADA`; ao reinscrever, após as validações da inscrição original, a mesma linha é reativada, `dataHora` é atualizada e `presente` volta a `false` (RN04/RN10). Ciclos anteriores de cancelamento/reinscrição não são mantidos.
 - A exclusão de categoria mantém os eventos associados e os deixa sem categoria (RN08). Eventos também podem ser criados sem categoria (RN14); a associação `Evento.categoria` é opcional e tem cardinalidade zero ou um.
-- O período de inscrição é configurável (RN09). A entidade a que o período se aplica, seus limites e a regra de inclusão dos instantes permanecem **PENDENTES**.
+- Cada atividade tem período de inscrição próprio, com datas definidas pelo organizador responsável pelo evento (RN09). A representação dos campos, os limites e a regra de inclusão dos instantes permanecem **PENDENTES**.
+- Cancelamento de inscrição é permitido até antes de o evento atingir `EVENTO_ENCERRADO` (RN06). Reinscrição segue as regras da inscrição original (RN10).
+- Inscrições canceladas não aparecem na lista de presença e eventual presença anterior não conta para certificado. Após reinscrição, a presença começa como `false` (RN17).
 - Conflito de horário entre atividades não impede inscrição (RN11).
 - Presença pode ser marcada em qualquer momento enquanto o evento estiver em `EVENTO_INICIADO` (RN12).
 - Publicar evento sem atividades é permitido (RN13).
@@ -36,9 +38,9 @@
 
 ## Pendências explícitas neste modelo
 
-- **D10 — `Evento.status`:** o fluxo principal e as transições manuais pelo organizador estão definidos em ADR-010. Reabertura, despublicação e retorno a estados anteriores permanecem **PENDENTES**.
+- **D10 — `Evento.status`:** o fluxo principal, despublicação para `RASCUNHO` a partir de qualquer estado e reabertura de `EVENTO_ENCERRADO` para `PUBLICADO` estão definidos em ADR-010.
 - **Efeito de `Usuario.ativo`:** conta inativa pode autenticar? Encerra sessões ativas? **PENDENTE.**
-- **Q16 — período de inscrição:** configurabilidade confirmada; granularidade e limites **PENDENTES**.
-- **Q18 — reinscrição após cancelamento:** permitida; representação do cancelamento e restrição de unicidade **PENDENTES**.
-- A restrição única estava truncada na especificação (“Restrição única (usuario_id,”). A unicidade para inscrições ativas deve respeitar RN04 e RN10; estratégia de persistência **PENDENTE**.
+- **Q16 — período de inscrição:** datas definidas pelo organizador responsável por atividade; inclusão dos instantes **PENDENTE**.
+- Q18 e Q22 estão resolvidas: ver RN10/RN17 e a decisão registrada acima.
+- A restrição única estava truncada na especificação (“Restrição única (usuario_id,”); foi definida como `(usuario_id, atividade_id)`, compatível com a linha única reativável por participante/atividade.
 - **Estratégia de concorrência para reserva de vagas:** RN05 exige bloqueio quando esgotado, mas a restrição única `(usuario_id, atividade_id)` **não** previne duas inscrições concorrentes na última vaga. Estratégia (lock pessimista/otimista, constraint) **PENDENTE** — será implementada na Fase 3.

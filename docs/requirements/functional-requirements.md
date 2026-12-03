@@ -78,12 +78,14 @@ O administrador deve poder listar usuários e conceder ou retirar o perfil de or
 | Questão | Decisão | Requisito relacionado | Detalhes ainda pendentes |
 |---|---|---|---|
 | D8 | Excluir categoria deixa os eventos associados sem categoria; os eventos permanecem. | RF03 | — |
-| D10 | Ciclo principal: `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`, com transições feitas pelo organizador responsável. Os estados de inscrição são separados do estado do evento. | RF06 | Reabertura, despublicação e retorno a estados anteriores. |
+| D10 | Ciclo principal: `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`, com transições feitas pelo organizador responsável. Despublicar em qualquer estado leva a `RASCUNHO`; reabrir `EVENTO_ENCERRADO` leva a `PUBLICADO`. Estados de inscrição são separados do estado do evento. | RF06 | — |
 | Q8 | É permitido publicar evento sem atividades. | RF06, RF09 | Critérios detalhados de publicação e exibição. |
-| Q16 | O período de inscrição será configurável. | RF11 | Granularidade, limites e inclusão dos instantes. |
-| Q18 | É permitido inscrever-se novamente após cancelar. | RF12 | Representação do cancelamento e histórico. |
+| Q16 | O organizador responsável pelo evento define as datas do período de inscrição de cada atividade. | RF11 | Inclusão dos instantes. |
+| Q17 | O participante pode cancelar a inscrição até antes de o evento atingir `EVENTO_ENCERRADO`. | RF12 | — |
+| Q18 | É permitido inscrever-se novamente após cancelar, seguindo as regras da inscrição original; a mesma linha é reativada e não há histórico de ciclos anteriores. | RF12 | — |
 | Q19 | Não bloquear inscrição por conflito de horário. | RF11 | — |
 | Q20 | Presença pode ser marcada em qualquer momento enquanto o evento estiver em `EVENTO_INICIADO`. | RF08 | — |
+| Q22 | Inscrição cancelada não aparece na lista de presença e presença anterior não conta para certificado; reinscrição começa sem presença. | RF08 | — |
 | Q33 | Evento pode ser criado sem categoria; associação de zero ou uma categoria. | RF05 | — |
 | Q34 | Eventos em andamento ou encerrados não aparecem na página inicial; ela lista somente eventos `PUBLICADO`. | RF09 | — |
 

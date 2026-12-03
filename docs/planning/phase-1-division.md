@@ -169,16 +169,18 @@ O responsável pelo produto respondeu às sete questões originais em 2026-12-03
 | Questão | Decisão recebida | Estado |
 |---|---|---|
 | D8 — Exclusão de categoria com eventos | Os eventos permanecem sem categoria. | Resolvida |
-| D10 — Estados e transições de evento | `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`; transições feitas pelo organizador responsável. Estados de inscrição são separados. | Parcial: reabertura, despublicação e retorno a estados anteriores. |
+| D10 — Estados e transições de evento | `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`; despublicar em qualquer estado leva a `RASCUNHO`, e reabrir evento encerrado leva a `PUBLICADO`. | Resolvida |
 | Q8 — Publicação sem atividades | Permitida. | Resolvida |
-| Q16 — Período de inscrição | Será configurável. | Decisão recebida; granularidade e limites pendentes. |
-| Q18 — Reinscrição após cancelamento | Permitida. | Decisão recebida; representação do cancelamento/histórico pendente. |
+| Q16 — Período de inscrição | Datas definidas pelo organizador para cada atividade. | Decisão recebida; inclusão dos instantes pendente. |
+| Q17 — Cancelamento de inscrição | Permitido até antes de o evento atingir `EVENTO_ENCERRADO`. | Resolvida |
+| Q18 — Reinscrição após cancelamento | Permitida sob as regras da inscrição original; reativa a mesma linha, atualiza data e limpa presença, sem histórico de ciclos anteriores. | Resolvida |
 | Q19 — Conflito de horário | Não bloquear inscrições conflitantes. | Resolvida |
 | Q20 — Momento de marcar presença | Em qualquer momento enquanto o evento estiver iniciado. | Resolvida |
+| Q22 — Presença de inscrição cancelada | Não aparece na lista de presença; presença anterior não conta para certificado e reinscrição começa sem presença. | Resolvida |
 | Q33 — Criar evento sem categoria | Permitido; evento pode ter zero ou uma categoria. | Resolvida |
 | Q34 — Listar evento iniciado/encerrado na home | Não listar; a home mostra somente eventos `PUBLICADO`. | Resolvida |
 
-Antes de decompor D10 em implementação, **A + B** devem confirmar com o responsável pelo produto as transições de retorno/reabertura e despublicação. Q33 e Q34 estão resolvidas. Os detalhes técnicos de Q16 e Q18 devem ser definidos e documentados antes de implementar os respectivos fluxos.
+D10, Q17, Q18, Q22, Q33 e Q34 estão resolvidas. Q16 ainda precisa da regra de inclusão dos instantes.
 
 ---
 
