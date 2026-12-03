@@ -15,11 +15,14 @@ Decisões arquiteturais serão documentadas individualmente neste diretório, pr
 - [ADR-005 — Modelo de domínio mínimo](ADR-005-modelo-dominio.md) — aceita.
 - [ADR-006 — Hash de senhas com BCrypt](ADR-006-bcrypt.md) — aceita.
 - [ADR-007 — CI com GitHub Actions](ADR-007-ci-github-actions.md) — aceita.
+- [ADR-008 — Containerização com Docker](ADR-008-docker.md) — aceita.
+
+## Decisões de processo registradas em outros documentos
+- **Automação E2E:** Playwright Test em pacote npm isolado (`tests/e2e/`); Chromium no CI e canais Chrome/Edge opcionais localmente. Detalhes em [`docs/testing/test-strategy.md`](../../testing/test-strategy.md).
 
 ## Decisões a tomar futuramente
 - Organização interna dos pacotes (por camada, por feature, por módulo etc.). O pacote-base já está decidido em ADR-003.
 - Estratégia de migração de banco de dados (Flyway, Liquibase ou outra).
-- Ferramentas e execução de testes E2E.
 - Imagem base do `Dockerfile` (proposta: `eclipse-temurin:21-jre-alpine`).
 - Versão do MySQL no `docker-compose.yml` (proposta: `mysql:8.4` LTS).
 - Versão do Maven e uso de Maven Wrapper.

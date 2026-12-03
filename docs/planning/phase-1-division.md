@@ -197,9 +197,11 @@ Fora desses pontos, cada um trabalha sem sincronização.
 
 ---
 
-## 9. Estado atual (2026-12-02)
+## 9. Estado atual (2026-12-03)
 
-- **A:** pode iniciar **PR2** imediatamente.
-- **B:** pode iniciar **PR8** e **PR1** imediatamente.
-- **Bloqueio de B:** imagem base do Dockerfile (`eclipse-temurin:21-jre-alpine`) e versão do MySQL (`mysql:8.4`) aguardam confirmação formal. Se o `docker compose up --build` em execução funcionar, considerar confirmado e registrar em `open-questions.md`.
-- **Fase 2:** não iniciar até as 7 decisões da seção 7 serem resolvidas.
+- **PR1 — CI:** workflow Maven confirmado pelo responsável pelo projeto. O PR7 acrescentou ao workflow a instalação do Playwright, subida do Compose e execução E2E.
+- **PR2, PR3, PR4, PR5, PR6 e PR8:** implementações integradas ao `main`; o ambiente Docker foi usado para executar os fluxos E2E.
+- **PR7 — E2E:** testes de cadastro → login → home e e-mail duplicado implementados em `tests/e2e/`; execução local relatada sem erros em 2026-12-03.
+- **PR9 — README final:** reservado para o fim da Fase 1. Permanecem pendentes os nomes dos integrantes e o link do vídeo, além da revisão final de status e instruções.
+- As alterações do PR7 e desta atualização documental ainda precisam seguir o fluxo de branch, revisão cruzada e PR; não fazer commit direto em `main`.
+- **Fase 2:** não iniciar até que as decisões pendentes da seção 7 sejam resolvidas.

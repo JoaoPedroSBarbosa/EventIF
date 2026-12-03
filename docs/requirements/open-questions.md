@@ -1,6 +1,6 @@
 # Questões em aberto — eventIF
 
-**Status:** parcialmente resolvidas em 2026-12-02.  
+**Status:** parcialmente resolvidas em 2026-12-03.
 **Legenda:** ✅ resolvida · 🟡 parcialmente resolvida · 🔴 aberta.
 
 ## Acesso e permissões
@@ -61,7 +61,7 @@
 - ✅ Versão do MySQL no `docker-compose.yml` — `mysql:8.4` (LTS, ADR-008).
 - 🔴 Uso de Maven Wrapper (`mvnw`).
 - 🔴 Testcontainers para testes de integração com MySQL real.
-- 🔴 Playwright para E2E.
+- ✅ Playwright Test para E2E — pacote isolado em `tests/e2e/`, com Chromium no CI e seleção local de Chrome/Edge por canal (PR7).
 - ✅ CI com GitHub Actions — workflow `.github/workflows/ci.yml` com `mvn -B verify` (ADR-007).
 - 🔴 Ferramenta de migração de banco (Flyway, Liquibase ou `ddl-auto`). `dev` usa `update` temporariamente (ADR-002).
 - ✅ `Usuario.ativo=false` impede novos logins. A mensagem é a mesma das credenciais inválidas.

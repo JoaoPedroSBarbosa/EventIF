@@ -1,6 +1,6 @@
 # Estratégia de testes — eventIF
 
-**Status:** proposta inicial para orientar a implementação. Ferramentas e critérios serão confirmados antes da configuração do projeto.
+**Status:** estratégia implementada para a Fase 1, atualizada em 2026-12-03. A suíte Maven cobre testes unitários, de integração, MVC e segurança; Playwright Test cobre os fluxos E2E de cadastro e autenticação.
 
 ## Objetivo
 Manter um test harness contínuo para que cada evolução seja validada e não introduza regressões nos fluxos existentes.
@@ -13,25 +13,24 @@ Manter um test harness contínuo para que cada evolução seja validada e não i
 5. **Testes E2E:** fluxos completos no navegador, atravessando interface, backend e banco.
 6. **Regressão:** execução recorrente dos testes existentes após cada mudança relevante.
 
-## Ferramentas candidatas
+## Ferramentas
 - JUnit 5 e Spring Boot Test.
 - Mockito para isolamento de unidades quando apropriado.
 - H2 exclusivamente para testes rápidos, conforme restrição tecnológica.
-- Testcontainers pode ser avaliado para testes de integração com MySQL real.
-- Playwright pode ser avaliado para automação E2E em navegador.
-- Maven para build (decidido em `docs/architecture/decisions/ADR-001-build-maven.md`). GitHub Actions permanece candidata para CI; estratégia ainda pendente.
+- Playwright Test para E2E, isolado em `tests/e2e/` com Node.js e npm; os cenários exercitam cadastro, login, página inicial autenticada e e-mail duplicado.
+- Chromium gerenciado pelo Playwright é usado no CI. Localmente, `PLAYWRIGHT_CHANNEL=chrome` ou `PLAYWRIGHT_CHANNEL=msedge` seleciona o navegador instalado.
+- Testcontainers pode ser avaliado futuramente para testes de integração com MySQL real.
+- Maven para build (ADR-001) e GitHub Actions para CI (ADR-007).
 
 ## Pipeline esperado
-Em cada Pull Request:
-1. Verificar formatação/qualidade estática, quando configurada.
-2. Compilar.
-3. Executar testes unitários.
-4. Executar testes de integração.
-5. Executar testes MVC e de segurança.
-6. Executar E2E conforme estratégia e disponibilidade do ambiente.
-7. Publicar o resultado e bloquear integração quando verificações obrigatórias falharem.
+No workflow `.github/workflows/ci.yml`, em cada Pull Request e push para `main`:
+1. Executar `mvn -B verify`, que compila, testa e empacota a aplicação.
+2. Instalar as dependências E2E e o Chromium do Playwright.
+3. Subir aplicação e MySQL com Docker Compose usando credenciais fictícias do job.
+4. Aguardar a rota de login e executar `npm test` em `tests/e2e/`.
+5. Encerrar containers e volumes do job e publicar os relatórios Surefire e Playwright como artifacts.
 
-A separação entre testes rápidos e E2E pode permitir feedback rápido em cada commit e uma suíte completa em Pull Requests ou na branch principal. A política exata será definida ao configurar a CI.
+Para execução local, siga `tests/e2e/README.md`. É possível usar Chrome/Edge instalados ou instalar o Chromium gerenciado pelo Playwright.
 
 ## Regras para os testes
 - Testes devem ser determinísticos e independentes.

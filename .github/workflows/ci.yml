@@ -21,8 +21,57 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: tests/e2e/package-lock.json
+
       - name: Build and run tests
         run: mvn -B verify
+
+      - name: Install Playwright and Chromium
+        working-directory: tests/e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Start application and MySQL for E2E
+        env:
+          ADMIN_PASSWORD: ci-admin-password-123
+          DEMO_USERS_PASSWORD: ci-demo-password-123
+        run: docker compose up --build -d app
+
+      - name: Wait for application
+        run: |
+          for attempt in {1..60}; do
+            if curl --fail --silent http://127.0.0.1:8080/login > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs app mysql
+          exit 1
+
+      - name: Run E2E tests
+        working-directory: tests/e2e
+        env:
+          CI: true
+        run: npm test
+
+      - name: Stop application and MySQL
+        if: always()
+        run: docker compose down -v
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: tests/e2e/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload test reports
         if: always()

@@ -6,90 +6,165 @@ Sistema web para divulgação e gerenciamento de eventos acadêmicos — semanas
 
 ## Integrantes
 
-- **[PREENCHER]** — nome completo, matrícula/instituição
-- **[PREENCHER]** — nome completo, matrícula/instituição
+> **Pendente:** preencher nomes completos e matrícula/instituição dos integrantes antes de concluir o PR9.
+
+- [PREENCHER] — nome completo, matrícula/instituição
+- [PREENCHER] — nome completo, matrícula/instituição
 
 ## Vídeo de apresentação
 
-**[PREENCHER — link do vídeo]**
+> **Pendente:** adicionar o link do vídeo antes de concluir o PR9.
+
+[PREENCHER — link do vídeo]
 
 ## Públicos
+
 - **Participantes:** alunos, servidores e comunidade externa.
 - **Organizadores:** responsáveis pela gestão de eventos e atividades.
 - **Administradores:** responsáveis pela administração da plataforma.
 
 ## Tecnologias
+
 - Java 21
 - Spring Boot 3.4.x
 - Spring MVC + Thymeleaf (renderização no servidor; sem SPA/React)
 - Spring Data JPA + Hibernate
 - Spring Security 6 (autenticação por formulário e autorização por perfil)
-- MySQL 8.4 (produção e dev) + H2 (apenas testes)
+- MySQL 8.4 (aplicação) + H2 (somente testes Maven)
 - Maven
-- Docker / Docker Compose (modo preferencial)
+- Docker / Docker Compose
+- Playwright Test, Node.js 20+ e npm (somente para E2E)
 
 ## Estado atual
 
-**Fase 1 em execução** — autenticação, cadastro público, administração de perfis, Docker e CI.
+**Fase 1 em encerramento. O PR9 ainda não está completo:** os dados dos integrantes e o link do vídeo dependem do grupo e serão preenchidos na revisão final.
 
-Status dos requisitos:
-- RF02 — implementado na PR3.
-- RF01 — implementado na PR5.
-- RF04 — em implementação (Fase 1).
-- RF03, RF05–RF14 — planejados para Fases 2–4.
-- RT01–RT05 — cobertura conforme `docs/requirements/technical-requirements.md`.
+Requisitos funcionais:
+
+- **RF01** — cadastro público de participante implementado.
+- **RF02** — autenticação por formulário e logout implementados.
+- **RF04** — administração do perfil de organizador implementada.
+- **RF03 e RF05–RF14** — planejados para as Fases 2–4.
+
+Os requisitos técnicos RT01–RT05 têm cobertura parcial ou faseada; consulte [`docs/requirements/technical-requirements.md`](docs/requirements/technical-requirements.md). Em particular, RT02 e RT04 dependem das entidades e funcionalidades de eventos da Fase 2.
 
 ## Pré-requisitos
 
-**Modo Docker (recomendado):**
-- Docker Engine 24+ e Docker Compose v2
-- Nada mais precisa estar instalado na máquina
+**Para subir a aplicação com Docker (recomendado):**
 
-**Modo manual (sem Docker):**
-- Java 21 (JDK)
-- Maven 3.9+
-- MySQL 8.x local, acessível em `localhost:3306`
+- Docker Engine 24+ e Docker Compose v2.
+- Não é necessário instalar Java, Maven ou MySQL no host.
+
+**Para executar manualmente, sem Docker:**
+
+- Java 21 (JDK).
+- Maven 3.9+.
+- MySQL 8.x local, acessível em `localhost:3306`.
+
+**Para executar os testes E2E localmente:**
+
+- Node.js 20+ e npm.
+- A aplicação e o MySQL em execução, por Docker Compose ou instalação local.
+- É possível usar Chrome ou Edge já instalados; instruções abaixo.
 
 ## Como subir o projeto
 
 ### Modo A — Docker (recomendado)
 
 1. Clone o repositório:
+
    ```bash
    git clone <URL-do-repositório>
    cd eventIF
    ```
-2. Copie `.env.example` para `.env` e **preencha obrigatoriamente** `ADMIN_PASSWORD` e `DEMO_USERS_PASSWORD` com valores locais (mínimo 8 caracteres, RN-L07). O `docker compose` falha com mensagem clara se essas variáveis estiverem vazias ou ausentes. Ajuste `MYSQL_*`, `APP_PORT` e `MYSQL_PORT` se necessário.
-3. Execute `docker compose up --build` e acesse `http://localhost:8080`.
+
+2. Copie `.env.example` para `.env` e preencha `ADMIN_PASSWORD` e `DEMO_USERS_PASSWORD` com valores locais de pelo menos oito caracteres, conforme RN-L07. O Compose falha com uma mensagem clara quando essas variáveis estão vazias ou ausentes. Ajuste `MYSQL_*`, `APP_PORT` e `MYSQL_PORT` se necessário.
+3. Suba os serviços:
+
+   ```bash
+   docker compose up --build
+   ```
+
+4. Acesse `http://localhost:8080`.
+
+Para executar em segundo plano, use `docker compose up --build -d`. Encerre com `docker compose down`. O volume persistente do MySQL é removido somente com `docker compose down -v`.
 
 ### Modo B — MySQL local
 
-Crie o banco `eventif` e conceda ao usuário do aplicativo acesso ao esquema. Configure `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD` e `DEMO_USERS_PASSWORD` na sessão que executará o Maven. A execução manual lê as variáveis do ambiente do processo. Use `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD` para ajustar a conexão local.
+Crie o banco `eventif` e conceda ao usuário do aplicativo acesso ao esquema. Configure `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD` e `DEMO_USERS_PASSWORD` no ambiente do processo. Use `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD` para configurar a conexão local.
 
 ```shell
 mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-### Autenticação (PR3)
+## Funcionalidades disponíveis
 
-Abra `http://localhost:8080/login` e entre com o e-mail e a senha de uma conta criada na inicialização. A autenticação usa sessão e redireciona para `/`. A rota inicial renderiza o template da PR4. Conta inativa, e-mail desconhecido e senha incorreta recebem a mensagem “Credenciais inválidas”.
+### Autenticação e cadastro
 
-As rotas em `/admin/**` exigem o perfil de administrador e as rotas em `/organizador/**` exigem o perfil de organizador. O logout usa um formulário `POST /logout` com token CSRF. Na PR3, esse formulário está disponível na página de acesso negado para usuários autenticados.
+Acesse `/cadastro` para criar uma conta de participante com nome, e-mail e senha de no mínimo oito caracteres. O cadastro valida o e-mail no servidor, armazena senha com BCrypt e, se aceito, redireciona para `/login`. E-mail duplicado e entradas inválidas exibem mensagens no formulário.
 
-### Cadastro público (PR5)
+Em `/login`, entre com o e-mail e a senha de uma conta criada na inicialização ou pelo cadastro. O login usa sessão e redireciona para `/`. E-mail desconhecido, senha incorreta e conta inativa recebem a mesma mensagem genérica. Usuários autenticados encerram a sessão pelo botão **Sair**, que envia `POST /logout` com CSRF.
 
-Em `/cadastro`, informe nome, um e-mail válido e uma senha com pelo menos oito caracteres. O cadastro cria uma conta ativa de participante e redireciona para `/login` com uma confirmação. Em caso de erro, o formulário mantém o nome e o e-mail preenchidos.
+### Administração de usuários
 
-### Usuários iniciais e testes
+Administradores autenticados podem abrir `/admin/usuarios` para listar usuários com paginação e conceder ou retirar o perfil de organizador. A rota `/admin/**` exige `ROLE_ADMIN`; `/organizador/**` exige `ROLE_ORGANIZADOR`.
 
-O administrador inicial é criado em todos os perfis. `ADMIN_EMAIL` identifica a conta e é obrigatório na inicialização. `ADMIN_NAME` e `ADMIN_PASSWORD` são necessários para criar a conta. Se o e-mail já pertence a uma conta com `ROLE_ADMIN`, a conta é preservada. Se pertence a uma conta sem esse perfil, a inicialização falha.
+### Dados iniciais
 
-Em `dev`, o aplicativo também cria `participante@eventif.local` e `organizador@eventif.local` com a senha de `DEMO_USERS_PASSWORD`. Os e-mails podem ser definidos com `DEMO_PARTICIPANTE_EMAIL` e `DEMO_ORGANIZADOR_EMAIL`. Os três e-mails devem ser distintos após a normalização. O seed preserva registros existentes e armazena apenas hashes BCrypt. Use credenciais locais fictícias para demonstração e mantenha o `.env` fora do Git.
+O administrador inicial é criado durante a subida da aplicação. `ADMIN_EMAIL` identifica a conta; `ADMIN_NAME` e `ADMIN_PASSWORD` são necessários para criá-la. Se o e-mail já pertence a uma conta com `ROLE_ADMIN`, ela é preservada; se pertence a uma conta sem esse perfil, a inicialização falha.
 
-O Hibernate atualiza o esquema automaticamente somente no perfil `dev`. Em outros ambientes com MySQL, provisione o esquema antes de iniciar a aplicação. Os testes usam H2 em memória e credenciais fictícias próprias.
+No perfil `dev`, o aplicativo também cria `participante@eventif.local` e `organizador@eventif.local` com a senha definida em `DEMO_USERS_PASSWORD`. Os e-mails podem ser ajustados por `DEMO_PARTICIPANTE_EMAIL` e `DEMO_ORGANIZADOR_EMAIL`. Os três e-mails devem ser distintos após normalização. O seed preserva registros existentes e armazena apenas hashes BCrypt. Use credenciais fictícias locais e mantenha `.env` fora do Git.
 
-```shell
-mvn clean compile verify
+O Hibernate atualiza o esquema automaticamente somente no perfil `dev`. Em outros ambientes MySQL, provisione o esquema antes de iniciar a aplicação. Os testes Maven usam H2 em memória.
+
+### Testes E2E
+
+Os testes Playwright cobrem o fluxo cadastro → login → página inicial autenticada e a rejeição de cadastro com e-mail duplicado. Primeiro suba a aplicação e o MySQL conforme o Modo A ou B; por padrão, os testes acessam `http://127.0.0.1:8080`.
+
+No PowerShell, para usar Chrome ou Edge já instalados:
+
+```powershell
+cd tests/e2e
+npm ci
+$env:PLAYWRIGHT_CHANNEL = "chrome" # ou "msedge"
+npm run test:headed
 ```
 
-A PR2 cobre a inicialização dos perfis e usuários do RT04. O requisito completo depende da integração das duas categorias e dos dois eventos com atividades.
+Para usar o Chromium gerenciado pelo Playwright, instale-o uma vez e execute a suíte:
+
+```shell
+cd tests/e2e
+npm ci
+npm run install:browsers
+npm test
+```
+
+Para apontar os testes a outra URL, defina `E2E_BASE_URL`. O CI instala Playwright e Chromium, sobe aplicação e MySQL com Docker Compose, executa a suíte e publica os relatórios.
+
+## Estrutura do projeto
+
+- `src/main/java/br/edu/eventif/config` — configuração de segurança, codificação de senha e seed.
+- `controller` — controllers MVC.
+- `dto` — objetos de formulário e projeções.
+- `entity` — entidades JPA `Usuario` e `Perfil` implementadas na Fase 1.
+- `enums`, `exception`, `repository`, `security`, `service` e `util` — enumerações, exceções, acesso a dados, integração com Spring Security, regras de aplicação e utilitários.
+- `src/main/resources/templates` — views Thymeleaf agrupadas por área.
+- `src/test/java` — testes unitários, de integração, MVC e segurança.
+- `tests/e2e` — pacote Playwright separado para testes ponta a ponta.
+- `docs` — requisitos, regras, arquitetura, decisões, estratégia de testes e planejamento.
+
+## Build e testes
+
+Os testes do backend rodam com Maven:
+
+```shell
+mvn clean verify
+```
+
+Os E2E são executados separadamente conforme a seção anterior. O workflow do GitHub Actions executa as duas etapas em pushes para `main` e em Pull Requests.
+
+## Entregue e planejado
+
+Já existem autenticação e autorização por perfil, cadastro público, administração de usuários, seed idempotente, Docker Compose, CI e cobertura E2E dos fluxos de cadastro e login.
+
+CRUD de categorias e eventos, atividades, inscrições, controle de presença e emissão de certificados continuam planejados para as Fases 2–4. Regras de domínio ainda pendentes estão identificadas em [`docs/requirements/open-questions.md`](docs/requirements/open-questions.md).
