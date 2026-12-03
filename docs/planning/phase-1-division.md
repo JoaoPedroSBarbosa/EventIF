@@ -171,7 +171,7 @@ O responsável pelo produto respondeu às sete questões originais em 2026-12-03
 | D8 — Exclusão de categoria com eventos | Os eventos permanecem sem categoria. | Resolvida |
 | D10 — Estados e transições de evento | `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`; despublicar em qualquer estado leva a `RASCUNHO`, e reabrir evento encerrado leva a `PUBLICADO`. | Resolvida |
 | Q8 — Publicação sem atividades | Permitida. | Resolvida |
-| Q16 — Período de inscrição | Datas definidas pelo organizador para cada atividade. | Decisão recebida; inclusão dos instantes pendente. |
+| Q16 — Período de inscrição | Datas definidas pelo organizador para cada atividade; instantes inicial e final inclusivos. | Resolvida |
 | Q17 — Cancelamento de inscrição | Permitido até antes de o evento atingir `EVENTO_ENCERRADO`. | Resolvida |
 | Q18 — Reinscrição após cancelamento | Permitida sob as regras da inscrição original; reativa a mesma linha, atualiza data e limpa presença, sem histórico de ciclos anteriores. | Resolvida |
 | Q19 — Conflito de horário | Não bloquear inscrições conflitantes. | Resolvida |
@@ -180,7 +180,7 @@ O responsável pelo produto respondeu às sete questões originais em 2026-12-03
 | Q33 — Criar evento sem categoria | Permitido; evento pode ter zero ou uma categoria. | Resolvida |
 | Q34 — Listar evento iniciado/encerrado na home | Não listar; a home mostra somente eventos `PUBLICADO`. | Resolvida |
 
-D10, Q17, Q18, Q22, Q33 e Q34 estão resolvidas. Q16 ainda precisa da regra de inclusão dos instantes.
+D10, Q16, Q17, Q18, Q22, Q33 e Q34 estão resolvidas.
 
 ---
 
@@ -206,6 +206,6 @@ Fora desses pontos, cada um trabalha sem sincronização.
 - **PR1 — CI:** workflow Maven confirmado pelo responsável pelo projeto. O PR7 acrescentou ao workflow a instalação do Playwright, subida do Compose e execução E2E.
 - **PR2, PR3, PR4, PR5, PR6 e PR8:** implementações integradas ao `main`; o ambiente Docker foi usado para executar os fluxos E2E.
 - **PR7 — E2E:** testes de cadastro → login → home e e-mail duplicado implementados em `tests/e2e/`; execução local relatada sem erros em 2026-12-03.
-- **PR9 — README final:** reservado para o fim da Fase 1. Permanecem pendentes os nomes dos integrantes e o link do vídeo, além da revisão final de status e instruções.
+- **PR9 — README final:** reservado para o fechamento do projeto (Fase 4), conforme orientação do responsável. Permanecem pendentes os nomes dos integrantes, o link do vídeo e a revisão final de status e instruções.
 - As alterações do PR7 e desta atualização documental ainda precisam seguir o fluxo de branch, revisão cruzada e PR; não fazer commit direto em `main`.
-- **Fase 2:** não iniciar até que as decisões pendentes da seção 7 sejam resolvidas.
+- **Fase 2:** as decisões de produto da seção 7 estão resolvidas. O planejamento da implementação está em `phase-2.md` e `phase-2-division.md`; o detalhamento dos critérios de aceitação dos RFs da fase ainda deve preceder a implementação de cada requisito.

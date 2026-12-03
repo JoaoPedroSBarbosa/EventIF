@@ -25,10 +25,11 @@
 13. ✅ Inscrição imediata? — **Sim**.
 14. ✅ Bloquear inscrição sem vagas? — **Sim** (RN05).
 15. 🔴 Como evitar condição de corrida na última vaga? (Fase 3)
-16. 🟡 Q16 — Quem define as datas do período de inscrição? — **O organizador responsável pelo evento, para cada atividade** (RN09). Inclusão dos instantes permanece **PENDENTE**.
+16. ✅ Q16 — Quem define as datas do período de inscrição e quais são os limites? — **O organizador responsável pelo evento, para cada atividade** (RN09). O período é inclusivo: aceita inscrição no instante inicial e no final (`agora >= inicioInscricao` e `agora <= fimInscricao`).
 17. ✅ Cancelamento da inscrição — **Permitido a qualquer momento antes de o evento atingir `EVENTO_ENCERRADO`** (RN06).
 18. ✅ Q18 — Inscrição cancelada pode ser refeita? — **Sim, seguindo as mesmas regras e validações da inscrição original** (RN10). Mantém-se uma única linha por participante/atividade; cancelar altera o estado para `CANCELADA`, e reinscrever reativa a linha, atualiza `dataHora` e redefine `presente` como `false`. Ciclos anteriores não são mantidos.
 19. ✅ Q19 — Impedir inscrição com conflito de horário? — **Não**; o sistema permite inscrições conflitantes (RN11).
+- 🔴 RF13 — A página “Minhas inscrições” inclui inscrições canceladas ou mostra somente as ativas?
 
 ## Presença
 20. ✅ Q20 — Em que momento marcar presença? — **Em qualquer momento enquanto o evento estiver em `EVENTO_INICIADO`** (RN12).

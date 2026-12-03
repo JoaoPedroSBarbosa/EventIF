@@ -18,7 +18,7 @@
 - **RN06:** o participante pode cancelar a inscrição a qualquer momento antes de o evento atingir `EVENTO_ENCERRADO`.
 - **RN07:** o certificado só existe para evento `EVENTO_ENCERRADO` e se o participante tiver presença em pelo menos uma atividade com inscrição `ATIVA`.
 - **RN08:** excluir uma categoria não exclui os eventos associados; eles permanecem sem categoria.
-- **RN09:** cada atividade tem seu próprio período de inscrição, definido pelo organizador responsável pelo evento. Os limites e a regra de inclusão dos instantes permanecem **PENDENTES**.
+- **RN09:** cada atividade tem seu próprio período de inscrição, definido pelo organizador responsável pelo evento. O período é inclusivo nos dois limites: aceita-se inscrição quando `agora >= inicioInscricao` e `agora <= fimInscricao`.
 - **RN10:** um participante pode fazer nova inscrição na mesma atividade após cancelar a anterior, seguindo as mesmas regras e validações da inscrição original. Mantém-se uma única linha `Inscricao` por participante e atividade, com estado `ATIVA` ou `CANCELADA`; a reinscrição reativa a mesma linha, atualiza `dataHora` e redefine `presente` como `false`. O histórico de ciclos anteriores não é mantido.
 - **RN11:** o sistema não bloqueia inscrições em atividades com conflito de horário.
 - **RN12:** o organizador pode marcar presença em qualquer momento enquanto o evento estiver em `EVENTO_INICIADO`.
@@ -32,7 +32,7 @@
 
 O ciclo principal de `Evento.status` é `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`. O organizador responsável pelo evento executa cada transição.
 
-“Inscrições iniciadas” e “Inscrições encerradas” descrevem o período de inscrição definido pelo organizador responsável para cada atividade (RN09), separado de `Evento.status`. Os limites e a regra de inclusão dos instantes permanecem **PENDENTES**. O organizador responsável pode despublicar o evento de qualquer estado para `RASCUNHO` (RN15) e reabrir um evento `EVENTO_ENCERRADO` para `PUBLICADO` (RN16).
+“Inscrições iniciadas” e “Inscrições encerradas” descrevem o período de inscrição definido pelo organizador responsável para cada atividade (RN09), separado de `Evento.status`. Ambos os instantes-limite são válidos para inscrição. O organizador responsável pode despublicar o evento de qualquer estado para `RASCUNHO` (RN15) e reabrir um evento `EVENTO_ENCERRADO` para `PUBLICADO` (RN16).
 
 ## Regras legadas preservadas (RN-L01–RN-L07)
 
@@ -48,6 +48,6 @@ O ciclo principal de `Evento.status` é `RASCUNHO` → `PUBLICADO` → `EVENTO_I
 ## Regras ainda não definidas
 
 - Vagas obrigatórias: ✅ resolvida por A1 (`Integer` positivo obrigatório).
-- Limites do período de inscrição; cálculo de código de certificado; política de reimpressão; efeito de `Usuario.ativo` permanecem em `open-questions.md`.
+- Cálculo de código de certificado; política de reimpressão; efeito de `Usuario.ativo` permanecem em `open-questions.md`.
 
 Não inferir regras adicionais a partir de recomendações ou exemplos. Registrar novas regras aqui somente após confirmação.

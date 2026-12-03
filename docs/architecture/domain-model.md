@@ -18,7 +18,7 @@
 
 - `Usuario.email` é único (RN01).
 - O ciclo principal de `Evento.status` é `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`; o organizador responsável executa as transições (D10/ADR-010).
-- “Inscrições iniciadas” e “Inscrições encerradas” descrevem o período próprio de cada `Atividade`, com datas definidas pelo organizador responsável pelo evento e separado de `Evento.status`; representação dos campos, limites e inclusão dos instantes **PENDENTES** (RN09).
+- “Inscrições iniciadas” e “Inscrições encerradas” descrevem o período próprio de cada `Atividade`, com datas definidas pelo organizador responsável pelo evento e separado de `Evento.status`; início e fim são inclusivos (RN09). A representação dos campos permanece a definir na implementação.
 - `Usuario.senha` é armazenada com hash **BCrypt** (RS03). Força do BCrypt: default 10 (ver ADR-006).
 - `Usuario.ativo` é boolean; efeito na autenticação **PENDENTE**.
 - `Atividade.tipo` é **String livre** (A3).
@@ -27,7 +27,7 @@
 - `Inscricao` não tem estado “pendente” nem auditoria de quem marcou presença — `presente` é boolean simples. Correção é update trivial. O estado de inscrição é `ATIVA` ou `CANCELADA`.
 - Há uma única linha por `(usuario_id, atividade_id)`. Ao cancelar, o estado passa a `CANCELADA`; ao reinscrever, após as validações da inscrição original, a mesma linha é reativada, `dataHora` é atualizada e `presente` volta a `false` (RN04/RN10). Ciclos anteriores de cancelamento/reinscrição não são mantidos.
 - A exclusão de categoria mantém os eventos associados e os deixa sem categoria (RN08). Eventos também podem ser criados sem categoria (RN14); a associação `Evento.categoria` é opcional e tem cardinalidade zero ou um.
-- Cada atividade tem período de inscrição próprio, com datas definidas pelo organizador responsável pelo evento (RN09). A representação dos campos, os limites e a regra de inclusão dos instantes permanecem **PENDENTES**.
+- Cada atividade tem período de inscrição próprio, com datas definidas pelo organizador responsável pelo evento (RN09). O período aceita inscrições nos instantes inicial e final, inclusive.
 - Cancelamento de inscrição é permitido até antes de o evento atingir `EVENTO_ENCERRADO` (RN06). Reinscrição segue as regras da inscrição original (RN10).
 - Inscrições canceladas não aparecem na lista de presença e eventual presença anterior não conta para certificado. Após reinscrição, a presença começa como `false` (RN17).
 - Conflito de horário entre atividades não impede inscrição (RN11).
@@ -40,7 +40,7 @@
 
 - **D10 — `Evento.status`:** o fluxo principal, despublicação para `RASCUNHO` a partir de qualquer estado e reabertura de `EVENTO_ENCERRADO` para `PUBLICADO` estão definidos em ADR-010.
 - **Efeito de `Usuario.ativo`:** conta inativa pode autenticar? Encerra sessões ativas? **PENDENTE.**
-- **Q16 — período de inscrição:** datas definidas pelo organizador responsável por atividade; inclusão dos instantes **PENDENTE**.
+- **Q16 — período de inscrição:** resolvida; datas definidas pelo organizador responsável por atividade e limites inclusivos (RN09). A representação dos campos é detalhe de implementação.
 - Q18 e Q22 estão resolvidas: ver RN10/RN17 e a decisão registrada acima.
 - A restrição única estava truncada na especificação (“Restrição única (usuario_id,”); foi definida como `(usuario_id, atividade_id)`, compatível com a linha única reativável por participante/atividade.
 - **Estratégia de concorrência para reserva de vagas:** RN05 exige bloqueio quando esgotado, mas a restrição única `(usuario_id, atividade_id)` **não** previne duas inscrições concorrentes na última vaga. Estratégia (lock pessimista/otimista, constraint) **PENDENTE** — será implementada na Fase 3.

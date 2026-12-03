@@ -27,4 +27,4 @@ O organizador responsável pelo evento executa as transições do ciclo principa
 - Somente o organizador responsável realiza as transições, respeitando o isolamento definido em RS05.
 - O organizador responsável pode despublicar em qualquer estado para `RASCUNHO` (RN15) e reabrir `EVENTO_ENCERRADO` para `PUBLICADO` (RN16).
 - A página inicial lista somente eventos em `PUBLICADO`; eventos iniciados ou encerrados não são listados (Q34, decisão confirmada em 2026-12-03).
-- Cada atividade tem um período de inscrição configurável próprio (Q16). Os campos, limites e inclusão dos instantes permanecem **PENDENTES**.
+- Cada atividade tem um período de inscrição configurável próprio (Q16), definido pelo organizador responsável; os instantes inicial e final são inclusivos.
