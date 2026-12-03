@@ -31,7 +31,9 @@ public class ParticipanteInscricaoController {
 
     @GetMapping("/minhas-inscricoes")
     public String minhasInscricoes(Principal principal, Model model) {
-        model.addAttribute("inscricoes", inscricoesParticipante.listarInscricoes(principal.getName()));
+        String emailParticipante = principal.getName();
+        model.addAttribute("inscricoes", inscricoesParticipante.listarInscricoes(emailParticipante));
+        model.addAttribute("eventosComCertificado", inscricoesParticipante.listarEventosComCertificado(emailParticipante));
         return "participante/minhas-inscricoes";
     }
 

@@ -42,6 +42,15 @@
                 </tr>
             </tbody>
         </table>
+        <section class="mt-4" th:unless="${#lists.isEmpty(eventosComCertificado)}">
+            <h3>Certificados disponíveis</h3>
+            <ul class="list-group">
+                <li class="list-group-item" th:each="evento : ${eventosComCertificado}">
+                    <a th:href="@{/participante/eventos/{eventoId}/certificado(eventoId=${evento.eventoId})}"
+                       th:text="|${evento.eventoTitulo} — Ver certificado|"></a>
+                </li>
+            </ul>
+        </section>
     </main>
     <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
