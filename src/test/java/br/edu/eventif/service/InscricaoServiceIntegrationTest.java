@@ -133,8 +133,17 @@ class InscricaoServiceIntegrationTest {
                         .with(user(participante.getEmail()).roles("PARTICIPANTE")))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("Evento de inscrição")))
+                .andExpect(content().string(containsString("Status do evento")))
+                .andExpect(content().string(containsString("PUBLICADO")))
+                .andExpect(content().string(containsString("/participante/eventos/" + evento.getId())))
                 .andExpect(content().string(containsString("Atividade de inscrição")))
                 .andExpect(content().string(containsString("Cancelar inscrição")));
+
+        mvc.perform(get("/participante/eventos/{id}", evento.getId())
+                        .with(user(participante.getEmail()).roles("PARTICIPANTE")))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Detalhes do evento")))
+                .andExpect(content().string(containsString("PUBLICADO")));
 
         mvc.perform(post("/participante/atividades/{atividadeId}/inscricao/cancelar", atividade.getId())
                         .with(user(participante.getEmail()).roles("PARTICIPANTE"))

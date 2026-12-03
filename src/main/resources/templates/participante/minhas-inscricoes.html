@@ -11,6 +11,7 @@
             <thead class="table-light">
                 <tr>
                     <th>Evento</th>
+                    <th>Status do evento</th>
                     <th>Atividade</th>
                     <th>Status de Presença</th>
                     <th>Ações</th>
@@ -18,10 +19,12 @@
             </thead>
             <tbody>
                 <tr th:if="${#lists.isEmpty(inscricoes)}">
-                    <td colspan="4" class="text-center text-secondary py-4">Você ainda não possui inscrições.</td>
+                    <td colspan="5" class="text-center text-secondary py-4">Você ainda não possui inscrições.</td>
                 </tr>
                 <tr th:each="inscricao : ${inscricoes}">
-                    <td th:text="${inscricao.eventoTitulo}">Evento</td>
+                    <td><a th:href="@{/participante/eventos/{id}(id=${inscricao.eventoId})}"
+                           th:text="${inscricao.eventoTitulo}">Evento</a></td>
+                    <td><span class="badge text-bg-secondary" th:text="${inscricao.statusEvento}">PUBLICADO</span></td>
                     <td>
                         <span th:text="${inscricao.atividadeTitulo}">Atividade</span><br>
                         <span class="small text-secondary" th:text="|${inscricao.inicioFormatado} — ${inscricao.fimFormatado}|">Período</span>

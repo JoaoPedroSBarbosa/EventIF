@@ -284,7 +284,7 @@ public class EventoOrganizadorService {
     private EventoOrganizadorView visualizarEvento(Evento evento) {
         return new EventoOrganizadorView(evento.getId(), evento.getTitulo(), evento.getLocal(),
                 DATA_FORMATADA.format(evento.getDataInicio()), DATA_FORMATADA.format(evento.getDataFim()),
-                evento.getStatus(), evento.getAtividades().size());
+                evento.getStatus(), atividades.countByEventoId(evento.getId()));
     }
 
     private AtividadeOrganizadorView visualizarAtividade(Atividade atividade) {

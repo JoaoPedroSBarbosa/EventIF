@@ -7,7 +7,10 @@
     <div th:replace="~{fragments/layout :: alerts}"></div>
 
     <main class="content-wrapper container py-4 py-lg-5">
-        <a th:href="@{/}" class="link-success text-decoration-none">&larr; Voltar aos eventos</a>
+        <a th:if="${visualizacaoParticipante}" th:href="@{/participante/minhas-inscricoes}"
+           class="link-success text-decoration-none">&larr; Voltar às minhas inscrições</a>
+        <a th:unless="${visualizacaoParticipante}" th:href="@{/}"
+           class="link-success text-decoration-none">&larr; Voltar aos eventos</a>
 
         <div th:if="${evento == null}" class="alert alert-warning mt-4" role="status">
             Evento não encontrado ou indisponível.
@@ -19,6 +22,7 @@
                     <p class="text-success fw-semibold mb-2"
                        th:text="${evento.categoriaNome != null ? evento.categoriaNome : 'Sem categoria'}">Categoria</p>
                     <h1 class="display-6 fw-bold" th:text="${evento.titulo}">Título do evento</h1>
+                    <p><span class="badge text-bg-secondary" th:text="${evento.status}">PUBLICADO</span></p>
                     <p class="text-secondary mb-4" th:text="${evento.descricao}">Descrição do evento</p>
                     <dl class="row mb-0">
                         <dt class="col-sm-3">Local</dt>
@@ -66,11 +70,13 @@
                                     <span><strong>Vagas totais:</strong> <span th:text="${atividade.vagas}">0</span></span>
                                     <span><strong>Vagas restantes:</strong> <span th:text="${atividade.vagasRestantes}">0</span></span>
                                 </div>
-                                <form sec:authorize="hasAuthority('ROLE_PARTICIPANTE')" method="post"
+                                <form sec:authorize="hasAuthority('ROLE_PARTICIPANTE')" th:if="${evento.status.name() == 'PUBLICADO'}" method="post"
                                       th:action="@{/participante/eventos/{eventoId}/atividades/{atividadeId}/inscricao(eventoId=${evento.id},atividadeId=${atividade.id})}"
                                       class="mt-3">
                                     <button class="btn btn-success" type="submit">Inscrever-se</button>
                                 </form>
+                                <span sec:authorize="hasAuthority('ROLE_PARTICIPANTE')" th:if="${evento.status.name() != 'PUBLICADO'}"
+                                      class="small text-secondary mt-3 d-inline-block">Inscrições indisponíveis para este evento.</span>
                                 <a sec:authorize="!isAuthenticated()" class="btn btn-outline-success mt-3"
                                    th:href="@{/login}">Entre para se inscrever</a>
                             </div>

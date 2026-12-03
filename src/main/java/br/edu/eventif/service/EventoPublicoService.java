@@ -68,6 +68,10 @@ public class EventoPublicoService {
                 .map(this::detalhar);
     }
 
+    public Optional<EventoPublico> buscarDetalhes(Long id) {
+        return eventos.findById(id).map(this::detalhar);
+    }
+
     private EventoPublico resumir(Evento evento) {
         return criarDto(evento, List.of());
     }
@@ -97,7 +101,7 @@ public class EventoPublicoService {
     private EventoPublico criarDto(Evento evento, List<AtividadePublica> atividades) {
         String categoria = evento.getCategoria() == null ? null : evento.getCategoria().getNome();
         return new EventoPublico(evento.getId(), evento.getTitulo(), evento.getDescricao(), evento.getLocal(),
-                categoria, evento.getDataInicio().toString(), DATA_FORMATADA.format(evento.getDataInicio()),
+                categoria, evento.getStatus(), evento.getDataInicio().toString(), DATA_FORMATADA.format(evento.getDataInicio()),
                 evento.getDataFim().toString(), DATA_FORMATADA.format(evento.getDataFim()), atividades);
     }
 }

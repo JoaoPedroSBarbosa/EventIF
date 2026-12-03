@@ -25,6 +25,11 @@ public interface InscricaoRepository extends JpaRepository<Inscricao, Long> {
 
     Optional<Inscricao> findByUsuarioIdAndAtividadeId(Long usuarioId, Long atividadeId);
 
+    @Query("select case when count(i) > 0 then true else false end from Inscricao i "
+            + "where i.usuario.id = :usuarioId and i.atividade.evento.id = :eventoId")
+    boolean participantePossuiInscricaoNoEvento(@Param("usuarioId") Long usuarioId,
+            @Param("eventoId") Long eventoId);
+
     long countByAtividadeIdAndStatus(Long atividadeId, StatusInscricao status);
 
     @Query("select i from Inscricao i join fetch i.usuario where i.atividade.id = :atividadeId "

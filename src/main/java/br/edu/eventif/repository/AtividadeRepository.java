@@ -16,6 +16,8 @@ public interface AtividadeRepository extends JpaRepository<Atividade, Long> {
 
     List<Atividade> findByEventoId(Long eventoId, Sort sort);
 
+    long countByEventoId(Long eventoId);
+
     boolean existsByEventoId(Long eventoId);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)

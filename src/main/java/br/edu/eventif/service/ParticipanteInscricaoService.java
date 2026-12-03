@@ -42,7 +42,10 @@ public class ParticipanteInscricaoService {
                 .getId();
         return inscricoes.listarDoParticipante(usuarioId).stream()
                 .map(inscricao -> new MinhaInscricaoView(inscricao.getAtividade().getId(),
-                        inscricao.getAtividade().getEvento().getTitulo(), inscricao.getAtividade().getTitulo(),
+                        inscricao.getAtividade().getEvento().getId(),
+                        inscricao.getAtividade().getEvento().getTitulo(),
+                        inscricao.getAtividade().getEvento().getStatus(),
+                        inscricao.getAtividade().getTitulo(),
                         DATA_FORMATADA.format(inscricao.getAtividade().getInicio()),
                         DATA_FORMATADA.format(inscricao.getAtividade().getFim()),
                         inscricao.getStatus(),
@@ -50,5 +53,12 @@ public class ParticipanteInscricaoService {
                                 && LocalDateTime.now(clock).isBefore(inscricao.getAtividade().getInicio()),
                         inscricao.isPresente()))
                 .toList();
+    }
+
+    public boolean possuiInscricaoNoEvento(String emailParticipante, Long eventoId) {
+        Long usuarioId = usuarios.findByEmail(EmailNormalizer.normalize(emailParticipante))
+                .orElseThrow(() -> new IllegalStateException("Participante autenticado não encontrado."))
+                .getId();
+        return inscricoes.participantePossuiInscricaoNoEvento(usuarioId, eventoId);
     }
 }
