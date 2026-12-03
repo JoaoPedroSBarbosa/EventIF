@@ -52,6 +52,12 @@ public class Usuario {
         perfil.associarUsuario(this);
     }
 
+    public void removerPerfil(Perfil perfil) {
+        if (perfis.remove(perfil)) {
+            perfil.desassociarUsuario(this);
+        }
+    }
+
     public Long getId() {
         return id;
     }

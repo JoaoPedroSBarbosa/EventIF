@@ -38,6 +38,10 @@ public class Perfil {
         usuarios.add(usuario);
     }
 
+    void desassociarUsuario(Usuario usuario) {
+        usuarios.remove(usuario);
+    }
+
     public Long getId() {
         return id;
     }

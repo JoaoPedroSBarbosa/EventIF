@@ -7,8 +7,66 @@
 
     <main class="content-wrapper container mt-4">
         <h2>Gerenciamento de Usuários</h2>
-        <p class="text-muted">Tabela de usuários em construção.</p>
-        <!-- A lógica da tabela virá no PR6 -->
+        <p th:if="${usuarios.totalElements == 0}" class="text-muted">Nenhum usuário cadastrado.</p>
+        <p th:if="${usuarios.totalElements > 0 and usuarios.empty}" class="text-muted">Nenhum usuário nesta página.</p>
+
+        <div th:if="${usuarios.hasContent()}" class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th scope="col">Nome</th>
+                        <th scope="col">E-mail</th>
+                        <th scope="col">Perfis</th>
+                        <th scope="col">Estado da conta</th>
+                        <th scope="col">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="usuario : ${usuarios.content}"
+                        th:with="organizador=${usuario.perfis.contains('ROLE_ORGANIZADOR')}">
+                        <td th:text="${usuario.nome}"></td>
+                        <td th:text="${usuario.email}"></td>
+                        <td>
+                            <span th:each="perfil : ${usuario.perfis}" class="badge me-1"
+                                  th:classappend="${perfil == 'ROLE_ADMIN' ? 'text-bg-dark' :
+                                      (perfil == 'ROLE_ORGANIZADOR' ? 'text-bg-primary' : 'text-bg-secondary')}"
+                                  th:text="${perfil}"></span>
+                            <span th:if="${usuario.perfis.isEmpty()}" class="text-muted">Sem perfis</span>
+                        </td>
+                        <td>
+                            <span class="badge"
+                                  th:classappend="${usuario.ativo ? 'text-bg-success' : 'text-bg-secondary'}"
+                                  th:text="${usuario.ativo ? 'Ativo' : 'Inativo'}"></span>
+                        </td>
+                        <td>
+                            <form th:action="@{/admin/usuarios/{id}/organizador(id=${usuario.id})}" method="post">
+                                <input type="hidden" name="acao" th:value="${organizador ? 'RETIRAR' : 'CONCEDER'}">
+                                <button type="submit" class="btn btn-sm"
+                                        th:classappend="${organizador ? 'btn-outline-danger' : 'btn-outline-success'}"
+                                        th:text="${organizador ? 'Retirar organizador' : 'Conceder organizador'}"></button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <nav th:if="${usuarios.totalPages > 0}" aria-label="Paginação de usuários">
+            <ul class="pagination">
+                <li th:if="${usuarios.hasPrevious()}" class="page-item">
+                    <a class="page-link"
+                       th:href="@{/admin/usuarios(page=${usuarios.number - 1},size=${usuarios.size})}">Anterior</a>
+                </li>
+                <li class="page-item active">
+                    <span class="page-link" aria-current="page"
+                          th:text="|Página ${usuarios.number + 1L} de ${usuarios.totalPages}|"></span>
+                </li>
+                <li th:if="${usuarios.number < usuarios.totalPages - 1}" class="page-item">
+                    <a class="page-link"
+                       th:href="@{/admin/usuarios(page=${usuarios.number + 1},size=${usuarios.size})}">Próxima</a>
+                </li>
+            </ul>
+        </nav>
     </main>
     <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
