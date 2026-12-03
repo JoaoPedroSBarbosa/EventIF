@@ -4,7 +4,7 @@
 **Dependências:** base da Fase 1 integrada; decisões de produto da Fase 2 registradas em `phase-1-division.md` e `open-questions.md`.
 **Divisão de trabalho:** `phase-2-division.md`.
 
-**Progresso em 2026-12-03:** F2-1 (modelo e seed), F2-2 (administração de categorias), F2-3 (gerenciamento de eventos e atividades) e F2-4 (home e detalhes públicos) implementados. `mvn -B verify` passou com 91 testes, e o responsável confirmou que todos os cenários E2E passaram no Docker após reconstruir o serviço `app`. RT02 e RT04 foram verificados; consultas no MySQL confirmaram 2 categorias, 2 eventos publicados com 4 atividades e usuários nos três perfis. F2-5: verificações e documentação concluídas; revisão final antes do merge permanece pendente. RF10 exibe capacidade total; vagas restantes reais dependem das inscrições da Fase 3.
+**Progresso em 2026-12-03:** F2-1 (modelo e seed), F2-2 (administração de categorias), F2-3 (gerenciamento de eventos e atividades) e F2-4 (home e detalhes públicos) implementados. `mvn -B verify` passou com 93 testes, e o responsável confirmou que todos os cenários E2E passaram no Docker após reconstruir o serviço `app`. RT02 e RT04 foram verificados; consultas no MySQL confirmaram 2 categorias, 2 eventos publicados com 4 atividades e usuários nos três perfis. F2-5: verificações, revisão final e documentação concluídas. RF10 exibe capacidade total; vagas restantes reais dependem das inscrições da Fase 3.
 
 ## Escopo
 

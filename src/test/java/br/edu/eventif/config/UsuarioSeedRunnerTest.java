@@ -95,6 +95,16 @@ class UsuarioSeedRunnerTest {
     }
 
     @Test
+    void rejectsAdminPasswordShorterThanEightCharactersWhenCreatingAccount() {
+        environment.withProperty("ADMIN_PASSWORD", "1234567");
+
+        assertThatIllegalStateException().isThrownBy(() -> runner.run(null))
+                .withMessageContaining("ADMIN_PASSWORD deve ter pelo menos 8 caracteres");
+        verify(usuarios, never()).save(any(Usuario.class));
+        verifyNoInteractions(encoder);
+    }
+
+    @Test
     void rejectsEmailsThatCollideAfterNormalizationBeforeWriting() {
         environment.setActiveProfiles("dev");
         environment.withProperty("DEMO_ORGANIZADOR_EMAIL", "  PARTICIPANTE@EventIF.Local  ");

@@ -37,7 +37,7 @@ Sistema web para divulgação e gerenciamento de eventos acadêmicos — semanas
 
 ## Estado atual
 
-**Fase 1 em encerramento. O PR9 ainda não está completo:** os dados dos integrantes e o link do vídeo dependem do grupo e serão preenchidos na revisão final.
+**Fase 2 implementada e validada. O PR9 final ainda não está completo:** os dados dos integrantes e o link do vídeo dependem do grupo e serão preenchidos na revisão final.
 
 Requisitos funcionais:
 
@@ -47,7 +47,8 @@ Requisitos funcionais:
 - **RF03** — CRUD administrativo de categorias implementado na Fase 2.
 - **RF05–RF07** — CRUD de eventos próprios e atividades, com ciclo de estados, implementado na Fase 2.
 - **RF09–RF10** — página pública paginada/filtrada e detalhes dos eventos implementados parcialmente na Fase 2; vagas restantes reais dependem das inscrições da Fase 3.
-- **RF08 e RF11–RF14** — planejados para as Fases 2–4.
+- **RF08 e RF11–RF13** — planejados para a Fase 3.
+- **RF14** — planejado para a Fase 4.
 
 Os requisitos técnicos RT01–RT05 têm cobertura parcial ou faseada; consulte [`docs/requirements/technical-requirements.md`](docs/requirements/technical-requirements.md). RT02 está integrado às consultas da home e RT04 foi confirmado no MySQL do Docker.
 

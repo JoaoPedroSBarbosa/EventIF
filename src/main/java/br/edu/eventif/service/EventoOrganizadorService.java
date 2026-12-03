@@ -88,6 +88,7 @@ public class EventoOrganizadorService {
     public void atualizarEvento(Long eventoId, String emailOrganizador, EventoForm formulario) {
         validarDatasEvento(formulario);
         Evento evento = buscarEventoDoOrganizador(eventoId, emailOrganizador);
+        validarPeriodoContraAtividades(eventoId, formulario);
         evento.setTitulo(formulario.getTitulo());
         evento.setDescricao(formulario.getDescricao());
         evento.setLocal(formulario.getLocal());
@@ -186,6 +187,19 @@ public class EventoOrganizadorService {
         }
         if (fim != null && evento.getDataFim() != null && fim.isAfter(evento.getDataFim())) {
             throw new RegraEventoException("fim", "A atividade deve terminar dentro do período do evento.");
+        }
+    }
+
+    private void validarPeriodoContraAtividades(Long eventoId, EventoForm formulario) {
+        for (Atividade atividade : atividades.findByEventoId(eventoId)) {
+            if (formulario.getDataInicio() != null && atividade.getInicio().isBefore(formulario.getDataInicio())) {
+                throw new RegraEventoException("dataInicio",
+                        "O início do evento não pode ser posterior ao início de uma atividade existente.");
+            }
+            if (formulario.getDataFim() != null && atividade.getFim().isAfter(formulario.getDataFim())) {
+                throw new RegraEventoException("dataFim",
+                        "O encerramento do evento não pode ser anterior ao fim de uma atividade existente.");
+            }
         }
     }
 

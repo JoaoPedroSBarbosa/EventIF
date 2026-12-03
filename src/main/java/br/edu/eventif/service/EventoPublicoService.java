@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 import br.edu.eventif.dto.AtividadePublica;
+import br.edu.eventif.dto.CategoriaFiltroView;
 import br.edu.eventif.dto.EventoPublico;
 import br.edu.eventif.entity.Atividade;
 import br.edu.eventif.entity.Categoria;
@@ -39,8 +40,10 @@ public class EventoPublicoService {
         this.atividades = atividades;
     }
 
-    public List<Categoria> listarCategorias() {
-        return categorias.findAll(Sort.by(Sort.Direction.ASC, "nome"));
+    public List<CategoriaFiltroView> listarCategorias() {
+        return categorias.findAll(Sort.by(Sort.Direction.ASC, "nome")).stream()
+                .map(categoria -> new CategoriaFiltroView(categoria.getId(), categoria.getNome()))
+                .toList();
     }
 
     public Page<EventoPublico> listarEventosPublicados(Integer pagina, Long categoriaId) {

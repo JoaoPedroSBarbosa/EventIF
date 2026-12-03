@@ -146,6 +146,30 @@ class OrganizadorEventoMvcTest {
     }
 
     @Test
+    void rejeitaReducaoDoPeriodoQueDeixaAtividadeForaDoEvento() throws Exception {
+        Long eventoId = criarEvento();
+        var eventoAntes = eventos.findById(eventoId).orElseThrow();
+        LocalDateTime inicioAtividade = eventoAntes.getDataInicio().plusHours(2);
+        atividades.save(new Atividade("Atividade existente", "Oficina", null, inicioAtividade,
+                inicioAtividade.plusHours(1), new BigDecimal("1.00"), 10,
+                inicioAtividade.minusDays(2), inicioAtividade.minusDays(1), eventoAntes));
+
+        mvc.perform(post("/organizador/eventos/{id}", eventoId).with(autenticado()).with(csrf())
+                        .param("titulo", "Evento teste")
+                        .param("descricao", "Descrição")
+                        .param("local", "Auditório")
+                        .param("dataInicio", "2027-01-10T11:00")
+                        .param("dataFim", "2027-01-10T17:00"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("organizador/formulario-evento"))
+                .andExpect(content().string(containsString(
+                        "O início do evento não pode ser posterior ao início de uma atividade existente.")));
+
+        assertThat(eventos.findById(eventoId).orElseThrow().getDataInicio())
+                .isEqualTo(LocalDateTime.of(2027, 1, 10, 8, 0));
+    }
+
+    @Test
     void criaAtividadeValidaCapacidadeEListaAtividadeDoEvento() throws Exception {
         Long eventoId = criarEvento();
         mvc.perform(get("/organizador/eventos/{id}/atividades/nova", eventoId).with(autenticado()))

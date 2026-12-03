@@ -76,7 +76,11 @@ public class UsuarioSeedRunner implements ApplicationRunner {
     }
 
     private void createUser(String email, String nome, String passwordProperty, Perfil perfil) {
-        Usuario usuario = new Usuario(nome, email, passwordEncoder.encode(requiredProperty(passwordProperty)), true);
+        String senha = requiredProperty(passwordProperty);
+        if (senha.length() < 8) {
+            throw new IllegalStateException(passwordProperty + " deve ter pelo menos 8 caracteres (RN-L07).");
+        }
+        Usuario usuario = new Usuario(nome, email, passwordEncoder.encode(senha), true);
         usuario.adicionarPerfil(perfil);
         usuarios.save(usuario);
     }
