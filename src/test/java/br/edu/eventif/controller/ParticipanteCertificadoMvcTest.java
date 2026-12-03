@@ -28,6 +28,8 @@ import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
@@ -89,7 +91,12 @@ class ParticipanteCertificadoMvcTest {
                 .andExpect(status().isOk())
                 .andExpect(view().name("participante/certificado"))
                 .andExpect(model().attribute("certificado", new CertificadoView(
-                        participante.getNome(), evento.getTitulo(), new BigDecimal("1.50"))));
+                        participante.getNome(), evento.getTitulo(), new BigDecimal("1.50"))))
+                .andExpect(content().string(containsString(">" + participante.getNome() + "</h2>")))
+                .andExpect(content().string(containsString("<strong>" + evento.getTitulo() + "</strong>")))
+                .andExpect(content().string(containsString("<strong>1,50</strong> horas")))
+                .andExpect(content().string(not(containsString("Nome do Participante"))))
+                .andExpect(content().string(not(containsString("XX horas"))));
     }
 
     @Test

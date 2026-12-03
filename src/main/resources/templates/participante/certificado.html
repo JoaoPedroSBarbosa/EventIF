@@ -13,8 +13,11 @@
         <div class="card shadow p-5 text-center border-success" style="border-width: 5px;">
             <h1 class="display-4 text-success mb-4">Certificado</h1>
             <p class="fs-4">Certificamos que</p>
-            <h2 class="fw-bold my-3">Nome do Participante</h2>
-            <p class="fs-5">concluiu as atividades do evento com carga horária total de <strong>XX horas</strong>.</p>
+            <h2 class="fw-bold my-3" th:text="${certificado.participanteNome}"></h2>
+            <p class="fs-5">participou do evento <strong th:text="${certificado.eventoTitulo}"></strong>
+                com carga horária total de
+                <strong th:text="${#numbers.formatDecimal(certificado.cargaHorariaTotal, 1, 'POINT',
+                        certificado.cargaHorariaTotal.scale(), 'COMMA')}"></strong> horas.</p>
         </div>
     </main>
     <footer th:replace="~{fragments/layout :: footer}"></footer>
