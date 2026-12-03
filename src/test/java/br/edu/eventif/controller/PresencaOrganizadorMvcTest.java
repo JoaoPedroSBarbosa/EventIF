@@ -67,10 +67,10 @@ class PresencaOrganizadorMvcTest {
         LocalDateTime inicioEvento = LocalDateTime.of(2027, 4, 1, 8, 0);
         Evento evento = new Evento("Evento para presença", "Descrição", "Local", inicioEvento,
                 inicioEvento.plusHours(8), null, organizador);
-        evento.setStatus(StatusEvento.EVENTO_INICIADO);
+        evento.setStatus(StatusEvento.PUBLICADO);
         eventoId = eventos.save(evento).getId();
         LocalDateTime inicioAtividade = inicioEvento.plusHours(1);
-        Atividade atividade = atividades.save(new Atividade("Atividade", "Oficina", null,
+        Atividade atividade = atividades.save(new Atividade("Atividade", br.edu.eventif.enums.TipoAtividade.OFICINA, null,
                 inicioAtividade, inicioAtividade.plusHours(1), new BigDecimal("1.00"), 10,
                 inicioEvento.minusDays(1), inicioEvento, evento));
         atividadeId = atividade.getId();
@@ -97,17 +97,18 @@ class PresencaOrganizadorMvcTest {
 
     @Test
     void naoPermiteConsultarPresencaDeEventoDeOutroOrganizador() throws Exception {
+        Usuario outro = new Usuario("Outro organizador", "outro-presenca@eventif.test", "hash", true);
+        outro.adicionarPerfil(perfis.findByNome(Perfil.ORGANIZADOR).orElseThrow());
+        usuarios.save(outro);
         mvc.perform(get(rotaInscritos())
                         .with(user("outro-presenca@eventif.test").roles("ORGANIZADOR")))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isForbidden());
     }
 
     @Test
-    void naoPermiteListaDePresencaForaDoEventoIniciado() throws Exception {
-        eventos.findById(eventoId).orElseThrow().setStatus(StatusEvento.PUBLICADO);
-
-        mvc.perform(get(rotaInscritos()).with(autenticado()))
-                .andExpect(status().isConflict());
+    void permitePresencaSemEstadoIntermediarioDeEvento() throws Exception {
+        eventos.findById(eventoId).orElseThrow().setStatus(StatusEvento.RASCUNHO);
+        mvc.perform(get(rotaInscritos()).with(autenticado())).andExpect(status().isOk());
     }
 
     private Long criarInscricao(String email, Atividade atividade, String nome) {

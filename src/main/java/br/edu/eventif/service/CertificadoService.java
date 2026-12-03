@@ -25,7 +25,7 @@ public class CertificadoService {
         String emailParticipante = EmailNormalizer.normalize(principal.getName());
 
         return inscricoes.consultarCertificado(eventoId, emailParticipante,
-                StatusEvento.EVENTO_ENCERRADO, StatusInscricao.ATIVA)
+                StatusEvento.ENCERRADO, StatusInscricao.ATIVA)
                 .orElseThrow(() -> new EventoNaoEncontradoException(eventoId));
     }
 }

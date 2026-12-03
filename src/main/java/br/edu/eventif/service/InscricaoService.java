@@ -6,8 +6,8 @@ import java.time.LocalDateTime;
 import br.edu.eventif.entity.Atividade;
 import br.edu.eventif.entity.Inscricao;
 import br.edu.eventif.entity.Usuario;
-import br.edu.eventif.enums.StatusEvento;
 import br.edu.eventif.enums.StatusInscricao;
+import br.edu.eventif.enums.StatusEvento;
 import br.edu.eventif.exception.AtividadeNaoEncontradaException;
 import br.edu.eventif.exception.RegraEventoException;
 import br.edu.eventif.repository.AtividadeRepository;
@@ -64,8 +64,8 @@ public class InscricaoService {
     @Transactional
     public void cancelar(Long atividadeId, String emailParticipante) {
         Atividade atividade = buscarAtividadeBloqueada(atividadeId);
-        if (atividade.getEvento().getStatus() == StatusEvento.EVENTO_ENCERRADO) {
-            throw new RegraEventoException(null, "Não é possível cancelar após o encerramento do evento.");
+        if (!LocalDateTime.now(clock).isBefore(atividade.getInicio())) {
+            throw new RegraEventoException(null, "Não é possível cancelar após o início da atividade.");
         }
 
         Usuario participante = buscarParticipante(emailParticipante);

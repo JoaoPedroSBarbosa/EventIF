@@ -50,7 +50,7 @@ public class Evento {
     private LocalDateTime dataFim;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "varchar(32)")
     private StatusEvento status = StatusEvento.RASCUNHO;
 
     @ManyToOne(fetch = FetchType.LAZY)

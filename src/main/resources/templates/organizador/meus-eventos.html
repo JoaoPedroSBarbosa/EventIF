@@ -46,15 +46,10 @@
                         </form>
                         <form th:if="${evento.status.name() == 'PUBLICADO'}"
                               th:action="@{/organizador/eventos/{id}/acao(id=${evento.id})}" method="post">
-                            <input type="hidden" name="acao" value="INICIAR">
-                            <button class="btn btn-sm btn-primary" type="submit">Iniciar evento</button>
-                        </form>
-                        <form th:if="${evento.status.name() == 'EVENTO_INICIADO'}"
-                              th:action="@{/organizador/eventos/{id}/acao(id=${evento.id})}" method="post">
                             <input type="hidden" name="acao" value="ENCERRAR">
                             <button class="btn btn-sm btn-dark" type="submit">Encerrar evento</button>
                         </form>
-                        <form th:if="${evento.status.name() == 'EVENTO_ENCERRADO'}"
+                        <form th:if="${evento.status.name() == 'ENCERRADO'}"
                               th:action="@{/organizador/eventos/{id}/acao(id=${evento.id})}" method="post">
                             <input type="hidden" name="acao" value="REABRIR">
                             <button class="btn btn-sm btn-success" type="submit">Reabrir evento</button>

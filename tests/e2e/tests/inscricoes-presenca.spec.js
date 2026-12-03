@@ -85,8 +85,7 @@ test('participante se inscreve, cancela, reinscreve e tem presença registrada',
   await entrar(page, organizadorEmail, senha);
   await page.getByRole('link', { name: 'Meus Eventos' }).click();
   const cartaoOrganizador = page.locator('article').filter({ hasText: tituloEvento });
-  await cartaoOrganizador.getByRole('button', { name: 'Iniciar evento' }).click();
-  await expect(cartaoOrganizador.getByText('EVENTO_INICIADO')).toBeVisible();
+  await expect(cartaoOrganizador.getByText('PUBLICADO')).toBeVisible();
   await cartaoOrganizador.getByRole('link', { name: 'Atividades' }).click();
   const linhaAtividade = page.locator('tr').filter({ hasText: tituloAtividade });
   await linhaAtividade.getByRole('link', { name: 'Presença' }).click();

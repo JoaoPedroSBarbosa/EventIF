@@ -8,9 +8,9 @@ import br.edu.eventif.entity.Atividade;
 import br.edu.eventif.entity.Evento;
 import br.edu.eventif.entity.Inscricao;
 import br.edu.eventif.entity.Usuario;
-import br.edu.eventif.enums.StatusEvento;
 import br.edu.eventif.enums.StatusInscricao;
 import br.edu.eventif.exception.AtividadeNaoEncontradaException;
+import br.edu.eventif.exception.AcessoNegadoEventoException;
 import br.edu.eventif.exception.EventoNaoEncontradoException;
 import br.edu.eventif.exception.RegraEventoException;
 import br.edu.eventif.repository.AtividadeRepository;
@@ -63,14 +63,13 @@ public class PresencaOrganizadorService {
     private Atividade validarAtividadeDoOrganizador(Long eventoId, Long atividadeId, String emailOrganizador) {
         Usuario organizador = usuarios.findByEmail(EmailNormalizer.normalize(emailOrganizador))
                 .orElseThrow(() -> new EventoNaoEncontradoException(eventoId));
-        Evento evento = eventos.findByIdAndOrganizadorId(eventoId, organizador.getId())
-                .orElseThrow(() -> new EventoNaoEncontradoException(eventoId));
+        Evento evento = eventos.findByIdAndOrganizadorId(eventoId, organizador.getId()).orElseGet(() -> {
+            if (eventos.existsById(eventoId)) throw new AcessoNegadoEventoException(eventoId);
+            throw new EventoNaoEncontradoException(eventoId);
+        });
         Atividade atividade = atividades.findById(atividadeId)
                 .filter(item -> item.getEvento().getId().equals(evento.getId()))
                 .orElseThrow(() -> new AtividadeNaoEncontradaException(atividadeId));
-        if (evento.getStatus() != StatusEvento.EVENTO_INICIADO) {
-            throw new RegraEventoException(null, "A presença só pode ser consultada ou marcada enquanto o evento estiver iniciado.");
-        }
         return atividade;
     }
 }

@@ -5,6 +5,7 @@ import java.util.Set;
 
 import br.edu.eventif.exception.AtividadeNaoEncontradaException;
 import br.edu.eventif.exception.EventoNaoEncontradoException;
+import br.edu.eventif.exception.AcessoNegadoEventoException;
 import br.edu.eventif.exception.RegraEventoException;
 import br.edu.eventif.service.PresencaOrganizadorService;
 import org.springframework.http.HttpStatus;
@@ -33,6 +34,8 @@ public class OrganizadorPresencaController {
             Principal principal, Model model) {
         try {
             model.addAttribute("inscritos", presencas.listarInscritos(eventoId, atividadeId, principal.getName()));
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException | AtividadeNaoEncontradaException exception) {
             throw naoEncontrado(exception);
         } catch (RegraEventoException exception) {
@@ -50,6 +53,8 @@ public class OrganizadorPresencaController {
         try {
             presencas.salvarPresencas(eventoId, atividadeId, principal.getName(), inscricoesPresentes);
             redirect.addFlashAttribute("mensagemSucesso", "Presenças atualizadas com sucesso.");
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException | AtividadeNaoEncontradaException exception) {
             throw naoEncontrado(exception);
         } catch (RegraEventoException exception) {

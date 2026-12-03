@@ -16,6 +16,7 @@ import br.edu.eventif.entity.Usuario;
 import br.edu.eventif.enums.AcaoEvento;
 import br.edu.eventif.enums.StatusEvento;
 import br.edu.eventif.exception.AtividadeNaoEncontradaException;
+import br.edu.eventif.exception.AcessoNegadoEventoException;
 import br.edu.eventif.exception.EventoNaoEncontradoException;
 import br.edu.eventif.exception.RegraEventoException;
 import br.edu.eventif.repository.AtividadeRepository;
@@ -123,12 +124,10 @@ public class EventoOrganizadorService {
         StatusEvento proximo = switch (acao) {
             case PUBLICAR -> transicionarSe(atual, StatusEvento.RASCUNHO, StatusEvento.PUBLICADO,
                     "Somente eventos em rascunho podem ser publicados.");
-            case INICIAR -> transicionarSe(atual, StatusEvento.PUBLICADO, StatusEvento.EVENTO_INICIADO,
-                    "Somente eventos publicados podem ser iniciados.");
-            case ENCERRAR -> transicionarSe(atual, StatusEvento.EVENTO_INICIADO, StatusEvento.EVENTO_ENCERRADO,
-                    "Somente eventos iniciados podem ser encerrados.");
+            case ENCERRAR -> transicionarSe(atual, StatusEvento.PUBLICADO, StatusEvento.ENCERRADO,
+                    "Somente eventos publicados podem ser encerrados.");
             case DESPUBLICAR -> StatusEvento.RASCUNHO;
-            case REABRIR -> transicionarSe(atual, StatusEvento.EVENTO_ENCERRADO, StatusEvento.PUBLICADO,
+            case REABRIR -> transicionarSe(atual, StatusEvento.ENCERRADO, StatusEvento.PUBLICADO,
                     "Somente eventos encerrados podem ser reabertos.");
         };
         evento.setStatus(proximo);
@@ -263,8 +262,10 @@ public class EventoOrganizadorService {
 
     private Evento buscarEventoDoOrganizador(Long eventoId, String emailOrganizador) {
         Long organizadorId = buscarOrganizador(emailOrganizador).getId();
-        return eventos.findByIdAndOrganizadorId(eventoId, organizadorId)
-                .orElseThrow(() -> new EventoNaoEncontradoException(eventoId));
+        return eventos.findByIdAndOrganizadorId(eventoId, organizadorId).orElseGet(() -> {
+            if (eventos.existsById(eventoId)) throw new AcessoNegadoEventoException(eventoId);
+            throw new EventoNaoEncontradoException(eventoId);
+        });
     }
 
     private Atividade buscarAtividadeDoEvento(Long eventoId, Long atividadeId, String emailOrganizador) {
@@ -287,7 +288,7 @@ public class EventoOrganizadorService {
     }
 
     private AtividadeOrganizadorView visualizarAtividade(Atividade atividade) {
-        return new AtividadeOrganizadorView(atividade.getId(), atividade.getTitulo(), atividade.getTipo(),
+        return new AtividadeOrganizadorView(atividade.getId(), atividade.getTitulo(), atividade.getTipo().name(),
                 atividade.getMinistrante(), DATA_FORMATADA.format(atividade.getInicio()),
                 DATA_FORMATADA.format(atividade.getFim()), atividade.getCargaHoraria(), atividade.getVagas(),
                 DATA_FORMATADA.format(atividade.getInicioInscricao()),

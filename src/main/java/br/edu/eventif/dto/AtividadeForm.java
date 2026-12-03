@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import org.springframework.format.annotation.DateTimeFormat;
+import br.edu.eventif.enums.TipoAtividade;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -12,7 +13,8 @@ import jakarta.validation.constraints.Digits;
 public class AtividadeForm {
 
     private String titulo;
-    private String tipo;
+    @NotNull(message = "Selecione o tipo da atividade.")
+    private TipoAtividade tipo;
     private String ministrante;
 
     @NotNull(message = "Informe a data e hora de início.")
@@ -42,8 +44,8 @@ public class AtividadeForm {
 
     public String getTitulo() { return titulo; }
     public void setTitulo(String titulo) { this.titulo = titulo; }
-    public String getTipo() { return tipo; }
-    public void setTipo(String tipo) { this.tipo = tipo; }
+    public TipoAtividade getTipo() { return tipo; }
+    public void setTipo(TipoAtividade tipo) { this.tipo = tipo; }
     public String getMinistrante() { return ministrante; }
     public void setMinistrante(String ministrante) { this.ministrante = ministrante; }
     public LocalDateTime getInicio() { return inicio; }

@@ -33,6 +33,6 @@ Adotar o modelo registrado em `docs/architecture/domain-model.md`, com:
 - Tipos de `Atividade` já resolvidos e registrados em `domain-model.md`:
   - `vagas`: `Integer` obrigatório, `> 0`.
   - `cargaHoraria`: `BigDecimal` em horas, escala 2.
-  - `tipo`: `String` livre.
+  - `tipo`: enum `TipoAtividade` (`PALESTRA`, `MINICURSO`, `OFICINA`) persistido como string.
 - D10: ciclo principal de estado e transições pelo organizador estão registrados em ADR-010.
 - Estratégia de concorrência para vagas sob carga definida em ADR-012 (implementação na Fase 3).

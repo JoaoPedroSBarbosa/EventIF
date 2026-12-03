@@ -156,8 +156,7 @@ test('certificado fica disponível após encerramento, pode ser impresso e perde
       }
 
       await page.getByRole('link', { name: 'Meus Eventos', exact: true }).click();
-      await cartaoEvento.getByRole('button', { name: 'Iniciar evento', exact: true }).click();
-      await expect(cartaoEvento.getByText('EVENTO_INICIADO', { exact: true })).toBeVisible();
+      await expect(cartaoEvento.getByText('PUBLICADO', { exact: true })).toBeVisible();
       for (const atividade of atividades) {
         await page.goto(urlAtividades);
         const linha = page.getByRole('row').filter({ hasText: atividade.titulo });
@@ -176,7 +175,7 @@ test('certificado fica disponível após encerramento, pode ser impresso e perde
 
       await page.getByRole('link', { name: 'Meus Eventos' }).click();
       await cartaoEvento.getByRole('button', { name: 'Encerrar evento', exact: true }).click();
-      await expect(cartaoEvento.getByText('EVENTO_ENCERRADO', { exact: true })).toBeVisible();
+      await expect(cartaoEvento.getByText('ENCERRADO', { exact: true })).toBeVisible();
       await participante.reload();
       await expect(linkCertificado).toHaveCount(1);
       await expect(linkCertificado).toHaveText(tituloEvento + ' — Ver certificado');

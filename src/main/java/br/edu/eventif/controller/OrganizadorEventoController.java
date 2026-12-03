@@ -5,6 +5,7 @@ import java.security.Principal;
 import br.edu.eventif.dto.EventoForm;
 import br.edu.eventif.enums.AcaoEvento;
 import br.edu.eventif.exception.EventoNaoEncontradoException;
+import br.edu.eventif.exception.AcessoNegadoEventoException;
 import br.edu.eventif.exception.RegraEventoException;
 import br.edu.eventif.service.EventoOrganizadorService;
 import jakarta.validation.Valid;
@@ -65,6 +66,8 @@ public class OrganizadorEventoController {
     public String editar(@PathVariable Long eventoId, Principal principal, Model model) {
         try {
             prepararFormulario(model, eventos.buscarEventoParaEdicao(eventoId, principal.getName()), eventoId);
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException exception) {
             throw naoEncontrado(exception);
         }
@@ -81,6 +84,8 @@ public class OrganizadorEventoController {
         }
         try {
             eventos.atualizarEvento(eventoId, principal.getName(), formulario);
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException exception) {
             throw naoEncontrado(exception);
         } catch (RegraEventoException exception) {
@@ -96,6 +101,8 @@ public class OrganizadorEventoController {
     public String excluir(@PathVariable Long eventoId, Principal principal, RedirectAttributes redirect) {
         try {
             eventos.excluirEvento(eventoId, principal.getName());
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException exception) {
             throw naoEncontrado(exception);
         }
@@ -108,6 +115,8 @@ public class OrganizadorEventoController {
             Principal principal, RedirectAttributes redirect) {
         try {
             eventos.executarAcao(eventoId, principal.getName(), acao);
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException exception) {
             throw naoEncontrado(exception);
         } catch (RegraEventoException exception) {
@@ -135,7 +144,6 @@ public class OrganizadorEventoController {
     private String mensagemAcao(AcaoEvento acao) {
         return switch (acao) {
             case PUBLICAR -> "Evento publicado com sucesso.";
-            case INICIAR -> "Evento iniciado com sucesso.";
             case ENCERRAR -> "Evento encerrado com sucesso.";
             case DESPUBLICAR -> "Evento movido para rascunho com sucesso.";
             case REABRIR -> "Evento reaberto e publicado com sucesso.";

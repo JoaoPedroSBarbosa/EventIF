@@ -81,7 +81,7 @@ class InscricaoServiceIntegrationTest {
                 AGORA.minusHours(2), AGORA.plusHours(3), null, organizador);
         evento.setStatus(StatusEvento.PUBLICADO);
         evento = eventos.save(evento);
-        atividade = new Atividade("Atividade de inscrição", "Oficina", null,
+        atividade = new Atividade("Atividade de inscrição", br.edu.eventif.enums.TipoAtividade.OFICINA, null,
                 AGORA.plusMinutes(30), AGORA.plusHours(1), new BigDecimal("1.00"), 2,
                 AGORA, AGORA, evento);
         atividade = atividades.save(atividade);
@@ -194,13 +194,13 @@ class InscricaoServiceIntegrationTest {
     }
 
     @Test
-    void naoPermiteCancelarDepoisDoEncerramentoDoEvento() {
+    void naoPermiteCancelarDepoisDoInicioDaAtividade() {
         inscricaoService.inscrever(evento.getId(), atividade.getId(), participante.getEmail());
-        evento.setStatus(StatusEvento.EVENTO_ENCERRADO);
+        atividade.setInicio(AGORA);
 
         assertThatThrownBy(() -> inscricaoService.cancelar(atividade.getId(), participante.getEmail()))
                 .isInstanceOf(RegraEventoException.class)
-                .hasMessageContaining("após o encerramento");
+                .hasMessageContaining("após o início da atividade");
         assertThat(inscricoes.findByUsuarioIdAndAtividadeId(participante.getId(), atividade.getId()))
                 .get().extracting(Inscricao::getStatus).isEqualTo(StatusInscricao.ATIVA);
     }

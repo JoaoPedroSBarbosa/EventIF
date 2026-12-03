@@ -17,7 +17,7 @@
 ### Pessoa B — presença, consulta do participante e vagas
 
 - Consultas/DTOs e tela “Minhas inscrições” (RF13), sem permitir consultar outra conta.
-- Lista de presença de atividades (RF08), checkboxes de marcar/corrigir e validação da janela de estado `EVENTO_INICIADO`.
+- Lista de presença de atividades (RF08), checkboxes de marcar/corrigir e validação da janela de estado `PUBLICADO`.
 - Consulta de inscrições ativas e cálculo de vagas restantes no serviço público de evento (RF10), sem expor entidades JPA às views.
 - Templates Thymeleaf, feedback visual, testes MVC/segurança e E2E de RF08/RF13/RF10.
 - Manter a propriedade de `EventoPublicoService`, DTOs públicos e templates públicos da Fase 2; alterações no serviço de inscrição de A são solicitadas pelo contrato, não feitas em paralelo.
@@ -44,7 +44,7 @@
 - A expõe operações de serviço que não recebem identidade do participante por parâmetro manipulável: a camada web fornece o principal autenticado; regras e vínculos são conferidos no serviço.
 - B consome consultas/read models de inscrições ativas, inscrições do participante e vagas restantes definidos em F3-0; B não cria queries ad hoc nos controllers nem expõe `Inscricao` diretamente aos templates.
 - A define o modelo persistido e as operações de escrita. B não altera `Inscricao`, seus repositórios ou o serviço de escrita para viabilizar telas.
-- As operações de presença recebem apenas os IDs necessários e o valor booleano, conferindo no serviço que a atividade pertence ao organizador autenticado, que a inscrição está ativa e que o evento está iniciado.
+- As operações de presença recebem apenas os IDs necessários e o valor booleano, conferindo no serviço que a atividade pertence ao organizador autenticado, que a inscrição está ativa e sem regra temporal por estado do evento.
 - Cada entrega informa RF/CA cobertos, arquivos tocados, testes executados, decisão/documento atualizado e limitações.
 
 ## Coordenação

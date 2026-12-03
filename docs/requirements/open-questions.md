@@ -12,12 +12,12 @@
 ## Categorias e eventos
 5. ✅ Um evento tem uma ou várias categorias? — **Zero ou uma**; pode ser criado sem categoria (RN14, ADR-005).
 6. ✅ Campos obrigatórios de evento — confirmados (ver `domain-model.md`).
-7. ✅ D10 — Ciclo principal de `Evento.status`: `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`, com transições executadas pelo organizador responsável. Despublicar em qualquer estado leva a `RASCUNHO`; reabrir `EVENTO_ENCERRADO` leva a `PUBLICADO` (RN15/RN16, ADR-010).
+7. ✅ D10 — Ciclo principal de `Evento.status`: `RASCUNHO` → `PUBLICADO` → `ENCERRADO`, com transições executadas pelo organizador responsável. Despublicar em qualquer estado leva a `RASCUNHO`; reabrir `ENCERRADO` leva a `PUBLICADO` (RN15/RN16, ADR-010).
 8. ✅ Q8 — É permitido publicar evento sem atividades? — **Sim** (RN13).
 9. ✅ D8 — O que acontece com eventos quando uma categoria é excluída? — **Permanecem sem categoria**; os eventos não são excluídos (RN08).
 - 🔴 RF03 — Quais validações se aplicam ao nome da categoria (obrigatoriedade, espaços, duplicidade e comparação sem diferenciar maiúsculas/minúsculas)?
 33. ✅ Q33 — Um evento novo pode ser criado sem categoria? — **Sim**; um evento pode ter zero ou uma categoria (RN14). D8 também determina que eventos permanecem sem categoria após a exclusão da sua categoria.
-34. ✅ Q34 — Eventos em `EVENTO_INICIADO` ou `EVENTO_ENCERRADO` aparecem na página inicial pública? — **Não**; a página inicial lista somente eventos `PUBLICADO` (RN-L03).
+34. ✅ Q34 — Eventos encerrados aparecem na página inicial pública? — **Não**; a página inicial lista somente eventos `PUBLICADO` (RN-L03).
 - ✅ RF05 — Exclusão de evento — excluir o evento, suas atividades e todas as inscrições associadas (RN18; decisão do responsável em 2026-12-03).
 
 ## Atividades e inscrições
@@ -28,7 +28,7 @@
 14. ✅ Bloquear inscrição sem vagas? — **Sim** (RN05).
 15. ✅ Como evitar condição de corrida na última vaga? — bloquear a linha da atividade, contar inscrições ativas e gravar na mesma transação; manter constraint única por participante/atividade (RN20/ADR-012). Testes com MySQL fazem parte da Fase 3.
 16. ✅ Q16 — Quem define as datas do período de inscrição e quais são os limites? — **O organizador responsável pelo evento, para cada atividade** (RN09). O período é inclusivo: aceita inscrição no instante inicial e no final (`agora >= inicioInscricao` e `agora <= fimInscricao`).
-17. ✅ Cancelamento da inscrição — **Permitido a qualquer momento antes de o evento atingir `EVENTO_ENCERRADO`** (RN06).
+17. ✅ Cancelamento da inscrição — **Permitido somente antes do início da atividade** (RN06).
 18. ✅ Q18 — Inscrição cancelada pode ser refeita? — **Sim, seguindo as mesmas regras e validações da inscrição original** (RN10). Mantém-se uma única linha por participante/atividade; cancelar altera o estado para `CANCELADA`, e reinscrever reativa a linha, atualiza `dataHora` e redefine `presente` como `false`. Ciclos anteriores não são mantidos.
 19. ✅ Q19 — Impedir inscrição com conflito de horário? — **Não**; o sistema permite inscrições conflitantes (RN11).
 - ✅ RF13 — “Minhas inscrições” mostra inscrições ativas e canceladas, com o estado atual identificado; não há histórico de ciclos de reinscrição.
@@ -36,17 +36,17 @@
 - ✅ Redução de vagas — não pode ficar abaixo do número de inscrições ativas (RN19).
 
 ## Presença
-20. ✅ Q20 — Em que momento marcar presença? — **Em qualquer momento enquanto o evento estiver em `EVENTO_INICIADO`** (RN12).
+20. ✅ Q20 — Em que momento marcar presença? — **Sem restrição temporal por estado do evento** (RN12).
 21. ✅ Presença pode ser corrigida — boolean simples.
 22. ✅ Q22 — O que acontece com presença de inscrição cancelada? — Não aparece na lista de presença e qualquer presença anterior deixa de contar para certificado (RN17). Uma reinscrição inicia sem presença.
 23. ✅ Auditoria de quem marcou — **não**.
 
 ## Certificados
-24. ✅ Consolidação do certificado — Uma página por participante e evento elegível, com nome, título do evento e carga horária total conforme RN07 e RN-L06. A composição visual será desenvolvida em F4-2.
+24. ✅ Consolidação do certificado — Uma página por participante e evento elegível, com nome, título do evento e carga horária total conforme RN07 e RN-L06. A implementação visual está em F4-2.
 25. ✅ Carga horária = soma das `cargaHoraria` com presença (RN-L06).
 26. ✅ Sem carga horária mínima.
 27. 🔴 Código único / página pública de validação?
-28. ✅ Reimpressão — Permitida enquanto o evento permanecer em `EVENTO_ENCERRADO` e o participante continuar elegível conforme RN07. Dados gerados sob demanda, sem entidade de certificado, PDFs armazenados ou histórico de emissões. Decisão registrada em F4-0 (ver `business-rules.md` e `../planning/phase-4.md`).
+28. 🟡 Reimpressão — **PENDENTE de confirmação do responsável pelo produto.** O código atual permite novo acesso à página elegível e calcula os dados sob demanda; confirmar se esse comportamento deve ser a regra aprovada. Não há entidade de certificado, PDF armazenado ou histórico de emissões na implementação atual.
 
 ## Produto e operação
 29. 🔴 Perfil/detalhes públicos de organizador?

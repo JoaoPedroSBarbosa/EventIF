@@ -77,7 +77,7 @@ class CertificadoServiceIntegrationTest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = StatusEvento.class, names = "EVENTO_ENCERRADO", mode = EnumSource.Mode.EXCLUDE)
+    @EnumSource(value = StatusEvento.class, names = "ENCERRADO", mode = EnumSource.Mode.EXCLUDE)
     void recusaEventoForaDoEstadoEncerrado(StatusEvento status) {
         evento.setStatus(status);
         inscrever(participante, evento, "1.00").setPresente(true);
@@ -134,12 +134,12 @@ class CertificadoServiceIntegrationTest {
     private Evento criarEvento() {
         Evento novoEvento = new Evento("Evento de teste", "Descrição", "Local",
                 INICIO, INICIO.plusHours(8), null, organizador);
-        novoEvento.setStatus(StatusEvento.EVENTO_ENCERRADO);
+        novoEvento.setStatus(StatusEvento.ENCERRADO);
         return eventos.save(novoEvento);
     }
 
     private Inscricao inscrever(Usuario usuario, Evento eventoAlvo, String cargaHoraria) {
-        Atividade atividade = atividades.save(new Atividade("Oficina", "Oficina", null,
+        Atividade atividade = atividades.save(new Atividade("Oficina", br.edu.eventif.enums.TipoAtividade.OFICINA, null,
                 INICIO, INICIO.plusHours(6), new BigDecimal(cargaHoraria), 10,
                 INICIO.minusDays(1), INICIO, eventoAlvo));
         return inscricoes.save(new Inscricao(usuario, atividade, INICIO));

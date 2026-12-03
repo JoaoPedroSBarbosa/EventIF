@@ -23,7 +23,7 @@
                     <div class="row g-3">
                         <div class="col-12 col-md-6 mb-3">
                             <label for="tipo" class="form-label">Tipo</label>
-                            <input id="tipo" type="text" class="form-control" th:field="*{tipo}" th:errorclass="is-invalid">
+                            <select id="tipo" class="form-select" th:field="*{tipo}" th:errorclass="is-invalid"><option value="">Selecione</option><option th:each="tipoAtividade : ${tiposAtividade}" th:value="${tipoAtividade}" th:text="${tipoAtividade}">Tipo</option></select>
                             <div class="invalid-feedback" th:if="${#fields.hasErrors('tipo')}" th:errors="*{tipo}">Erro</div>
                         </div>
                         <div class="col-12 col-md-6 mb-3">

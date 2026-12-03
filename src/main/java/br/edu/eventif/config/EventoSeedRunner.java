@@ -61,8 +61,8 @@ public class EventoSeedRunner implements ApplicationRunner {
                 "Encontro de demonstração sobre soluções e práticas de tecnologia.",
                 "Auditório Central", 30,
                 new String[][] {
-                        {"Desenvolvimento de aplicações", "Palestra", "Equipe de Tecnologia", "2.00", "60"},
-                        {"Introdução à automação", "Oficina", "Equipe de Tecnologia", "1.50", "35"}
+                        {"Desenvolvimento de aplicações", "PALESTRA", "Equipe de Tecnologia", "2.00", "60"},
+                        {"Introdução à automação", "OFICINA", "Equipe de Tecnologia", "1.50", "35"}
                 });
 
         seedEvento(organizador, educacao,
@@ -70,8 +70,8 @@ public class EventoSeedRunner implements ApplicationRunner {
                 "Encontro de demonstração sobre práticas e ferramentas educacionais.",
                 "Sala Multiuso", 45,
                 new String[][] {
-                        {"Metodologias ativas", "Palestra", "Equipe de Educação", "2.00", "50"},
-                        {"Recursos digitais em sala", "Oficina", "Equipe de Educação", "1.50", "30"}
+                        {"Metodologias ativas", "PALESTRA", "Equipe de Educação", "2.00", "50"},
+                        {"Recursos digitais em sala", "OFICINA", "Equipe de Educação", "1.50", "30"}
                 });
     }
 
@@ -100,7 +100,7 @@ public class EventoSeedRunner implements ApplicationRunner {
             LocalDateTime inicioAtividade = inicio.plusHours(1L + indice * 3L);
             LocalDateTime fimAtividade = inicioAtividade.plusHours(indice == 0 ? 2 : 1);
             Atividade atividade = new Atividade(
-                    dados[0], dados[1], dados[2], inicioAtividade, fimAtividade,
+                    dados[0], br.edu.eventif.enums.TipoAtividade.valueOf(dados[1]), dados[2], inicioAtividade, fimAtividade,
                     new BigDecimal(dados[3]), Integer.valueOf(dados[4]), agora, fimInscricao, evento);
             atividades.save(atividade);
         }

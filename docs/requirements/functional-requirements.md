@@ -89,8 +89,8 @@ O organizador publica e encerra seu evento. Aplicam-se o ciclo e as ações adic
 **Ator:** organizador responsável pelo evento. **Regras:** RN13, RN15, RN16; ADR-010. **Segurança:** RS05.
 
 - **CA06.1** — Um evento pode ser publicado mesmo sem atividades (Q8/RN13).
-- **CA06.2** — O ciclo de estados é `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`, com transições pelo organizador responsável.
-- **CA06.3** — O organizador responsável pode despublicar de qualquer estado para `RASCUNHO`; pode reabrir somente evento `EVENTO_ENCERRADO`, levando-o a `PUBLICADO`.
+- **CA06.2** — O ciclo de estados é `RASCUNHO` → `PUBLICADO` → `ENCERRADO`, com transições pelo organizador responsável.
+- **CA06.3** — O organizador responsável pode despublicar de qualquer estado para `RASCUNHO`; pode reabrir somente evento `ENCERRADO`, levando-o a `PUBLICADO`.
 - **CA06.4** — Organizador não gerencia evento de outro usuário (RS05).
 
 ### RF07 — CRUD de atividades dentro de um evento
@@ -99,7 +99,7 @@ O organizador pode criar, consultar, atualizar e excluir atividades dentro de se
 **Ator:** organizador. **Regras:** RN02, RN09; A1–A3 no modelo de domínio. **Segurança:** RS05.
 
 - **CA07.1** — A atividade pertence a exatamente um evento; o organizador só gerencia atividades dos próprios eventos.
-- **CA07.2** — São aplicadas as restrições confirmadas de datas, vagas positivas, carga horária positiva e tipo como texto livre (RN02 e `domain-model.md`).
+- **CA07.2** — São aplicadas as restrições confirmadas de datas, vagas positivas, carga horária positiva e tipo restrito a `PALESTRA`, `MINICURSO` ou `OFICINA` (RN02 e `domain-model.md`).
 - **CA07.3** — Cada atividade tem período próprio de inscrição definido pelo organizador; os instantes inicial e final são inclusivos (RN09). A inscrição em atividade é RF11.
 - **CA07.4** — O organizador não pode reduzir as vagas abaixo do número de inscrições ativas da atividade (RN19).
 - **CA07.5** — Ao excluir uma atividade, suas inscrições ativas e canceladas também são excluídas (RN18).
@@ -110,7 +110,7 @@ O organizador lista as pessoas inscritas em uma atividade e marca a presença po
 **Ator:** organizador responsável pela atividade. **Regras:** RN12, RN17. **Segurança:** RS05.
 
 - **CA08.1** — A lista de presença contém inscrições ativas da atividade; inscrições canceladas não aparecem (RN17).
-- **CA08.2** — Organizador pode marcar e corrigir a presença enquanto o evento estiver em `EVENTO_INICIADO` (RN12).
+- **CA08.2** — Organizador pode marcar e corrigir a presença sem restrição temporal por estado do evento (RN12).
 - **CA08.3** — A presença é apresentada e editada como checkbox booleano.
 
 ## 3. Inscrições — Participante
@@ -141,11 +141,11 @@ O participante pode inscrever-se em uma atividade conforme as regras de disponib
 - **CA11.4** — O participante é identificado pela sessão; não é possível inscrever outra pessoa via dados do formulário (RS06).
 
 ### RF12 — Cancelar a própria inscrição
-O participante pode cancelar a própria inscrição até antes de o evento atingir `EVENTO_ENCERRADO` (RN06). A reinscrição segue RN10.
+O participante pode cancelar a própria inscrição somente antes do início da atividade (RN06). A reinscrição segue RN10.
 
 **Ator:** participante. **Regras:** RN06, RN10, RN17. **Segurança:** RS06.
 
-- **CA12.1** — Só é possível cancelar a própria inscrição e somente antes de o evento atingir `EVENTO_ENCERRADO`.
+- **CA12.1** — Só é possível cancelar a própria inscrição e somente antes do início da atividade.
 - **CA12.2** — A inscrição cancelada deixa de aparecer na lista de presença e presença anterior deixa de contar para certificado.
 
 ### RF13 — Página “Minhas inscrições”
@@ -160,9 +160,9 @@ O participante pode consultar suas inscrições e a presença registrada em cada
 ## 4. Certificados
 
 ### RF14 — Certificado
-Para evento `EVENTO_ENCERRADO`, o participante elegível tem uma página de certificado imprimível com seu nome, o evento e a carga horária das atividades em que teve presença (RN07, RN-L05 e RN-L06).
+Para evento `ENCERRADO`, o participante elegível tem uma página de certificado imprimível com seu nome, o evento e a carga horária das atividades em que teve presença (RN07, RN-L05 e RN-L06).
 
-- **CA14.1** — O certificado só é disponibilizado para evento `EVENTO_ENCERRADO` e participante com presença em pelo menos uma atividade com inscrição ativa (RN07).
+- **CA14.1** — O certificado só é disponibilizado para evento `ENCERRADO` e participante com presença em pelo menos uma atividade com inscrição ativa (RN07).
 - **CA14.2** — O certificado apresenta nome do participante, identificação do evento e soma da carga horária das atividades com presença válida.
 - **CA14.3** — A página oferece uma apresentação adequada para impressão.
 
@@ -171,16 +171,16 @@ Para evento `EVENTO_ENCERRADO`, o participante elegível tem uma página de cert
 | Questão | Decisão | Requisito relacionado | Detalhes ainda pendentes |
 |---|---|---|---|
 | D8 | Excluir categoria deixa os eventos associados sem categoria; os eventos permanecem. | RF03 | — |
-| D10 | Ciclo principal: `RASCUNHO` → `PUBLICADO` → `EVENTO_INICIADO` → `EVENTO_ENCERRADO`, com transições feitas pelo organizador responsável. Despublicar em qualquer estado leva a `RASCUNHO`; reabrir `EVENTO_ENCERRADO` leva a `PUBLICADO`. Estados de inscrição são separados do estado do evento. | RF06 | — |
+| D10 | Ciclo principal: `RASCUNHO` → `PUBLICADO` → `ENCERRADO`, com transições feitas pelo organizador responsável. Despublicar em qualquer estado leva a `RASCUNHO`; reabrir `ENCERRADO` leva a `PUBLICADO`. Estados de inscrição são separados do estado do evento. | RF06 | — |
 | Q8 | É permitido publicar evento sem atividades. | RF06, RF09 | — |
 | Q16 | O organizador responsável pelo evento define as datas do período de inscrição de cada atividade; os limites inicial e final são inclusivos. | RF11 | — |
-| Q17 | O participante pode cancelar a inscrição até antes de o evento atingir `EVENTO_ENCERRADO`. | RF12 | — |
+| Q17 | O participante pode cancelar a inscrição somente antes do início da atividade. | RF12 | — |
 | Q18 | É permitido inscrever-se novamente após cancelar, seguindo as regras da inscrição original; a mesma linha é reativada e não há histórico de ciclos anteriores. | RF12 | — |
 | Q19 | Não bloquear inscrição por conflito de horário. | RF11 | — |
-| Q20 | Presença pode ser marcada em qualquer momento enquanto o evento estiver em `EVENTO_INICIADO`. | RF08 | — |
+| Q20 | O organizador pode marcar presença sem restrição temporal por estado do evento. | RF08 | — |
 | Q22 | Inscrição cancelada não aparece na lista de presença e presença anterior não conta para certificado; reinscrição começa sem presença. | RF08 | — |
 | Q33 | Evento pode ser criado sem categoria; associação de zero ou uma categoria. | RF05 | — |
-| Q34 | Eventos em andamento ou encerrados não aparecem na página inicial; ela lista somente eventos `PUBLICADO`. | RF09 | — |
+| Q34 | A página inicial lista somente eventos `PUBLICADO`. | RF09 | — |
 | Q15 | A inscrição/reinscrição bloqueia a linha da atividade, conta inscrições ativas e grava dentro da mesma transação; mantém-se a restrição única por participante/atividade. | RF11, RN05 | Testes de concorrência com MySQL na Fase 3 |
 | F3 — exclusão com inscrições | Excluir atividade apaga suas inscrições; excluir evento apaga atividades e todas as inscrições associadas, ativas ou canceladas. | RF05, RF07, RN18 | — |
 | F3 — vagas | Não permitir reduzir a capacidade abaixo do total de inscrições ativas. | RF07, RN19 | — |

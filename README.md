@@ -37,7 +37,7 @@ Sistema web para divulgação e gerenciamento de eventos acadêmicos — semanas
 
 ## Estado atual
 
-**Fase 3 implementada e validada localmente:** `mvn -B verify` aprovou 106 testes e os cinco cenários Playwright passaram no Docker, incluindo concorrência pela última vaga no MySQL. A execução do CI permanece a cargo do fluxo de PR. O PR9 final ainda não está completo: os dados dos integrantes e o link do vídeo dependem do grupo e serão preenchidos na revisão final.
+**Fases 1–3 implementadas e validadas localmente.** Na Fase 3, `mvn -B verify` aprovou 106 testes e os cinco cenários Playwright passaram no Docker, incluindo concorrência pela última vaga no MySQL. A implementação do RF14 e os testes da Fase 4 já estão no `main`; sua validação final e o CI ainda precisam ser confirmados. O PR9 final continua pendente: faltam os dados dos integrantes, o link do vídeo e a revisão final.
 
 Requisitos funcionais:
 
@@ -48,11 +48,23 @@ Requisitos funcionais:
 - **RF05–RF07** — CRUD de eventos próprios e atividades, com ciclo de estados, implementado na Fase 2.
 - **RF09–RF10** — página pública paginada/filtrada e detalhes implementados; vagas restantes agora consideram inscrições ativas.
 - **RF08 e RF11–RF13** — implementados na Fase 3 e cobertos por testes Maven e Playwright.
-- **RF14** — planejado para a Fase 4.
+- **RF14** — certificado imprimível implementado; validação final Maven/E2E/CI pendente.
 
-Os planos e divisões das Fases 3 e 4 estão em [`docs/planning/`](docs/planning/). A Fase 3 foi validada. O contrato F4-0 do RF14 registra a política de reimpressão sob demanda e aguarda revisão antes de F4-1.
+Os planos e divisões das Fases 3 e 4 estão em [`docs/planning/`](docs/planning/). A implementação F4-1/F4-2 está no `main`; F4-3 (regressão, revisão e CI) continua pendente. A política de reimpressão está **PENDENTE** para confirmação do responsável pelo produto.
 
 Os requisitos técnicos RT01–RT05 têm cobertura parcial ou faseada; consulte [`docs/requirements/technical-requirements.md`](docs/requirements/technical-requirements.md). RT02 está integrado às consultas da home e RT04 foi confirmado no MySQL do Docker.
+
+## Contas de demonstração
+
+No perfil `dev`, as contas abaixo são criadas quando ausentes. As senhas vêm das variáveis `ADMIN_PASSWORD` e `DEMO_USERS_PASSWORD` configuradas no `.env`; use somente valores locais de desenvolvimento.
+
+| Perfil | E-mail padrão | Variável de senha |
+|---|---|---|
+| Administrador | `admin@eventif.local` | `ADMIN_PASSWORD` |
+| Organizador | `organizador@eventif.local` | `DEMO_USERS_PASSWORD` |
+| Participante | `participante@eventif.local` | `DEMO_USERS_PASSWORD` |
+
+A aplicação também converte automaticamente os status e tipos de atividade persistidos por versões anteriores para os enums exigidos, preservando os registros.
 
 ## Pré-requisitos
 
@@ -182,4 +194,4 @@ Os E2E são executados separadamente conforme a seção anterior. O workflow do 
 
 Já existem autenticação e autorização por perfil, cadastro público, administração de usuários e categorias, gerenciamento de eventos/atividades, home e detalhes públicos, seed idempotente, Docker Compose, CI e cobertura E2E dos fluxos de cadastro e login.
 
-Inscrições e controle de presença estão implementados na Fase 3. A emissão de certificados (RF14) continua planejada para a Fase 4. Regras de domínio ainda pendentes estão identificadas em [`docs/requirements/open-questions.md`](docs/requirements/open-questions.md).
+Inscrições e controle de presença estão implementados na Fase 3. A implementação do certificado (RF14) está disponível na Fase 4, com validação final pendente. Regras de domínio ainda pendentes estão identificadas em [`docs/requirements/open-questions.md`](docs/requirements/open-questions.md).

@@ -118,21 +118,18 @@ class OrganizadorEventoMvcTest {
 
         acao(id, "PUBLICAR").andExpect(status().is3xxRedirection());
         assertThat(eventos.findById(id).orElseThrow().getStatus()).isEqualTo(StatusEvento.PUBLICADO);
-        acao(id, "INICIAR");
-        assertThat(eventos.findById(id).orElseThrow().getStatus()).isEqualTo(StatusEvento.EVENTO_INICIADO);
         acao(id, "DESPUBLICAR");
         assertThat(eventos.findById(id).orElseThrow().getStatus()).isEqualTo(StatusEvento.RASCUNHO);
         acao(id, "PUBLICAR");
-        acao(id, "INICIAR");
         acao(id, "ENCERRAR");
-        assertThat(eventos.findById(id).orElseThrow().getStatus()).isEqualTo(StatusEvento.EVENTO_ENCERRADO);
+        assertThat(eventos.findById(id).orElseThrow().getStatus()).isEqualTo(StatusEvento.ENCERRADO);
         acao(id, "REABRIR");
         assertThat(eventos.findById(id).orElseThrow().getStatus()).isEqualTo(StatusEvento.PUBLICADO);
         acao(id, "DESPUBLICAR");
         assertThat(eventos.findById(id).orElseThrow().getStatus()).isEqualTo(StatusEvento.RASCUNHO);
 
         acao(id, "ENCERRAR")
-                .andExpect(flash().attribute("mensagemErro", "Somente eventos iniciados podem ser encerrados."));
+                .andExpect(flash().attribute("mensagemErro", "Somente eventos publicados podem ser encerrados."));
         assertThat(eventos.findById(id).orElseThrow().getStatus()).isEqualTo(StatusEvento.RASCUNHO);
     }
 
@@ -155,7 +152,7 @@ class OrganizadorEventoMvcTest {
         Long eventoId = criarEvento();
         var eventoAntes = eventos.findById(eventoId).orElseThrow();
         LocalDateTime inicioAtividade = eventoAntes.getDataInicio().plusHours(2);
-        atividades.save(new Atividade("Atividade existente", "Oficina", null, inicioAtividade,
+        atividades.save(new Atividade("Atividade existente", br.edu.eventif.enums.TipoAtividade.OFICINA, null, inicioAtividade,
                 inicioAtividade.plusHours(1), new BigDecimal("1.00"), 10,
                 inicioAtividade.minusDays(2), inicioAtividade.minusDays(1), eventoAntes));
 
@@ -195,7 +192,7 @@ class OrganizadorEventoMvcTest {
 
         mvc.perform(post("/organizador/eventos/{id}/atividades", eventoId).with(autenticado()).with(csrf())
                         .param("titulo", "Oficina de teste")
-                        .param("tipo", "Oficina livre")
+                        .param("tipo", "OFICINA")
                         .param("inicio", "2027-01-10T10:00")
                         .param("fim", "2027-01-10T11:00")
                         .param("inicioInscricao", "2027-01-05T08:00")
@@ -217,7 +214,7 @@ class OrganizadorEventoMvcTest {
         mvc.perform(post("/organizador/eventos/{eventoId}/atividades/{atividadeId}", eventoId, atividade.getId())
                         .with(autenticado()).with(csrf())
                         .param("titulo", "Oficina atualizada")
-                        .param("tipo", "Oficina livre")
+                        .param("tipo", "OFICINA")
                         .param("inicio", "2027-01-10T10:00")
                         .param("fim", "2027-01-10T11:00")
                         .param("inicioInscricao", "2027-01-05T08:00")
@@ -242,7 +239,7 @@ class OrganizadorEventoMvcTest {
         Long eventoId = criarEvento();
         var evento = eventos.findById(eventoId).orElseThrow();
         LocalDateTime inicio = evento.getDataInicio().plusHours(1);
-        Atividade atividade = atividades.save(new Atividade("Atividade", "Oficina", null,
+        Atividade atividade = atividades.save(new Atividade("Atividade", br.edu.eventif.enums.TipoAtividade.OFICINA, null,
                 inicio, inicio.plusHours(1), new BigDecimal("1.00"), 10,
                 inicio.minusDays(2), inicio.minusDays(1), evento));
         for (int i = 1; i <= 2; i++) {
@@ -256,7 +253,7 @@ class OrganizadorEventoMvcTest {
         mvc.perform(post("/organizador/eventos/{eventoId}/atividades/{atividadeId}", eventoId, atividade.getId())
                         .with(autenticado()).with(csrf())
                         .param("titulo", "Atividade")
-                        .param("tipo", "Oficina")
+                        .param("tipo", "OFICINA")
                         .param("inicio", "2027-01-10T09:00")
                         .param("fim", "2027-01-10T10:00")
                         .param("inicioInscricao", "2027-01-08T08:00")
@@ -279,7 +276,7 @@ class OrganizadorEventoMvcTest {
 
         mvc.perform(get("/organizador/eventos/{id}/editar", eventoId)
                         .with(user("outro-organizador@eventif.test").roles("ORGANIZADOR")))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isForbidden());
     }
 
     @Test
@@ -287,7 +284,7 @@ class OrganizadorEventoMvcTest {
         Long eventoId = criarEvento();
         var evento = eventos.findById(eventoId).orElseThrow();
         LocalDateTime inicio = evento.getDataInicio().plusHours(1);
-        atividades.save(new Atividade("Atividade", "Oficina", null, inicio, inicio.plusHours(1),
+        atividades.save(new Atividade("Atividade", br.edu.eventif.enums.TipoAtividade.OFICINA, null, inicio, inicio.plusHours(1),
                 new BigDecimal("1.00"), 10, inicio.minusDays(2), inicio.minusDays(1), evento));
         Atividade atividade = atividades.findByEventoId(eventoId).get(0);
         Usuario participante = new Usuario("Participante", "participante-exclusao@eventif.test", "hash", true);

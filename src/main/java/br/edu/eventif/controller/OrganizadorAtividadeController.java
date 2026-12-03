@@ -4,7 +4,9 @@ import java.security.Principal;
 
 import br.edu.eventif.dto.AtividadeForm;
 import br.edu.eventif.exception.AtividadeNaoEncontradaException;
+import br.edu.eventif.enums.TipoAtividade;
 import br.edu.eventif.exception.EventoNaoEncontradoException;
+import br.edu.eventif.exception.AcessoNegadoEventoException;
 import br.edu.eventif.exception.RegraEventoException;
 import br.edu.eventif.service.EventoOrganizadorService;
 import jakarta.validation.Valid;
@@ -34,6 +36,8 @@ public class OrganizadorAtividadeController {
     public String listar(@PathVariable Long eventoId, Principal principal, Model model) {
         try {
             model.addAttribute("atividades", eventos.listarAtividades(eventoId, principal.getName()));
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException exception) {
             throw eventoNaoEncontrado(exception);
         }
@@ -56,6 +60,8 @@ public class OrganizadorAtividadeController {
         }
         try {
             eventos.criarAtividade(eventoId, principal.getName(), formulario);
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException exception) {
             throw eventoNaoEncontrado(exception);
         } catch (RegraEventoException exception) {
@@ -74,6 +80,8 @@ public class OrganizadorAtividadeController {
             prepararFormulario(model, eventoId,
                     eventos.buscarAtividadeParaEdicao(eventoId, atividadeId, principal.getName()),
                     atividadeId, principal);
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException exception) {
             throw eventoNaoEncontrado(exception);
         } catch (AtividadeNaoEncontradaException exception) {
@@ -92,6 +100,8 @@ public class OrganizadorAtividadeController {
         }
         try {
             eventos.atualizarAtividade(eventoId, atividadeId, principal.getName(), formulario);
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException exception) {
             throw eventoNaoEncontrado(exception);
         } catch (AtividadeNaoEncontradaException exception) {
@@ -110,6 +120,8 @@ public class OrganizadorAtividadeController {
             Principal principal, RedirectAttributes redirect) {
         try {
             eventos.excluirAtividade(eventoId, atividadeId, principal.getName());
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException exception) {
             throw eventoNaoEncontrado(exception);
         } catch (AtividadeNaoEncontradaException exception) {
@@ -122,10 +134,13 @@ public class OrganizadorAtividadeController {
     private void prepararFormulario(Model model, Long eventoId, AtividadeForm formulario,
             Long atividadeId, Principal principal) {
         model.addAttribute("atividadeForm", formulario);
+        model.addAttribute("tiposAtividade", TipoAtividade.values());
         model.addAttribute("eventoId", eventoId);
         model.addAttribute("atividadeId", atividadeId);
         try {
             model.addAttribute("atividades", eventos.listarAtividades(eventoId, principal.getName()));
+        } catch (AcessoNegadoEventoException exception) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, exception.getMessage(), exception);
         } catch (EventoNaoEncontradoException exception) {
             throw eventoNaoEncontrado(exception);
         }

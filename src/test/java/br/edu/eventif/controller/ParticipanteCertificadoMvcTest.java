@@ -272,12 +272,12 @@ class ParticipanteCertificadoMvcTest {
 
     private Evento criarEvento(String titulo) {
         Evento novoEvento = new Evento(titulo, "Descrição", "Local", INICIO, INICIO.plusHours(8), null, organizador);
-        novoEvento.setStatus(StatusEvento.EVENTO_ENCERRADO);
+        novoEvento.setStatus(StatusEvento.ENCERRADO);
         return eventos.save(novoEvento);
     }
 
     private Atividade criarAtividade(Evento evento, String cargaHoraria) {
-        return atividades.save(new Atividade("Oficina", "Oficina", null, INICIO, INICIO.plusHours(2),
+        return atividades.save(new Atividade("Oficina", br.edu.eventif.enums.TipoAtividade.OFICINA, null, INICIO, INICIO.plusHours(2),
                 new BigDecimal(cargaHoraria), 10, INICIO.minusDays(1), INICIO, evento));
     }
 

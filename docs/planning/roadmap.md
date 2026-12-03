@@ -1,6 +1,6 @@
 # Roadmap — eventIF
 
-**Status:** atualizado em 2026-12-03; Fases 2 e 3 concluídas, Fase 4 planejada para o RF14 e fechamento do projeto.
+**Status:** atualizado em 2026-12-03; Fases 2 e 3 concluídas, implementação de RF14 integrada e validação final da Fase 4 pendente.
 
 ## Fases
 
@@ -10,9 +10,9 @@
 | **1** | Autenticação e base de segurança: RF01, RF02, RF04, RS01–RS07, Docker, CI, teste mínimo, README (estrutura). **RT parcial:** RT01, RT03, RT05. | Fase 0 parcialmente concluída | A: backend/auth · B: infra/Docker/testes/front |
 | **2** | Categorias e eventos: RF03, RF05, RF06, RF07, RF09, RF10. **RT completo:** RT02, RT04. | Fase 1 | A: backend de Evento/Atividade · B: backend de Categoria + Home/Detalhes |
 | **3** | Inscrições e presença: RF08, RF11, RF12, RF13; vagas restantes reais em RF10 | Fase 2 | A: modelo e ciclo de inscrição · B: presença, Minhas inscrições e consulta de vagas |
-| **4** | Certificados e fechamento: RF14, E2E completo, regressão, README final | Fase 3 | Responsável pela Fase 4 |
+| **4** | Certificados e fechamento: RF14, E2E completo, regressão, README final | Fase 3 | A: regra/endpoint · B: interface/impressão/E2E |
 
-Os detalhamentos e divisões estão em `phase-2.md`, `phase-2-division.md`, `phase-3.md`, `phase-3-division.md`, `phase-4.md` e `phase-4-division.md`. Fases 2 e 3 estão integradas. O contrato F4-0 e a política de reimpressão estão registrados em `phase-4.md` e aguardam revisão antes da implementação do RF14. PR9 permanece reservado ao fechamento final, com dados dos integrantes e vídeo.
+Os detalhamentos e divisões estão em `phase-2.md`, `phase-2-division.md`, `phase-3.md`, `phase-3-division.md`, `phase-4.md` e `phase-4-division.md`. Fases 2 e 3 estão integradas; F4-1 e F4-2 também estão no `main`. A validação final e a decisão pendente Q28 sobre reimpressão precisam ser concluídas antes de encerrar a Fase 4. PR9 permanece reservado ao fechamento final, com dados dos integrantes e vídeo.
 
 ## Cobertura dos requisitos técnicos (RT01–RT05)
 

@@ -1,6 +1,8 @@
 package br.edu.eventif.service;
 
 import java.time.format.DateTimeFormatter;
+import java.time.Clock;
+import java.time.LocalDateTime;
 import java.util.List;
 
 import br.edu.eventif.dto.EventoComCertificadoView;
@@ -19,17 +21,19 @@ public class ParticipanteInscricaoService {
 
     private static final DateTimeFormatter DATA_FORMATADA = DateTimeFormatter.ofPattern("dd/MM/yyyy 'às' HH:mm");
 
+    private final Clock clock;
     private final UsuarioRepository usuarios;
     private final InscricaoRepository inscricoes;
 
-    public ParticipanteInscricaoService(UsuarioRepository usuarios, InscricaoRepository inscricoes) {
+    public ParticipanteInscricaoService(UsuarioRepository usuarios, InscricaoRepository inscricoes, Clock clock) {
+        this.clock = clock;
         this.usuarios = usuarios;
         this.inscricoes = inscricoes;
     }
 
     public List<EventoComCertificadoView> listarEventosComCertificado(String emailParticipante) {
         return inscricoes.listarEventosComCertificado(EmailNormalizer.normalize(emailParticipante),
-                StatusEvento.EVENTO_ENCERRADO, StatusInscricao.ATIVA);
+                StatusEvento.ENCERRADO, StatusInscricao.ATIVA);
     }
 
     public List<MinhaInscricaoView> listarInscricoes(String emailParticipante) {
@@ -42,7 +46,8 @@ public class ParticipanteInscricaoService {
                         DATA_FORMATADA.format(inscricao.getAtividade().getInicio()),
                         DATA_FORMATADA.format(inscricao.getAtividade().getFim()),
                         inscricao.getStatus(),
-                        inscricao.getAtividade().getEvento().getStatus() != StatusEvento.EVENTO_ENCERRADO,
+                        inscricao.getStatus() == StatusInscricao.ATIVA
+                                && LocalDateTime.now(clock).isBefore(inscricao.getAtividade().getInicio()),
                         inscricao.isPresente()))
                 .toList();
     }

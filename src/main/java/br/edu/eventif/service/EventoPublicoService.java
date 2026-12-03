@@ -87,7 +87,7 @@ public class EventoPublicoService {
     }
 
     private AtividadePublica mapearAtividade(Atividade atividade, long inscricoesAtivas) {
-        return new AtividadePublica(atividade.getId(), atividade.getTitulo(), atividade.getTipo(), atividade.getMinistrante(),
+        return new AtividadePublica(atividade.getId(), atividade.getTitulo(), atividade.getTipo().name(), atividade.getMinistrante(),
                 atividade.getInicio().toString(), DATA_FORMATADA.format(atividade.getInicio()),
                 atividade.getFim().toString(), DATA_FORMATADA.format(atividade.getFim()),
                 atividade.getCargaHoraria(), atividade.getVagas(),

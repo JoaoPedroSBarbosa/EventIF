@@ -15,6 +15,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.EnumType;
+import br.edu.eventif.enums.TipoAtividade;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -28,7 +31,9 @@ public class Atividade {
     private Long id;
 
     private String titulo;
-    private String tipo;
+    @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "varchar(32)")
+    private TipoAtividade tipo;
     private String ministrante;
     @NotNull
     @Column(nullable = false)
@@ -66,7 +71,7 @@ public class Atividade {
     protected Atividade() {
     }
 
-    public Atividade(String titulo, String tipo, String ministrante, LocalDateTime inicio,
+    public Atividade(String titulo, TipoAtividade tipo, String ministrante, LocalDateTime inicio,
             LocalDateTime fim, BigDecimal cargaHoraria, Integer vagas,
             LocalDateTime inicioInscricao, LocalDateTime fimInscricao, Evento evento) {
         this.titulo = titulo;
@@ -93,11 +98,11 @@ public class Atividade {
         this.titulo = titulo;
     }
 
-    public String getTipo() {
+    public TipoAtividade getTipo() {
         return tipo;
     }
 
-    public void setTipo(String tipo) {
+    public void setTipo(TipoAtividade tipo) {
         this.tipo = tipo;
     }
 
