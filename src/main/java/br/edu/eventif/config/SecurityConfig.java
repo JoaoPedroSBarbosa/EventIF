@@ -27,6 +27,7 @@ public class SecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/admin/**").hasAuthority(Perfil.ADMIN)
                         .requestMatchers("/organizador/**").hasAuthority(Perfil.ORGANIZADOR)
+                        .requestMatchers("/participante/**").hasAuthority(Perfil.PARTICIPANTE)
                         .requestMatchers("/", "/eventos/**", "/cadastro", "/login").permitAll()
                         .anyRequest().authenticated())
                 .formLogin(login -> login

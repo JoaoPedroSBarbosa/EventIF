@@ -30,6 +30,8 @@
                         <td th:text="${atividade.vagas}">0</td>
                         <td>
                             <div class="d-flex gap-2">
+                                <a class="btn btn-sm btn-outline-primary"
+                                   th:href="@{/organizador/eventos/{eventoId}/atividades/{atividadeId}/inscritos(eventoId=${eventoId},atividadeId=${atividade.id})}">Presença</a>
                                 <a class="btn btn-sm btn-outline-success"
                                    th:href="@{/organizador/eventos/{eventoId}/atividades/{atividadeId}/editar(eventoId=${eventoId},atividadeId=${atividade.id})}">Editar</a>
                                 <form method="post" th:action="@{/organizador/eventos/{eventoId}/atividades/{atividadeId}/excluir(eventoId=${eventoId},atividadeId=${atividade.id})}">

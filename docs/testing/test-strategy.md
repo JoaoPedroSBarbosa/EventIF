@@ -1,6 +1,6 @@
 # Estratégia de testes — eventIF
 
-**Status:** estratégia implementada e atualizada em 2026-12-03. A suíte Maven cobre testes unitários, de integração, MVC e segurança (`mvn -B verify`: 93 aprovados na revisão final da Fase 2); Playwright Test cobre cadastro/autenticação e gerenciamento básico do organizador, com execução E2E local no Docker confirmada pelo responsável em 2026-12-03.
+**Status:** atualizada em 2026-12-03. A suíte Maven cobre testes unitários, de integração, MVC e segurança (`mvn -B verify`: 106 testes aprovados na validação da Fase 3). Playwright Test cobre cadastro/autenticação, gerenciamento de eventos e atividades, inscrição/cancelamento/reinscrição e presença; os cinco cenários passaram localmente no Docker. A disputa simultânea pela última vaga também passou contra MySQL/InnoDB.
 
 ## Objetivo
 Manter um test harness contínuo para que cada evolução seja validada e não introduza regressões nos fluxos existentes.
@@ -17,7 +17,7 @@ Manter um test harness contínuo para que cada evolução seja validada e não i
 - JUnit 5 e Spring Boot Test.
 - Mockito para isolamento de unidades quando apropriado.
 - H2 exclusivamente para testes rápidos, conforme restrição tecnológica.
-- Playwright Test para E2E, isolado em `tests/e2e/` com Node.js e npm; os cenários exercitam cadastro, login, página inicial, e-mail duplicado e criação/publicação/exclusão de evento com atividade pelo organizador.
+- Playwright Test para E2E, isolado em `tests/e2e/` com Node.js e npm; os cenários também exercitam inscrição, cancelamento, reinscrição, presença e disputa concorrente pela última vaga.
 - Chromium gerenciado pelo Playwright é usado no CI. Localmente, `PLAYWRIGHT_CHANNEL=chrome` ou `PLAYWRIGHT_CHANNEL=msedge` seleciona o navegador instalado.
 - Testcontainers pode ser avaliado futuramente para testes de integração com MySQL real.
 - Maven para build (ADR-001) e GitHub Actions para CI (ADR-007).

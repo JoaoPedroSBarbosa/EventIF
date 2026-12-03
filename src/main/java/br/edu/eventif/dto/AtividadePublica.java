@@ -3,6 +3,7 @@ package br.edu.eventif.dto;
 import java.math.BigDecimal;
 
 public record AtividadePublica(
+        Long id,
         String titulo,
         String tipo,
         String ministrante,
@@ -11,5 +12,6 @@ public record AtividadePublica(
         String fimIso,
         String fimFormatado,
         BigDecimal cargaHoraria,
-        int vagas) {
+        int vagas,
+        long vagasRestantes) {
 }

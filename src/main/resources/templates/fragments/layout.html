@@ -16,6 +16,7 @@
         .navbar-custom { background-color: #004d40; }
         .navbar-custom .navbar-brand, .navbar-custom .nav-link { color: white; }
         .navbar-custom .nav-link:hover { color: #e0e0e0; }
+        .navbar-custom .navbar-toggler-icon { filter: invert(1); }
     </style>
 </head>
 <body>
@@ -33,7 +34,7 @@
                         <li class="nav-item"><a class="nav-link" th:href="@{/}">Início</a></li>
                         
                         <li class="nav-item" sec:authorize="hasRole('PARTICIPANTE')">
-                            <a class="nav-link" th:href="@{/minhas-inscricoes}">Minhas Inscrições</a>
+                            <a class="nav-link" th:href="@{/participante/minhas-inscricoes}">Minhas Inscrições</a>
                         </li>
                         <li class="nav-item" sec:authorize="hasRole('ORGANIZADOR')">
                             <a class="nav-link" th:href="@{/organizador/eventos}">Meus Eventos</a>

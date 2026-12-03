@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head('Detalhes do evento')}"></head>
 <body>
     <header th:replace="~{fragments/layout :: header}"></header>
@@ -63,7 +64,15 @@
                                 <div class="d-flex flex-wrap gap-3 small">
                                     <span><strong>Carga horária:</strong> <span th:text="${atividade.cargaHoraria}">0</span> h</span>
                                     <span><strong>Vagas totais:</strong> <span th:text="${atividade.vagas}">0</span></span>
+                                    <span><strong>Vagas restantes:</strong> <span th:text="${atividade.vagasRestantes}">0</span></span>
                                 </div>
+                                <form sec:authorize="hasAuthority('ROLE_PARTICIPANTE')" method="post"
+                                      th:action="@{/participante/eventos/{eventoId}/atividades/{atividadeId}/inscricao(eventoId=${evento.id},atividadeId=${atividade.id})}"
+                                      class="mt-3">
+                                    <button class="btn btn-success" type="submit">Inscrever-se</button>
+                                </form>
+                                <a sec:authorize="!isAuthenticated()" class="btn btn-outline-success mt-3"
+                                   th:href="@{/login}">Entre para se inscrever</a>
                             </div>
                         </div>
                     </article>

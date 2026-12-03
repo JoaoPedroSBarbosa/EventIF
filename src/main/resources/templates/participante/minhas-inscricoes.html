@@ -17,11 +17,28 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>Semana de Tecnologia</td>
-                    <td>Oficina de Spring Boot</td>
-                    <td><span class="badge bg-success">Presente</span></td>
-                    <td><button class="btn btn-sm btn-outline-danger">Cancelar</button></td>
+                <tr th:if="${#lists.isEmpty(inscricoes)}">
+                    <td colspan="4" class="text-center text-secondary py-4">Você ainda não possui inscrições.</td>
+                </tr>
+                <tr th:each="inscricao : ${inscricoes}">
+                    <td th:text="${inscricao.eventoTitulo}">Evento</td>
+                    <td>
+                        <span th:text="${inscricao.atividadeTitulo}">Atividade</span><br>
+                        <span class="small text-secondary" th:text="|${inscricao.inicioFormatado} — ${inscricao.fimFormatado}|">Período</span>
+                    </td>
+                    <td>
+                        <span th:if="${inscricao.presente}" class="badge bg-success">Presente</span>
+                        <span th:unless="${inscricao.presente}" class="badge bg-secondary">Não registrada</span>
+                    </td>
+                    <td>
+                        <span th:if="${inscricao.status.name() == 'CANCELADA'}" class="badge bg-warning text-dark">Cancelada</span>
+                        <form th:if="${inscricao.status.name() == 'ATIVA' and inscricao.cancelavel}" method="post"
+                              th:action="@{/participante/atividades/{id}/inscricao/cancelar(id=${inscricao.atividadeId})}">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Cancelar inscrição</button>
+                        </form>
+                        <span th:if="${inscricao.status.name() == 'ATIVA' and !inscricao.cancelavel}"
+                              class="text-secondary small">Cancelamento encerrado</span>
+                    </td>
                 </tr>
             </tbody>
         </table>

@@ -128,7 +128,7 @@ A página pública de detalhes apresenta o evento, suas atividades e as vagas re
 - **CA10.2** — Para cada atividade, apresenta a quantidade de vagas restantes.
 - **CA10.3** — A página de detalhes é pública para eventos publicados, conforme matriz de acesso.
 
-O cálculo de vagas restantes considera inscrições ativas. A integração com inscrições reais depende da implementação de RF11 na Fase 3.
+O cálculo de vagas restantes considera inscrições ativas, conforme RF11 e RN05.
 
 ### RF11 — Inscrever-se em uma atividade
 O participante pode inscrever-se em uma atividade conforme as regras de disponibilidade, período e estado do evento (RN03–RN05, RN09–RN11).

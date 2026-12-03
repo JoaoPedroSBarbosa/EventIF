@@ -48,5 +48,7 @@ Os cenários criam e-mails aleatórios para poderem rodar em paralelo e novament
 - Cadastro de participante, login com a conta criada e navegação para a página inicial autenticada.
 - Tentativa de cadastrar novamente o mesmo e-mail e exibição da mensagem de duplicidade.
 - Login como organizador de demonstração, criação/publicação de evento, cadastro de atividade e exclusão do evento.
+- Inscrição, cancelamento e reinscrição em atividade; chamada do organizador e conferência da presença em “Minhas inscrições”.
+- Duas inscrições simultâneas disputando a última vaga, para validar capacidade e lock no MySQL/InnoDB.
 
 Para encerrar o ambiente local, execute `docker compose down` na raiz. Use `docker compose down -v` somente se também quiser apagar o volume local do MySQL.

@@ -115,7 +115,7 @@ public class OrganizadorAtividadeController {
         } catch (AtividadeNaoEncontradaException exception) {
             throw atividadeNaoEncontrada(exception);
         }
-        redirect.addFlashAttribute("mensagemSucesso", "Atividade excluída com sucesso.");
+        redirect.addFlashAttribute("mensagemSucesso", "Atividade e inscrições associadas excluídas com sucesso.");
         return "redirect:/organizador/eventos/" + eventoId + "/atividades";
     }
 

@@ -3,6 +3,8 @@ package br.edu.eventif.entity;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Objects;
+import java.util.ArrayList;
+import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -13,6 +15,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
@@ -56,6 +59,9 @@ public class Atividade {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "evento_id", nullable = false)
     private Evento evento;
+
+    @OneToMany(mappedBy = "atividade")
+    private List<Inscricao> inscricoes = new ArrayList<>();
 
     protected Atividade() {
     }
@@ -153,6 +159,10 @@ public class Atividade {
 
     public Evento getEvento() {
         return evento;
+    }
+
+    public List<Inscricao> getInscricoes() {
+        return List.copyOf(inscricoes);
     }
 
     public void associarEvento(Evento evento) {

@@ -59,7 +59,7 @@ test('organizador cria, publica e exclui evento com atividade', async ({ page })
   await page.getByRole('button', { name: 'Salvar atividade' }).click();
   await expect(page.getByText(tituloAtividade)).toBeVisible();
 
-  await page.getByRole('link', { name: 'Meus eventos' }).click();
+  await page.goto('/organizador/eventos');
   const eventoParaExcluir = page.locator('article').filter({ hasText: tituloEvento });
   page.once('dialog', dialog => dialog.accept());
   await eventoParaExcluir.getByRole('button', { name: 'Excluir' }).click();

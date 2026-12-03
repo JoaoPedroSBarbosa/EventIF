@@ -37,7 +37,7 @@ Sistema web para divulgação e gerenciamento de eventos acadêmicos — semanas
 
 ## Estado atual
 
-**Fase 2 implementada e validada. O PR9 final ainda não está completo:** os dados dos integrantes e o link do vídeo dependem do grupo e serão preenchidos na revisão final.
+**Fase 3 implementada e validada localmente:** `mvn -B verify` aprovou 106 testes e os cinco cenários Playwright passaram no Docker, incluindo concorrência pela última vaga no MySQL. A execução do CI permanece a cargo do fluxo de PR. O PR9 final ainda não está completo: os dados dos integrantes e o link do vídeo dependem do grupo e serão preenchidos na revisão final.
 
 Requisitos funcionais:
 
@@ -46,11 +46,11 @@ Requisitos funcionais:
 - **RF04** — administração do perfil de organizador implementada.
 - **RF03** — CRUD administrativo de categorias implementado na Fase 2.
 - **RF05–RF07** — CRUD de eventos próprios e atividades, com ciclo de estados, implementado na Fase 2.
-- **RF09–RF10** — página pública paginada/filtrada e detalhes dos eventos implementados parcialmente na Fase 2; vagas restantes reais dependem das inscrições da Fase 3.
-- **RF08 e RF11–RF13** — planejados para a Fase 3.
+- **RF09–RF10** — página pública paginada/filtrada e detalhes implementados; vagas restantes agora consideram inscrições ativas.
+- **RF08 e RF11–RF13** — implementados na Fase 3 e cobertos por testes Maven e Playwright.
 - **RF14** — planejado para a Fase 4.
 
-O plano e a divisão da Fase 3 entre duas pessoas estão em [`docs/planning/phase-3.md`](docs/planning/phase-3.md) e [`docs/planning/phase-3-division.md`](docs/planning/phase-3-division.md). Algumas decisões bloqueadoras continuam **PENDENTES**, listadas no plano e em `docs/requirements/open-questions.md`.
+O plano e a divisão da Fase 3 entre duas pessoas estão em [`docs/planning/phase-3.md`](docs/planning/phase-3.md) e [`docs/planning/phase-3-division.md`](docs/planning/phase-3-division.md). As decisões necessárias para esta fase foram aprovadas; questões sem relação com seu escopo permanecem listadas em `docs/requirements/open-questions.md`.
 
 Os requisitos técnicos RT01–RT05 têm cobertura parcial ou faseada; consulte [`docs/requirements/technical-requirements.md`](docs/requirements/technical-requirements.md). RT02 está integrado às consultas da home e RT04 foi confirmado no MySQL do Docker.
 
@@ -182,4 +182,4 @@ Os E2E são executados separadamente conforme a seção anterior. O workflow do 
 
 Já existem autenticação e autorização por perfil, cadastro público, administração de usuários e categorias, gerenciamento de eventos/atividades, home e detalhes públicos, seed idempotente, Docker Compose, CI e cobertura E2E dos fluxos de cadastro e login.
 
-Inscrições, controle de presença e emissão de certificados continuam planejados para as Fases 3–4. Regras de domínio ainda pendentes estão identificadas em [`docs/requirements/open-questions.md`](docs/requirements/open-questions.md).
+Inscrições e controle de presença estão implementados na Fase 3. A emissão de certificados (RF14) continua planejada para a Fase 4. Regras de domínio ainda pendentes estão identificadas em [`docs/requirements/open-questions.md`](docs/requirements/open-questions.md).

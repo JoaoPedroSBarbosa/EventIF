@@ -21,7 +21,9 @@ import br.edu.eventif.exception.RegraEventoException;
 import br.edu.eventif.repository.AtividadeRepository;
 import br.edu.eventif.repository.CategoriaRepository;
 import br.edu.eventif.repository.EventoRepository;
+import br.edu.eventif.repository.InscricaoRepository;
 import br.edu.eventif.repository.UsuarioRepository;
+import br.edu.eventif.enums.StatusInscricao;
 import br.edu.eventif.util.EmailNormalizer;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -38,13 +40,15 @@ public class EventoOrganizadorService {
     private final AtividadeRepository atividades;
     private final CategoriaRepository categorias;
     private final UsuarioRepository usuarios;
+    private final InscricaoRepository inscricoes;
 
     public EventoOrganizadorService(EventoRepository eventos, AtividadeRepository atividades,
-            CategoriaRepository categorias, UsuarioRepository usuarios) {
+            CategoriaRepository categorias, UsuarioRepository usuarios, InscricaoRepository inscricoes) {
         this.eventos = eventos;
         this.atividades = atividades;
         this.categorias = categorias;
         this.usuarios = usuarios;
+        this.inscricoes = inscricoes;
     }
 
     @Transactional(readOnly = true)
@@ -100,8 +104,15 @@ public class EventoOrganizadorService {
     @Transactional
     public void excluirEvento(Long eventoId, String emailOrganizador) {
         Evento evento = buscarEventoDoOrganizador(eventoId, emailOrganizador);
-        List<Atividade> associadas = atividades.findByEventoId(eventoId);
-        atividades.deleteAll(associadas);
+        List<Atividade> associadas = atividades.findByEventoId(eventoId).stream()
+                .sorted(java.util.Comparator.comparing(Atividade::getId))
+                .map(atividade -> atividades.buscarPorIdParaAlteracao(atividade.getId())
+                        .orElseThrow(() -> new AtividadeNaoEncontradaException(atividade.getId())))
+                .toList();
+        if (!associadas.isEmpty()) {
+            inscricoes.excluirPorAtividadeIds(associadas.stream().map(Atividade::getId).toList());
+            atividades.deleteAll(associadas);
+        }
         eventos.delete(evento);
     }
 
@@ -150,14 +161,22 @@ public class EventoOrganizadorService {
     public void atualizarAtividade(Long eventoId, Long atividadeId, String emailOrganizador,
             AtividadeForm formulario) {
         Evento evento = buscarEventoDoOrganizador(eventoId, emailOrganizador);
-        Atividade atividade = buscarAtividadeDoEvento(eventoId, atividadeId, emailOrganizador);
+        Atividade atividade = buscarAtividadeBloqueadaDoEvento(eventoId, atividadeId);
         validarDatasAtividade(evento, formulario);
+        long inscricoesAtivas = inscricoes.countByAtividadeIdAndStatus(atividadeId, StatusInscricao.ATIVA);
+        if (formulario.getVagas() != null && formulario.getVagas() < inscricoesAtivas) {
+            throw new RegraEventoException("vagas",
+                    "A quantidade de vagas não pode ser menor que o número de inscrições ativas ("
+                            + inscricoesAtivas + ").");
+        }
         atualizarCampos(atividade, formulario);
     }
 
     @Transactional
     public void excluirAtividade(Long eventoId, Long atividadeId, String emailOrganizador) {
-        Atividade atividade = buscarAtividadeDoEvento(eventoId, atividadeId, emailOrganizador);
+        buscarEventoDoOrganizador(eventoId, emailOrganizador);
+        Atividade atividade = buscarAtividadeBloqueadaDoEvento(eventoId, atividadeId);
+        inscricoes.excluirPorAtividadeIds(List.of(atividadeId));
         atividades.delete(atividade);
     }
 
@@ -251,6 +270,12 @@ public class EventoOrganizadorService {
     private Atividade buscarAtividadeDoEvento(Long eventoId, Long atividadeId, String emailOrganizador) {
         buscarEventoDoOrganizador(eventoId, emailOrganizador);
         return atividades.findById(atividadeId)
+                .filter(atividade -> atividade.getEvento().getId().equals(eventoId))
+                .orElseThrow(() -> new AtividadeNaoEncontradaException(atividadeId));
+    }
+
+    private Atividade buscarAtividadeBloqueadaDoEvento(Long eventoId, Long atividadeId) {
+        return atividades.buscarPorIdParaAlteracao(atividadeId)
                 .filter(atividade -> atividade.getEvento().getId().equals(eventoId))
                 .orElseThrow(() -> new AtividadeNaoEncontradaException(atividadeId));
     }

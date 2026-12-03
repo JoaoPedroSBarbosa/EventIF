@@ -2,19 +2,24 @@ package br.edu.eventif.service;
 
 import java.time.format.DateTimeFormatter;
 import java.util.Comparator;
+import java.util.Map;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import br.edu.eventif.dto.AtividadePublica;
 import br.edu.eventif.dto.CategoriaFiltroView;
 import br.edu.eventif.dto.EventoPublico;
+import br.edu.eventif.dto.InscricoesAtivasPorAtividade;
 import br.edu.eventif.entity.Atividade;
 import br.edu.eventif.entity.Categoria;
 import br.edu.eventif.entity.Evento;
+import br.edu.eventif.enums.StatusInscricao;
 import br.edu.eventif.enums.StatusEvento;
 import br.edu.eventif.repository.AtividadeRepository;
 import br.edu.eventif.repository.CategoriaRepository;
 import br.edu.eventif.repository.EventoRepository;
+import br.edu.eventif.repository.InscricaoRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -32,12 +37,14 @@ public class EventoPublicoService {
     private final EventoRepository eventos;
     private final CategoriaRepository categorias;
     private final AtividadeRepository atividades;
+    private final InscricaoRepository inscricoes;
 
     public EventoPublicoService(EventoRepository eventos, CategoriaRepository categorias,
-            AtividadeRepository atividades) {
+            AtividadeRepository atividades, InscricaoRepository inscricoes) {
         this.eventos = eventos;
         this.categorias = categorias;
         this.atividades = atividades;
+        this.inscricoes = inscricoes;
     }
 
     public List<CategoriaFiltroView> listarCategorias() {
@@ -66,18 +73,25 @@ public class EventoPublicoService {
     }
 
     private EventoPublico detalhar(Evento evento) {
-        List<AtividadePublica> atividadesPublicas = atividades.findByEventoId(evento.getId()).stream()
-                .sorted(Comparator.comparing(Atividade::getInicio))
-                .map(this::mapearAtividade)
+        List<Atividade> atividadesDoEvento = atividades.findByEventoId(evento.getId()).stream()
+                .sorted(Comparator.comparing(Atividade::getInicio)).toList();
+        Map<Long, Long> totais = atividadesDoEvento.isEmpty() ? Map.of()
+                : inscricoes.contarAtivasPorAtividadeIds(
+                        atividadesDoEvento.stream().map(Atividade::getId).toList(), StatusInscricao.ATIVA)
+                        .stream().collect(Collectors.toMap(InscricoesAtivasPorAtividade::atividadeId,
+                                InscricoesAtivasPorAtividade::total));
+        List<AtividadePublica> atividadesPublicas = atividadesDoEvento.stream()
+                .map(atividade -> mapearAtividade(atividade, totais.getOrDefault(atividade.getId(), 0L)))
                 .toList();
         return criarDto(evento, atividadesPublicas);
     }
 
-    private AtividadePublica mapearAtividade(Atividade atividade) {
-        return new AtividadePublica(atividade.getTitulo(), atividade.getTipo(), atividade.getMinistrante(),
+    private AtividadePublica mapearAtividade(Atividade atividade, long inscricoesAtivas) {
+        return new AtividadePublica(atividade.getId(), atividade.getTitulo(), atividade.getTipo(), atividade.getMinistrante(),
                 atividade.getInicio().toString(), DATA_FORMATADA.format(atividade.getInicio()),
                 atividade.getFim().toString(), DATA_FORMATADA.format(atividade.getFim()),
-                atividade.getCargaHoraria(), atividade.getVagas());
+                atividade.getCargaHoraria(), atividade.getVagas(),
+                atividade.getVagas() - inscricoesAtivas);
     }
 
     private EventoPublico criarDto(Evento evento, List<AtividadePublica> atividades) {

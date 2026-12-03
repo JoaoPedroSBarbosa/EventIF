@@ -4,12 +4,14 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import br.edu.eventif.entity.Atividade;
+import br.edu.eventif.entity.Inscricao;
 import br.edu.eventif.entity.Perfil;
 import br.edu.eventif.entity.Usuario;
 import br.edu.eventif.enums.StatusEvento;
 import br.edu.eventif.repository.AtividadeRepository;
 import br.edu.eventif.repository.EventoRepository;
 import br.edu.eventif.repository.PerfilRepository;
+import br.edu.eventif.repository.InscricaoRepository;
 import br.edu.eventif.repository.UsuarioRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -61,6 +63,9 @@ class OrganizadorEventoMvcTest {
 
     @Autowired
     private AtividadeRepository atividades;
+
+    @Autowired
+    private InscricaoRepository inscricoes;
 
     @BeforeEach
     void criarOrganizador() {
@@ -233,6 +238,39 @@ class OrganizadorEventoMvcTest {
     }
 
     @Test
+    void impedeReduzirVagasAbaixoDasInscricoesAtivas() throws Exception {
+        Long eventoId = criarEvento();
+        var evento = eventos.findById(eventoId).orElseThrow();
+        LocalDateTime inicio = evento.getDataInicio().plusHours(1);
+        Atividade atividade = atividades.save(new Atividade("Atividade", "Oficina", null,
+                inicio, inicio.plusHours(1), new BigDecimal("1.00"), 10,
+                inicio.minusDays(2), inicio.minusDays(1), evento));
+        for (int i = 1; i <= 2; i++) {
+            Usuario participante = new Usuario("Participante " + i,
+                    "participante-capacidade-" + i + "@eventif.test", "hash", true);
+            participante.adicionarPerfil(perfis.findByNome(Perfil.PARTICIPANTE).orElseThrow());
+            participante = usuarios.save(participante);
+            inscricoes.save(new Inscricao(participante, atividade, LocalDateTime.now()));
+        }
+
+        mvc.perform(post("/organizador/eventos/{eventoId}/atividades/{atividadeId}", eventoId, atividade.getId())
+                        .with(autenticado()).with(csrf())
+                        .param("titulo", "Atividade")
+                        .param("tipo", "Oficina")
+                        .param("inicio", "2027-01-10T09:00")
+                        .param("fim", "2027-01-10T10:00")
+                        .param("inicioInscricao", "2027-01-08T08:00")
+                        .param("fimInscricao", "2027-01-09T18:00")
+                        .param("cargaHoraria", "1.00")
+                        .param("vagas", "1"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("organizador/formulario-atividade"))
+                .andExpect(content().string(containsString(
+                        "A quantidade de vagas não pode ser menor que o número de inscrições ativas (2).")));
+        assertThat(atividades.findById(atividade.getId()).orElseThrow().getVagas()).isEqualTo(10);
+    }
+
+    @Test
     void naoPermiteAlterarEventoDeOutroOrganizador() throws Exception {
         Long eventoId = criarEvento();
         Usuario outro = new Usuario("Outro organizador", "outro-organizador@eventif.test", "hash", true);
@@ -251,11 +289,17 @@ class OrganizadorEventoMvcTest {
         LocalDateTime inicio = evento.getDataInicio().plusHours(1);
         atividades.save(new Atividade("Atividade", "Oficina", null, inicio, inicio.plusHours(1),
                 new BigDecimal("1.00"), 10, inicio.minusDays(2), inicio.minusDays(1), evento));
+        Atividade atividade = atividades.findByEventoId(eventoId).get(0);
+        Usuario participante = new Usuario("Participante", "participante-exclusao@eventif.test", "hash", true);
+        participante.adicionarPerfil(perfis.findByNome(Perfil.PARTICIPANTE).orElseThrow());
+        participante = usuarios.save(participante);
+        inscricoes.save(new Inscricao(participante, atividade, LocalDateTime.now()));
 
         mvc.perform(post("/organizador/eventos/{id}/excluir", eventoId).with(autenticado()).with(csrf()))
                 .andExpect(status().is3xxRedirection());
         assertThat(eventos.findById(eventoId)).isEmpty();
         assertThat(atividades.findByEventoId(eventoId)).isEmpty();
+        assertThat(inscricoes.count()).isZero();
     }
 
     private Long criarEvento() {
