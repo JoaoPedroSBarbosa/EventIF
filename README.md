@@ -8,14 +8,12 @@ Sistema web para divulgação e gerenciamento de eventos acadêmicos — semanas
 
 > **Pendente:** preencher nomes completos e matrícula/instituição dos integrantes antes de concluir o PR9.
 
-- [PREENCHER] — nome completo, matrícula/instituição
-- [PREENCHER] — nome completo, matrícula/instituição
+- João Lucas Silva Magalhães
+- João Pedro da Silva Barbosa
 
 ## Vídeo de apresentação
 
-> **Pendente:** adicionar o link do vídeo antes de concluir o PR9.
-
-[PREENCHER — link do vídeo]
+https://youtu.be/M2Rq7lLzRgk
 
 ## Públicos
 
