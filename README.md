@@ -6,8 +6,6 @@ Sistema web para divulgação e gerenciamento de eventos acadêmicos — semanas
 
 ## Integrantes
 
-> **Pendente:** preencher nomes completos e matrícula/instituição dos integrantes antes de concluir o PR9.
-
 - João Lucas Silva Magalhães
 - João Pedro da Silva Barbosa
 
@@ -85,7 +83,7 @@ A aplicação também converte automaticamente os status e tipos de atividade pe
 
 ## Como subir o projeto
 
-### Modo A — Docker (recomendado)
+### Docker
 
 1. Clone o repositório:
 
@@ -104,14 +102,6 @@ A aplicação também converte automaticamente os status e tipos de atividade pe
 4. Acesse `http://localhost:8080`.
 
 Para executar em segundo plano, use `docker compose up --build -d`. Encerre com `docker compose down`. O volume persistente do MySQL é removido somente com `docker compose down -v`.
-
-### Modo B — MySQL local
-
-Crie o banco `eventif` e conceda ao usuário do aplicativo acesso ao esquema. Configure `ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD` e `DEMO_USERS_PASSWORD` no ambiente do processo. Use `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD` para configurar a conexão local.
-
-```shell
-mvn spring-boot:run -Dspring-boot.run.profiles=dev
-```
 
 ## Funcionalidades disponíveis
 
