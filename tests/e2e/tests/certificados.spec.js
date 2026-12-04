@@ -23,7 +23,7 @@ async function criarAtividade(page, atividade, inicioEvento, inicioInscricao, fi
 
   await page.getByRole('link', { name: 'Nova atividade' }).click();
   await page.getByLabel('Título').fill(atividade.titulo);
-  await page.getByLabel('Tipo').fill('Oficina E2E');
+  await page.getByLabel('Tipo').selectOption('OFICINA');
   await page.getByLabel('Início da atividade').fill(dataHoraLocal(inicio));
   await page.getByLabel('Fim da atividade').fill(dataHoraLocal(fim));
   await page.getByLabel('Início das inscrições').fill(dataHoraLocal(inicioInscricao));

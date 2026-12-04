@@ -49,7 +49,7 @@ test('organizador cria, publica e exclui evento com atividade', async ({ page })
   await cartaoEvento.getByRole('link', { name: 'Atividades' }).click();
   await page.getByRole('link', { name: 'Nova atividade' }).click();
   await page.getByLabel('Título').fill(tituloAtividade);
-  await page.getByLabel('Tipo').fill('Oficina E2E');
+  await page.getByLabel('Tipo').selectOption('OFICINA');
   await page.getByLabel('Início da atividade').fill(dataHoraLocal(inicioAtividade));
   await page.getByLabel('Fim da atividade').fill(dataHoraLocal(fimAtividade));
   await page.getByLabel('Início das inscrições').fill(dataHoraLocal(new Date()));

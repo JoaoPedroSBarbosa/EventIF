@@ -51,7 +51,7 @@ test('participante se inscreve, cancela, reinscreve e tem presença registrada',
   const idEvento = page.url().match(/\/organizador\/eventos\/(\d+)\/atividades/)[1];
   await page.getByRole('link', { name: 'Nova atividade' }).click();
   await page.getByLabel('Título').fill(tituloAtividade);
-  await page.getByLabel('Tipo').fill('Oficina E2E');
+  await page.getByLabel('Tipo').selectOption('OFICINA');
   await page.getByLabel('Início da atividade').fill(dataHoraLocal(inicioAtividade));
   await page.getByLabel('Fim da atividade').fill(dataHoraLocal(fimAtividade));
   await page.getByLabel('Início das inscrições').fill(dataHoraLocal(inicioInscricao));
@@ -136,7 +136,7 @@ test('duas inscrições simultâneas não excedem a última vaga', async ({ page
   const idEvento = page.url().match(/\/organizador\/eventos\/(\d+)\/atividades/)[1];
   await page.getByRole('link', { name: 'Nova atividade' }).click();
   await page.getByLabel('Título').fill(tituloAtividade);
-  await page.getByLabel('Tipo').fill('Oficina E2E');
+  await page.getByLabel('Tipo').selectOption('OFICINA');
   await page.getByLabel('Início da atividade').fill(dataHoraLocal(inicioAtividade));
   await page.getByLabel('Fim da atividade').fill(dataHoraLocal(fimAtividade));
   await page.getByLabel('Início das inscrições').fill(dataHoraLocal(inicioInscricao));
