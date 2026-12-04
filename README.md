@@ -11,7 +11,7 @@ Sistema web para divulgação e gerenciamento de eventos acadêmicos — semanas
 
 ## Vídeo de apresentação
 
-https://youtu.be/M2Rq7lLzRgk
+[Vídeo de Apresentação](https://youtu.be/M2Rq7lLzRgk)
 
 ## Públicos
 
